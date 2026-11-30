@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Documentação Técnica Oficial - GameReady PC Doctor</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 18mm 15mm 18mm 15mm;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    line-height: 1.55;
+    font-size: 9.5pt;
+    margin: 0;
+    padding: 0;
+  }
+  .cover-page {
+    page-break-after: always;
+    height: 94vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25mm 10mm 15mm 10mm;
+    border-left: 6px solid #4f46e5;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  }
+  .cover-badge {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .cover-title {
+    font-size: 28pt;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.15;
+    margin: 0 0 10px 0;
+  }
+  .cover-title span { color: #4f46e5; }
+  .cover-subtitle {
+    font-size: 13pt;
+    font-weight: 500;
+    color: #475569;
+    margin: 0 0 18px 0;
+    line-height: 1.4;
+  }
+  .cover-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .cover-meta-item strong {
+    display: block;
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 0.05em;
+    margin-bottom: 3px;
+  }
+  .cover-meta-item span {
+    font-size: 9.8pt;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .cover-footer {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.2pt;
+    color: #64748b;
+  }
+  .page-break { page-break-before: always; }
+  h1 {
+    font-size: 15.5pt;
+    font-weight: 800;
+    color: #0f172a;
+    border-bottom: 2px solid #4f46e5;
+    padding-bottom: 6px;
+    margin: 22px 0 12px 0;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: #1e3a8a;
+    border-left: 3px solid #4f46e5;
+    padding-left: 8px;
+    margin: 16px 0 8px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 9px 0; text-align: justify; }
+  ul, ol { margin: 0 0 10px 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 8.5pt;
+    page-break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  pre {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.8pt;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    border-left: 4px solid #38bdf8;
+    page-break-inside: avoid;
+    margin: 10px 0;
+  }
+  code {
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 8.3pt;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .callout {
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+    font-size: 8.6pt;
+    page-break-inside: avoid;
+  }
+  .callout-info { background: #eff6ff; border-left: 4px solid #3b82f6; color: #1e40af; }
+  .callout-success { background: #ecfdf5; border-left: 4px solid #10b981; color: #065f46; }
+  .callout-warning { background: #fffbeb; border-left: 4px solid #f59e0b; color: #92400e; }
+  .callout-title { font-weight: 700; text-transform: uppercase; font-size: 7.5pt; margin-bottom: 3px; letter-spacing: 0.04em; }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 12px 0;
+    font-family: Consolas, monospace;
+    font-size: 7.6pt;
+    line-height: 1.38;
+    color: #0f172a;
+    white-space: pre;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<div class="cover-page">
+  <div>
+    <span class="cover-badge">Especificação de Arquitetura &amp; Engenharia de Sistemas</span>
+    <h1 class="cover-title" style="border:none;">GAMEREADY <span>PC DOCTOR</span></h1>
+    <div class="cover-subtitle">Suíte Portátil de Auditoria de Hardware, Otimização de Baixa Latência, Diagnóstico Anti-Cheat, Estimador de FPS, Automação Pós-Formatação e Emissão de Laudos Técnicos</div>
+    <p style="color:#64748b; font-size:9pt;">
+      Documentação técnica oficial detalhando a arquitetura nativa <i>Zero-Install</i> em WPF/XAML + PowerShell, algoritmos de inspeção profunda via WMI/CIM, barramentos PCIe/Resizable BAR, conformidade de kernel para Riot Vanguard, tuning de pilha TCP/IP, automação pós-formatação via WinGet e geração de relatórios periciais HTML/PDF.
+    </p>
+  </div>
+
+  <div class="cover-meta-grid">
+    <div class="cover-meta-item">
+      <strong>Versão do Sistema</strong>
+      <span>v2.5.0 (7 Módulos Integrados)</span>
+    </div>
+    <div class="cover-meta-item">
+      <strong>Plataformas Suportadas</strong>
+      <span>Windows 10 &amp; Windows 11 (x64)</span>
+    </div>
+    <div class="cover-meta-item">
+      <strong>Motor Gráfico &amp; Runtime</strong>
+      <span>.NET WPF XAML Nativo + PowerShell 5.1 / 7+</span>
+    </div>
+    <div class="cover-meta-item">
+      <strong>Cobertura de GPU</strong>
+      <span>Universal (NVIDIA GeForce, AMD Radeon, Intel Arc)</span>
+    </div>
+    <div class="cover-meta-item">
+      <strong>Autoria &amp; Engenharia</strong>
+      <span>Gabriel Lopes (github.com/gabs-1198)</span>
+    </div>
+    <div class="cover-meta-item">
+      <strong>Licenciamento &amp; Emissão</strong>
+      <span>Open Source (Licença MIT) • Novembro de 2026</span>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div><strong>GameReady PC Doctor</strong> — Documentação Técnica Oficial (SAS)</div>
+    <div>Padrão Corporativo A4</div>
+  </div>
+</div>
+
+<h1>1. Visão Geral Executiva e Arquitetura Zero-Install</h1>
+<p>
+O <strong>GameReady PC Doctor</strong> foi projetado para resolver um problema recorrente em laboratórios de manutenção, assistência técnica especializada e setups domésticos de alto desempenho: computadores com excelente hardware físico que operam significativamente abaixo de sua capacidade real devido a gargalos silenciosos de firmware/sistema operacional (como <i>Resizable BAR</i> desligado, memória em <i>Single-Channel</i> ou sem perfil XMP/EXPO, monitores 144Hz+ travados em 60 Hz, virtualização VBS ativa, algoritmo de Nagle retendo pacotes TCP ou ausência de runtimes Visual C++ após formatação).
+</p>
+
+<h2>1.1 Paradigma Portátil Sem Instalação (Zero-Dependency Footprint)</h2>
+<p>
+Diferente de utilitários comerciais pesados que instalam serviços residentes em segundo plano e consomem telemetria contínua, o GameReady PC Doctor opera de forma <strong>100% portátil e efêmera</strong> utilizando subsistemas nativos presentes em qualquer instalação padrão do Windows 10 e Windows 11:
+</p>
+<ul>
+  <li><strong>Auto-Elevação UAC Transparente (<code>Iniciar_Otimizador.bat</code>):</strong> Valida privilégios administrativos via <code>net session</code>, solicita elevação UAC automática via <code>Start-Process -Verb RunAs</code> e instancia o runtime gráfico ocultando o console legado (<code>-WindowStyle Hidden</code>).</li>
+  <li><strong>Renderização Nativa WPF/XAML:</strong> Carrega a árvore visual declarativa via <code>[Windows.Markup.XamlReader]::Load()</code> utilizando <code>PresentationFramework</code> acelerado por DirectX, garantindo inicialização sub-segundo sem exigir Electron, Python ou Node.js.</li>
+</ul>
+
+<div class="diagram-box">+-----------------------------------------------------------------------------------+
+|                        INTERFACE NATIVA WPF / XAML (7 ABAS)                       |
+|  [1. Diagnóstico] [2. Upgrades] [3. Checklist] [4. Vanguard] [5. Rede]            |
+|  [6. Estimador FPS] [7. Pós-Formatação &amp; WinGet] + [Laudo HTML/PDF &amp; Restore]     |
++-----------------------------------------+-----------------------------------------+
+                                          |
+                                          v
++-----------------------------------------------------------------------------------+
+|                     MOTOR DE ORQUESTRAÇÃO POWERSHELL ($DiagnosticState)           |
++-----------------+-------------------+----------------------+----------------------+
+                  |                   |                      |
+                  v                   v                      v
+       +------------------+  +------------------+  +------------------------+
+       | WMI / CIM &amp; EDID |  | NVIDIA-SMI / REG |  | BCD / SC / TCP / WINGET|
+       | CPU, RAM, NVMe,  |  | BAR1 VRAM, Temp, |  | Vanguard VGC, Nagle,   |
+       | Monitor Hz, TPM  |  | AMD SAM, HAGS    |  | Runtimes VC++, Drivers |
+       +------------------+  +------------------+  +------------------------+</div>
+
+<h1>2. Subsistemas de Telemetria de Hardware e Armazenamento</h1>
+<table>
+  <thead>
+    <tr>
+      <th style="width:24%;">Subsistema</th>
+      <th style="width:30%;">Fonte de Dados / API</th>
+      <th>Lógica de Engenharia Implementada</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Resizable BAR / AMD SAM / Intel Arc</strong></td>
+      <td><code>nvidia-smi -q</code> + Classe de Registro <code>{4d36e968-...}</code></td>
+      <td>Em GPUs NVIDIA, inspeciona o tamanho do <code>BAR1 Memory Usage</code> (&ge; 2048 MiB confirma ReBAR ativo), além da geração/largura PCIe e temperatura. Em GPUs AMD Radeon e Intel Arc, audita as flags de driver <code>KMD_EnableSAM</code>, <code>SAMStatus</code> e <code>EnableLargePageSupport</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Topologia Física do Disco C: (NVMe / SATA / HDD)</strong></td>
+      <td>Associação <code>Win32_LogicalDiskToPartition</code> &rarr; <code>Win32_DiskDrive</code> + <code>Get-PhysicalDisk</code></td>
+      <td>Rastreia exatamente qual unidade física hospeda a partição <code>C:</code> (evitando falsos positivos em PCs híbridos com SSD + HD secundário) e classifica entre <strong>NVMe M.2</strong>, <strong>SATA SSD</strong> e <strong>HDD Mecânico</strong>, alertando caso o espaço livre caia abaixo de 15% (degradação de cache SLC).</td>
+    </tr>
+    <tr>
+      <td><strong>Memória RAM &amp; Canais</strong></td>
+      <td><code>Win32_PhysicalMemory</code></td>
+      <td>Soma a capacidade total instalada, identifica contagem de módulos para inferência de <i>Dual-Channel</i> vs. <i>Single-Channel</i> e valida <code>ConfiguredClockSpeed</code> para detectar perfis XMP/DOCP/EXPO desativados (&lt; 3000/3200 MHz).</td>
+    </tr>
+    <tr>
+      <td><strong>Monitor &amp; EDID Refresh Rate</strong></td>
+      <td><code>Win32_VideoController</code> + <code>WmiMonitorListedSupportedSourceModes</code></td>
+      <td>Compara a taxa de atualização ativa no Windows com a frequência vertical máxima suportada pelo firmware EDID do monitor, emitindo alerta crítico quando telas gamer (144/165/240 Hz) operam travadas em 60 Hz.</td>
+    </tr>
+    <tr>
+      <td><strong>Auditoria Binária de Boot</strong></td>
+      <td>Chaves <code>Run</code> (HKCU/HKLM/Wow6432) + <code>StartupApproved</code></td>
+      <td>Decodifica o byte inicial da chave binária <code>StartupApproved</code> (<code>($val[0] -band 1) -eq 1</code>) para distinguir com precisão programas efetivamente <strong>Habilitados</strong> dos <strong>Desabilitados</strong> no Gerenciador de Tarefas.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h1>3. Otimizações de Sistema, Caches Multi-GPU e Precisão 1:1</h1>
+<ul>
+  <li><strong>Plano de Energia Desempenho Máximo:</strong> Desbloqueia o esquema oculto de estações de trabalho da Microsoft via <code>powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61</code> e o define como ativo, eliminando micro-stutters causados por <i>core parking</i> e transições de estado C-State.</li>
+  <li><strong>Isolamento de Núcleo (VBS / Memory Integrity):</strong> Consulta <code>Win32_DeviceGuard</code> (<code>VirtualizationBasedSecurityStatus -eq 2</code>) para identificar perda de 3% a 8% de FPS por sobrecarga de hipervisor.</li>
+  <li><strong>Calibração de Mira 1:1 (Raw Mouse Input):</strong> Zera as chaves <code>MouseSpeed</code>, <code>MouseThreshold1</code> e <code>MouseThreshold2</code> em <code>HKCU:\Control Panel\Mouse</code>, removendo a curva de aceleração não-linear do ponteiro do Windows.</li>
+  <li><strong>Limpeza Universal de Shaders:</strong> Varre e remove com segurança caches obsoletos compilados por drivers antigos em placas <strong>NVIDIA</strong> (<code>DXCache</code>, <code>GLCache</code>, <code>D3DSCache</code>), <strong>AMD Radeon</strong> (<code>DxCache</code>, <code>D3DCache</code>, <code>OglCache</code>) e <strong>Intel Arc</strong> (<code>ShaderCache</code>), além de <code>%TEMP%</code> e <code>CrashDumps</code>.</li>
+</ul>
+
+<h1>4. Diagnóstico de Kernel &amp; Anti-Cheat (Riot Vanguard)</h1>
+<p>
+Jogos competitivos modernos como <i>Valorant</i> e <i>League of Legends</i> operam com o driver de kernel <strong>Riot Vanguard (<code>vgk.sys</code> / serviço <code>vgc</code>)</strong>, cujas exigências de segurança causam bloqueios frequentes após atualizações de BIOS ou formatações em modo legado. A Aba 4 diagnostica e corrige automaticamente os 4 vetores de falha:
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>Código de Erro</th>
+      <th>Causa Raiz Técnica</th>
+      <th>Verificação &amp; Reparo Implementado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>VAN 9001</strong></td>
+      <td>Módulo criptográfico TPM 2.0 ausente ou desativado.</td>
+      <td>Consulta <code>Win32_PnPEntity</code> (<code>MSFT0101</code>) e <code>Win32_Tpm</code>; exibe guia passo a passo por fabricante (ASUS, Gigabyte, MSI, ASRock) para AMD fTPM e Intel PTT.</td>
+    </tr>
+    <tr>
+      <td><strong>VAN 9003</strong></td>
+      <td>Inicialização Segura (UEFI Secure Boot) inativa com CSM ligado.</td>
+      <td>Verifica <code>UEFISecureBootEnabled</code> e <code>Confirm-SecureBootUEFI</code>; instrui desativação de CSM e restauração das chaves padrão (<i>Factory Keys</i>).</td>
+    </tr>
+    <tr>
+      <td><strong>VAN 1067 / VAN 84</strong></td>
+      <td>Serviço <code>vgc</code> configurado como Manual ou Parado.</td>
+      <td>Botão de <strong>Reparo em 1 Clique</strong> executando <code>sc.exe config vgc start= auto</code> seguido de <code>Start-Service vgc</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>VAN 128 / VAN 57</strong></td>
+      <td>Windows com <code>testsigning</code> ou <code>nointegritychecks</code> ativos no BCD.</td>
+      <td>Inspeciona <code>SystemStartOptions</code> e <code>bcdedit</code>; repara em 1 clique via <code>bcdedit /set testsigning off</code> e <code>nointegritychecks off</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h1>5. Engenharia de Rede Competitiva e Redução de Latência</h1>
+<ul>
+  <li><strong>Desativação do Algoritmo de Nagle:</strong> Localiza a interface ativa em <code>HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\{GUID}</code> e aplica <code>TcpAckFrequency = 1</code> e <code>TCPNoDelay = 1</code>, impedindo o agrupamento artificial de pacotes TCP pequenos.</li>
+  <li><strong>Remoção de Network Throttling:</strong> Configura <code>NetworkThrottlingIndex = 0xFFFFFFFF</code> e <code>SystemResponsiveness = 0</code> em <code>Multimedia\SystemProfile</code>, removendo o teto padrão de 10 pacotes/ms.</li>
+  <li><strong>DNS Gamer &amp; Reset de Pilha:</strong> Aplica em 1 clique servidores <strong>Cloudflare (<code>1.1.1.1</code> / <code>1.0.0.1</code>)</strong>, <strong>Google (<code>8.8.8.8</code> / <code>8.8.4.4</code>)</strong> ou restaura DHCP, com teste de latência ICMP em tempo real e rotina de <code>ipconfig /flushdns</code> + <code>netsh winsock reset</code>.</li>
+</ul>
+
+<div class="page-break"></div>
+
+<h1>6. Modelo Heurístico do Estimador Visual de FPS (Aba 6)</h1>
+<p>
+O módulo de estimativa calcula o desempenho projetado em <strong>1080p (Full HD)</strong>, <strong>1% Low (estabilidade de quadros mínimos)</strong> e <strong>1440p (Quad HD)</strong> para 8 títulos de referência (<i>Valorant, CS2, League of Legends, Fortnite, GTA V / FiveM, Call of Duty: Warzone, Red Dead Redemption 2 e Cyberpunk 2077</i>) combinando três vetores:
+</p>
+<pre><code>WeightedPerf = ((cpuFactor * CpuWeight) + (gpuFactor * GpuWeight)) * sysFactor
+FPS_1080p    = Round(Base1080 * WeightedPerf)
+FPS_1_Low    = Round(FPS_1080p * (ramDual ? 0.74 : 0.58))
+FPS_1440p    = Round(FPS_1080p * Ratio1440)</code></pre>
+<p>
+Onde <code>cpuFactor</code> (baseline <code>1.0</code> = Ryzen 5 5600 / Core i5-12400, escalando até <code>1.45</code> em CPUs X3D) e <code>gpuFactor</code> (baseline <code>1.0</code> = RTX 3060/4060 / RX 7600, escalando de <code>0.22</code> em gráficos integrados até <code>2.40</code> em GPUs topo de linha) são modulados pelo <code>sysFactor</code> real da máquina (penalizando Single-Channel, &lt;16 GB RAM, VBS ativo ou falta de ReBAR, e calculando exatamente o percentual <code>+$potentialGainPct%</code> recuperável com as otimizações do aplicativo).
+</p>
+
+<h1>7. Central Pós-Formatação, Drivers &amp; Automação WinGet (Aba 7)</h1>
+<p>
+Integrada nativamente na versão v2.5.0, a <strong>Aba 7 (📦 Pós-Formatação &amp; Apps)</strong> transforma o utilitário em uma estação completa de preparação de computadores recém-formatados sem necessidade de buscar instaladores manualmente na internet:
+</p>
+<ol>
+  <li><strong>Detecção Instantânea de Runtimes Essenciais:</strong> Audita as chaves de registro do <strong>Visual C++ 2015–2022 Redistributable (x64 e x86)</strong> e diretórios do <strong>.NET Desktop Runtime 8.0</strong>, sinalizando visualmente o que já está instalado no sistema para prevenir erros <code>VCRUNTIME140.dll</code> / <code>MSVCP140.dll</code>.</li>
+  <li><strong>Assistente Inteligente de Drivers por Fabricante:</strong> Adapta o botão principal conforme a GPU detectada (instalação do <i>GeForce Experience</i> / página do <i>NVIDIA App</i> para NVIDIA, portal oficial <i>Adrenalin Auto-Detect</i> para AMD Radeon e <i>Intel Driver &amp; Support Assistant</i> via WinGet para Intel), além de disparar varredura silenciosa de drivers de chipset/áudio/rede via <code>UsoClient.exe StartScan</code>.</li>
+  <li><strong>Catálogo Curado de 15 Pacotes Oficiais WinGet:</strong> Organizado em 4 categorias (<i>Runtimes Essenciais</i>, <i>Launchers de Jogos</i> [Steam, Epic, Ubisoft, EA, GOG, Battle.net], <i>Comunicação &amp; Streaming</i> [Discord, OBS Studio] e <i>Utilitários &amp; Telemetria</i> [MSI Afterburner, HWiNFO, 7-Zip]).</li>
+  <li><strong>Modo Dry-Run &amp; Execução Assíncrona Isolada:</strong> Permite pré-visualizar os comandos exatos antes de aplicar e executa os downloads pesados em um processo dedicado com barra de progresso em tempo real e tratamento do código <code>0x8A15002B</code> (pacote já atualizado), mantendo a interface WPF 100% responsiva.</li>
+</ol>
+
+<h1>8. Segurança Operacional e Emissão de Laudo Pericial (HTML / PDF)</h1>
+<div class="callout callout-success">
+  <div class="callout-title">Reversibilidade Garantida por Ponto de Restauração</div>
+  Antes de aplicar alterações de registro, BCD ou rede, o botão superior <strong>🛡️ Ponto de Restauração</strong> habilita a proteção no volume <code>C:\</code> e executa <code>Checkpoint-Computer -Description "GameReady Doctor Backup"</code>, assegurando rollback nativo pelo Windows. Além disso, toda otimização aciona a rotina <code>Ask-RestartPrompt</code> para reinicialização controlada opcional.
+</div>
+<p>
+Por fim, o botão <strong>📄 Gerar Laudo Técnico</strong> consolida todos os dados coletados em um relatório executivo em HTML5 com folha de estilo dedicada para impressão A4 (<code>@media print</code>), documentando identificação do equipamento, inventário de hardware (incluindo versão de driver WMI, temperatura e status dos runtimes VC++), tabela dos 7 pilares de performance, auditoria completa do Riot Vanguard, parâmetros de rede competitiva e tabela projetada de FPS em 1080p/1440p — pronto para ser entregue em PDF a clientes de manutenção e montagem gamer.
+</p>
+
+<div style="margin-top:30px; padding-top:12px; border-top:1px solid #cbd5e1; text-align:center; font-size:8pt; color:#64748b;">
+  GameReady PC Doctor v2.5.0 — Especificação Técnica Oficial — Desenvolvido por Gabriel Lopes (Licença MIT)
+</div>
+
+</body>
+</html>

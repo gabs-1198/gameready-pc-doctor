@@ -1,93 +1,89 @@
-# ⚡ GameReady PC Doctor
+# ⚡ GameReady PC Doctor (v2.5)
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows"/>
   <img src="https://img.shields.io/badge/GPU%20Support-NVIDIA%20%7C%20AMD%20%7C%20Intel-76B900?style=for-the-badge" alt="Universal GPU"/>
   <img src="https://img.shields.io/badge/PowerShell-5.1%20%7C%207%2B-5391FE?style=for-the-badge&logo=powershell&logoColor=white" alt="PowerShell"/>
+  <img src="https://img.shields.io/badge/WinGet-Post--Format%20Setup-10B981?style=for-the-badge" alt="WinGet Automation"/>
   <img src="https://img.shields.io/badge/Reports-HTML%20%7C%20PDF%20Export-38BDF8?style=for-the-badge" alt="PDF Reports"/>
-  <img src="https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge" alt="MIT License"/>
   <img src="https://img.shields.io/badge/UI-Native%20WPF%20XAML-6366F1?style=for-the-badge" alt="WPF UI"/>
 </p>
 
-O **GameReady PC Doctor** é um utilitário portátil profissional de código aberto para Windows que audita gargalos de hardware, otimiza o sistema e **avalia cada computador isoladamente**, fornecendo um diagnóstico personalizado, recomendações práticas de upgrades e a geração instantânea de um **Laudo Técnico (HTML/PDF)** para clientes e técnicos de informática.
+O **GameReady PC Doctor** é uma suíte portátil profissional de código aberto (**100% nativa, Zero-Install**) para Windows 10 e 11 que audita gargalos profundos de hardware/sistema, otimiza latência de entrada e rede, repara erros de anti-cheat, automatiza a instalação pós-formatação via **WinGet** e gera instantaneamente um **Laudo Técnico Profissional (HTML/PDF)** pronto para clientes e técnicos de informática.
 
 ---
 
-## 🎯 Funcionalidades Principais
+## 🗂️ Visão Geral das 7 Abas & Módulos Integrados
 
-### 1. 📄 Gerador de Laudo Técnico Profissional (Exportar HTML / PDF)
-* Gera com 1 clique um laudo executivo e formatado do computador contendo:
-  * Identificação completa do host, usuário, sistema operacional e data/hora.
-  * Inventário técnico de hardware detalhado (CPU, GPU, RAM em Dual Channel, SSD NVMe/SATA, Monitor e Temperatura).
-  * Auditoria visual dos 7 pilares de performance com selos coloridos.
-  * Botão embutido de **Imprimir / Salvar em PDF** formatado para folha A4. Ideal para técnicos entregarem a clientes após serviços de formatação ou montagem!
+### 1. 🚀 Diagnóstico & Otimização de Gargalos
+- **Suporte Universal Multi-GPU (Resizable BAR / SAM):**
+  - **NVIDIA:** Leitura direta do barramento `BAR1` via `nvidia-smi`, largura/geração PCIe e temperatura em repouso.
+  - **AMD Radeon & Intel Arc:** Auditoria de registro para **Smart Access Memory (SAM)** e **Intel ReBAR**, com guia passo a passo de BIOS (ASUS, Gigabyte, MSI e ASRock).
+- **Isolamento do Núcleo (VBS), Modo de Jogo & Mira 1:1:** Detecta impacto de virtualização na CPU (`Win32_DeviceGuard`) e desativa a aceleração não-linear do ponteiro do Windows (`MouseSpeed = 0`) com 1 clique para mira *raw input* em CS2, Valorant e Warzone.
+- **Plano de Energia Desempenho Máximo:** Desbloqueia e ativa o esquema oculto *Ultimate Performance* (`e9a42b02-d5df-448d-aa00-03f14749eb61`).
+- **Memória RAM, Armazenamento Físico (`C:`) & Monitor EDID (Hz):**
+  - Verifica *Dual-Channel* vs *Single-Channel* e frequência XMP/DOCP/EXPO.
+  - Mapeia a partição `C:` diretamente ao disco físico real (**NVMe M.2**, **SATA SSD** ou **HDD Mecânico**) e alerta caso haja menos de 15% de espaço livre.
+  - Compara os Hz atuais do Windows com o máximo suportado pelo monitor via EDID, alertando se telas 144Hz/165Hz/240Hz estiverem travadas em 60 Hz.
+- **Limpeza Universal de Shaders & Auditoria de Boot:** Esvazia caches gráficos obsoletos (NVIDIA `DXCache`/`GLCache`, AMD `DxCache`/`D3DCache`, Intel `ShaderCache`, `%TEMP%` e `CrashDumps`) e decodifica a chave binária `StartupApproved` separando programas **Habilitados** vs **Desabilitados** na inicialização.
 
-### 2. 🛡️ Segurança: Ponto de Restauração & Reinício Seguro
-* **Ponto de Restauração do Windows:** Cria com 1 clique uma imagem segura do sistema antes de qualquer alteração, garantindo capacidade total de reversão.
-* **Confirmação Automática de Reinício:** Sempre que qualquer mudança no sistema for aplicada (Plano de Energia, Caches de Shaders, Mira 1:1, Vanguard VGC, Testsigning, Nagle ou DNS), o aplicativo pergunta se você deseja reiniciar o computador imediatamente para que os novos parâmetros entrem em vigor no Windows e nos jogos.
+### 2. 💡 Consultor de Hardware & Upgrades Personalizados
+- Classifica automaticamente a máquina (*Alta Performance Gamer*, *Intermediário Gamer*, *PC Básico / Esports* ou *Setup de Entrada*) e gera recomendações priorizadas para aquele PC específico (2º pente de RAM, migração para NVMe, alerta térmico de pasta térmica da GPU, gargalo PCIe 3.0 x8, etc.).
 
-### 3. 🎯 Latência & Mira 1:1 Competitiva
-* **Modo de Jogo do Windows:** Garante que os processos de jogos tenham prioridade máxima de CPU.
-* **Mira 1:1 (Calibração do Mouse):** Detecta e desativa o recurso *"Aprimorar precisão do ponteiro"* (aceleração do mouse do Windows), garantindo mira consistente em escala 1:1 em jogos competitivos (CS2, Valorant, Warzone).
-* **Auditoria de Inicialização (Habilitados vs Desabilitados):** Inspeciona a chave `StartupApproved` do registro informando exatamente quantos aplicativos estão habilitados e quantos estão desabilitados no boot, permitindo visualizar a lista completa e abrir o Gerenciador de Tarefas.
+### 3. ✅ Verificador de Sucesso (Score 0% a 100%)
+- Checklist consolidado dos **7 pilares críticos de performance gamer**, calculando a pontuação percentual de otimização da máquina.
 
-### 4. 🎮 Suporte Universal Multi-GPU & Shaders
-* **NVIDIA:** Leitura direta de VRAM com Resizable BAR (ReBAR) e monitoramento de temperatura.
-* **AMD Radeon:** Detecção de **Smart Access Memory (SAM)**.
-* **Intel Arc:** Detecção de Resizable BAR nativo.
-* **Limpeza Universal de Shaders:** Esvaziamento seguro de caches gráficos para **NVIDIA (`DXCache`/`GLCache`), AMD Radeon (`DxCache`/`D3DCache`) e Intel Arc (`ShaderCache`)**, além de arquivos temporários e crash dumps.
+### 4. 🛡️ Riot Vanguard & Valorant Doctor (Diagnóstico Anti-Cheat 1-Clique)
+- **TPM 2.0 (Erro VAN 9001) & Secure Boot UEFI (Erro VAN 9003):** Verifica presença e ativação com guias detalhados de BIOS para AMD (fTPM) e Intel (PTT).
+- **Serviço VGC (Erros VAN 1067 / VAN 84):** Reparo em 1 clique para configurar o serviço `vgc` como **Automático** e iniciá-lo imediatamente.
+- **Integridade de Boot & Assinatura de Drivers (Erros VAN 128 / VAN 57):** Reparo em 1 clique via `bcdedit` para desativar `testsigning` e `nointegritychecks`.
 
-### 5. 🖥️ Taxa de Atualização do Monitor (Hz)
-* Lê a taxa atual e a capacidade máxima suportada via EDID. Emite alerta vermelho imediato caso um monitor gamer (144Hz/165Hz/240Hz) esteja travado em 60 Hz no Windows e oferece atalho direto para desbloquear a fluidez total.
+### 5. 🌐 Rede & Ping Gamer (TCP/IP & DNS Competitivo)
+- **Eliminação do Algoritmo de Nagle (`TcpAckFrequency=1` & `TCPNoDelay=1`):** Transmissão imediata de pacotes TCP sem retenção de buffer.
+- **Desativação de Network Throttling:** Libera `NetworkThrottlingIndex = 0xFFFFFFFF` e `SystemResponsiveness = 0`.
+- **DNS Gamer em 1 Clique & Diagnóstico de Ping:** Alternância rápida entre **Cloudflare (`1.1.1.1`)**, **Google (`8.8.8.8`)** e **DHCP**, medição de ping em tempo real e limpeza `Flush DNS` + `Winsock Reset`.
 
-### 6. 🛡️ Riot Vanguard & Valorant Doctor (Anti-Cheat & Diagnóstico 1-Clique)
-* **Auditoria completa de compatibilidade com o Riot Vanguard (Valorant & League of Legends):**
-  * **TPM 2.0 (Erro VAN 9001):** Detecta a presença do módulo de segurança e oferece guia detalhado de ativação na BIOS para processadores AMD (fTPM) e Intel (PTT) em placas ASUS, MSI, Gigabyte e ASRock.
-  * **Secure Boot UEFI (Erro VAN 9003):** Identifica se a Inicialização Segura está desativada no Windows 11 e guia a desativação do CSM e habilitação do Secure Boot.
-  * **Serviço VGC (Erros VAN 1067 / VAN 84):** Detecta se o serviço do Vanguard está travado em "Manual" ou "Parado" e oferece botão de **Reparo em 1 Clique** para torná-lo Automático e ativo.
-  * **Integridade de Drivers (Erros VAN 128 / VAN 57):** Detecta se o Windows está em modo de testes (`testsigning`) ou com checagem de assinatura desligada e oferece **Reparo em 1 Clique**.
-  * **Inclusão no Laudo Técnico:** Toda a compatibilidade com o Vanguard é documentada no Laudo Técnico (HTML/PDF).
+### 6. 🎯 Estimador Visual de FPS por Jogo (1080p, 1% Low & 1440p)
+- Cruza o índice do modelo de CPU, GPU dedicada/integrada, Dual-Channel e otimizações ativas para estimar **Média 1080p**, **1% Low** e **Média 1440p** em 8 jogos (*Valorant, CS2, League of Legends, Fortnite, GTA V / FiveM, Warzone, Red Dead Redemption 2 e Cyberpunk 2077*), exibindo também o ganho potencial (`+% FPS`) caso haja gargalos pendentes.
 
-### 7. 🌐 Rede & Ping Gamer (Otimizador de Latência TCP/IP & DNS)
-* **Eliminação do Atraso de Nagle (`TcpAckFrequency` & `TCPNoDelay`):** Desativa o agrupamento artificial de pacotes TCP do Windows para envio instantâneo sem delay de tick em jogos de tiro (CS2, Valorant, Fortnite, Warzone).
-* **Desativação de Network Throttling:** Remove a limitação padrão de 10 pacotes/ms do Windows (`NetworkThrottlingIndex = 0xFFFFFFFF`) e libera 100% da CPU para jogos (`SystemResponsiveness = 0`).
-* **DNS Gamer de 1-Clique:** Aplica servidores de alta performance com rotas otimizadas (**Cloudflare 1.1.1.1** ou **Google 8.8.8.8**) com opção de retorno a DHCP instantâneo.
-* **Diagnóstico de Ping em Tempo Real & Flush DNS:** Teste de latência ao vivo nos backbones e limpeza profunda de cache de rotas e pilha Winsock.
+### 7. 📦 Central Pós-Formatação: Drivers, Runtimes & Apps Gamer (WinGet)
+- **Verificação Instantânea de Runtimes Anti-Erro DLL:** Detecta se o **Visual C++ 2015–2022 (x64/x86)** e o **.NET Desktop Runtime 8.0** já estão instalados, prevenindo falhas de `VCRUNTIME140.dll` e `MSVCP140.dll` em PCs recém-formatados.
+- **Assistente Oficial de Drivers por GPU & Windows Update:** Atalho inteligente adaptado à placa detectada (**NVIDIA App / GeForce Experience**, **AMD Software: Adrenalin Auto-Detect** ou **Intel Driver & Support Assistant**) + disparo automático de varredura de chipset/áudio/rede no Windows Update (`UsoClient StartScan`).
+- **Instalação Silenciosa em Lote (15 Pacotes Oficiais WinGet):**
+  - *Runtimes:* Visual C++ x64/x86, DirectX End-User Runtime e .NET Desktop Runtime 8.0.
+  - *Launchers:* Steam, Epic Games, Ubisoft Connect, EA App, GOG Galaxy e Battle.net.
+  - *Comunicação & Streaming:* Discord e OBS Studio.
+  - *Utilitários & Telemetria:* MSI Afterburner (+ RivaTuner), HWiNFO e 7-Zip.
+- Inclui seletores rápidos (*Marcar Essenciais*, *Marcar Todos*), modo de auditoria **Dry-Run** (pré-visualização dos comandos) e execução em janela dedicada para não travar a interface gráfica.
 
-### 8. 🎯 Calculadora Visual de FPS por Jogo (Estimador de Performance 1080p & 1440p)
-* **Cálculo Dinâmico Multi-Fator:** Cruza o modelo exato do Processador (CPU), Placa de Vídeo (GPU dedicada ou integrada), largura de banda da RAM (Dual vs Single Channel) e otimizações ativas (ReBAR/SAM, VBS, Plano de Energia).
-* **Catálogo de 8 Jogos Populares:** Estima a **Média 1080p (Full HD)**, **1% Low (Estabilidade)** e **Média 1440p (Quad HD)** com barras de progresso e comparação com a taxa de Hz do monitor para:
-  * *Valorant*, *Counter-Strike 2 (CS2)*, *League of Legends*, *Fortnite*, *GTA V / FiveM (Roleplay)*, *Call of Duty: Warzone*, *Red Dead Redemption 2* e *Cyberpunk 2077*.
-* **Integrado ao Laudo Técnico (HTML/PDF):** O cliente recebe no relatório impresso ou PDF a tabela completa de desempenho estimado da máquina dele.
+---
 
-### 9. 💡 Consultor de Hardware & Upgrades Personalizados
-* Classifica o PC em níveis (*Alta Performance Gamer*, *Intermediário*, *PC Básico*).
-* Gera recomendações dinâmicas de acordo com a máquina inspecionada (alertas de Single-Channel de RAM, saúde térmica da GPU, sistema em HD mecânico, SSD lotado ou falta de placa de vídeo dedicada).
+## 📄 Laudo Técnico Profissional (HTML / PDF) & Segurança
 
-### 10. ✅ Verificador de Sucesso (Validação Automática)
-* Checklist de **7 pilares essenciais de performance**, pontuando o computador de 0% a 100% com selos de confirmação.
+- **Gerar Laudo Técnico (`📄`):** Exporta com 1 clique um relatório executivo em HTML5 com layout de impressão A4 (`@media print`) contendo inventário completo (CPU, GPU + versão do driver + temperatura, placa-mãe, RAM, SSD, monitor e runtimes VC++), auditoria dos 7 pilares, conformidade Riot Vanguard, rede competitiva e tabela de FPS estimado.
+- **Ponto de Restauração (`🛡️`) & Reinício Controlado:** Cria snapshot oficial do Windows (`Checkpoint-Computer`) antes de modificações e solicita confirmação opcional de reinício após aplicar ajustes profundos.
 
 ---
 
 ## 🚀 Como Executar
 
-Não requer instalação de Python, Node.js ou bibliotecas extras:
+Não requer instalação de Python, Node.js ou dependências externas:
 
-1. Baixe ou clone o repositório.
-2. Dê um **duplo clique** no arquivo:
-   👉 **`Iniciar_Otimizador.bat`**
-3. Confirme a permissão de Administrador (UAC).
-4. O aplicativo abrirá com interface moderna nativa em Dark Mode.
+1. Baixe ou clone este repositório.
+2. Dê um **duplo clique** em **[`Iniciar_Otimizador.bat`](./Iniciar_Otimizador.bat)**.
+3. Confirme a permissão de Administrador (*UAC*) para liberar leitura de sensores, registro e BCD.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
-* **Windows Presentation Foundation (WPF / XAML):** Interface gráfica nativa fluida em Dark Mode.
-* **PowerShell 5.1 / 7+:** Scripts de leitura e automação profunda do Windows.
-* **NVIDIA System Management Interface (`nvidia-smi`):** Telemetria em tempo real de barramento, VRAM e sensores térmicos.
-* **WMI / CIM & Plug and Play Subsystem:** Rastreamento universal de hardware, monitores EDID e barramentos de armazenamento.
+## 📚 Documentação Técnica & Estrutura do Repositório
+
+| Arquivo | Descrição |
+| :--- | :--- |
+| [`Iniciar_Otimizador.bat`](./Iniciar_Otimizador.bat) | Launcher com auto-elevação UAC e inicialização limpa sem janela preta de fundo. |
+| [`GameReady_Optimizer.ps1`](./GameReady_Optimizer.ps1) | Aplicação completa (interface declarativa WPF/XAML + motores de auditoria, otimização, pós-formatação e gerador de laudos). |
+| [`docs/Manual_Tecnico_GameReady_PC_Doctor.pdf`](./docs/Manual_Tecnico_GameReady_PC_Doctor.pdf) | Especificação técnica oficial de arquitetura e engenharia do sistema em PDF (código-fonte HTML em [`docs/documentacao_tecnica_gameready.html`](./docs/documentacao_tecnica_gameready.html)). |
+| [`LICENSE`](./LICENSE) | Licença Open Source MIT. |
 
 ---
 
-Desenvolvido por [Gabriel Lopes](https://github.com/gabs-1198).
-Distribuído sob licença MIT.
+Desenvolvido por **[Gabriel Lopes](https://github.com/gabs-1198)** • Distribuído sob a licença [MIT](./LICENSE).

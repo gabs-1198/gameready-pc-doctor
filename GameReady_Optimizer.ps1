@@ -10,8 +10,8 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="GameReady PC Doctor - Diagnóstico, Otimização e Consultor de Upgrades" 
-        Height="860" Width="1140" 
+        Title="GameReady PC Doctor - Diagnóstico, Otimização, Pós-Formatação e Consultor de Upgrades" 
+        Height="860" Width="1220" 
         WindowStartupLocation="CenterScreen" 
         Background="#0F111A" 
         Foreground="#ECEFF4"
@@ -46,13 +46,13 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
         <Style TargetType="TabItem">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="#94A3B8"/>
-            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontSize" Value="13"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Padding" Value="10,10"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TabItem">
-                        <Border Name="Border" Background="{TemplateBinding Background}" BorderThickness="0,0,0,3" BorderBrush="Transparent" Margin="0,0,8,0">
+                        <Border Name="Border" Background="{TemplateBinding Background}" BorderThickness="0,0,0,3" BorderBrush="Transparent" Margin="0,0,6,0">
                             <ContentPresenter ContentSource="Header" Margin="{TemplateBinding Padding}"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -535,6 +535,139 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
+
+            <!-- TAB 7: PÓS-FORMATAÇÃO, DRIVERS & APPS GAMER (WINGET) -->
+            <TabItem Header="📦 Pós-Formatação &amp; Apps">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,15,0,0">
+                    <StackPanel>
+                        <!-- Top Header Banner for Post-Format Setup -->
+                        <Border Background="#1E2235" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                        <TextBlock Text="📦 Central Pós-Formatação: Drivers, Runtimes &amp; Apps Gamer" FontSize="18" FontWeight="Bold" Foreground="#38BDF8"/>
+                                        <Border Background="#10B981" CornerRadius="6" Padding="8,2" Margin="10,2,0,2">
+                                            <TextBlock Text="WINGET AUTOMATION" FontSize="11" FontWeight="Bold" Foreground="#042F2E"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Name="TxtSetupSummary" Text="Verificando disponibilidade do WinGet, Runtimes Visual C++ e drivers de GPU..." FontSize="13" Foreground="#94A3B8" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <Border Grid.Column="1" Name="BadgeWingetStatus" Background="#065F46" CornerRadius="8" Padding="14,8" VerticalAlignment="Center" Margin="12,0,0,0">
+                                    <TextBlock Name="TxtBadgeWingetStatus" Text="WINGET PRONTO" FontSize="12" FontWeight="Bold" Foreground="#34D399"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- Drivers & Quick Selection Bar -->
+                        <Border Background="#1E2235" CornerRadius="12" Padding="18" Margin="0,0,0,16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                                    <TextBlock Text="🖥️ Drivers Oficiais de Vídeo, Chipset &amp; Windows Update" FontSize="15" FontWeight="Bold" Foreground="White" Margin="0,0,0,4"/>
+                                    <TextBlock Name="TxtSetupDriverInfo" Text="Detectando fabricante da placa de vídeo e versão atual do driver..." FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Name="BtnInstallGpuOfficial" Content="🎮 Driver / App Oficial da GPU" Background="#6366F1" Margin="0,0,8,0"/>
+                                    <Button Name="BtnTriggerWinUpdate" Content="🔄 Buscar Drivers (Windows Update)" Background="#334155"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Action Toolbar -->
+                        <Border Background="#171B2B" CornerRadius="10" Padding="14" Margin="0,0,0,16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                    <Button Name="BtnSelectEssentials" Content="⭐ Marcar Essenciais" Background="#334155" Margin="0,0,8,0"/>
+                                    <Button Name="BtnSelectAllPkgs" Content="☑️ Marcar Todos" Background="#334155" Margin="0,0,8,0"/>
+                                    <Button Name="BtnClearAllPkgs" Content="⬜ Limpar Seleção" Background="#334155"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                    <Button Name="BtnDryRunSetup" Content="🔍 Simular Comandos (Dry-Run)" Background="#2A3048" Margin="0,0,10,0"/>
+                                    <Button Name="BtnRunWingetInstall" Content="🚀 Instalar Pacotes Selecionados (1 Clique)" Background="#10B981"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- 4 Category Cards Grid -->
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Category 1: Runtimes Essenciais -->
+                            <Border Grid.Row="0" Grid.Column="0" Background="#1E2235" CornerRadius="12" Padding="18" Margin="0,0,8,14">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,8">
+                                        <TextBlock Text="⚙️ Runtimes Essenciais (Anti-Erro DLL)" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                        <Border Name="BadgeSetupRuntimes" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                            <TextBlock Name="TxtBadgeSetupRuntimes" Text="Checando..." FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock Text="Evita erros clássicos como VCRUNTIME140.dll, MSVCP140.dll e d3dx9_43.dll ao abrir jogos em PCs recém-formatados." Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                    <CheckBox Name="ChkPkgVcX64" Content="Microsoft Visual C++ 2015–2022 Redistributable (x64)" Foreground="#ECEFF4" FontSize="13" Margin="0,0,0,8" IsChecked="True"/>
+                                    <CheckBox Name="ChkPkgVcX86" Content="Microsoft Visual C++ 2015–2022 Redistributable (x86)" Foreground="#ECEFF4" FontSize="13" Margin="0,0,0,8" IsChecked="True"/>
+                                    <CheckBox Name="ChkPkgDirectX" Content="Microsoft DirectX End-User Runtime" Foreground="#ECEFF4" FontSize="13" Margin="0,0,0,8" IsChecked="True"/>
+                                    <CheckBox Name="ChkPkgDotNet8" Content="Microsoft .NET Desktop Runtime 8.0" Foreground="#ECEFF4" FontSize="13" Margin="0,0,0,4" IsChecked="True"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Category 2: Launchers de Jogos -->
+                            <Border Grid.Row="0" Grid.Column="1" Background="#1E2235" CornerRadius="12" Padding="18" Margin="8,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="🎮 Launchers &amp; Lojas de Jogos" FontSize="15" FontWeight="Bold" Foreground="White" Margin="0,0,0,8"/>
+                                    <TextBlock Text="Principais plataformas oficiais de distribuição de jogos para PC." Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                    <UniformGrid Columns="2">
+                                        <CheckBox Name="ChkPkgSteam" Content="Steam (Valve)" Foreground="#ECEFF4" FontSize="13" Margin="0,0,6,8" IsChecked="True"/>
+                                        <CheckBox Name="ChkPkgEpic" Content="Epic Games Launcher" Foreground="#ECEFF4" FontSize="13" Margin="0,0,0,8"/>
+                                        <CheckBox Name="ChkPkgUbisoft" Content="Ubisoft Connect" Foreground="#ECEFF4" FontSize="13" Margin="0,0,6,8"/>
+                                        <CheckBox Name="ChkPkgEaApp" Content="EA App" Foreground="#ECEFF4" FontSize="13" Margin="0,0,0,8"/>
+                                        <CheckBox Name="ChkPkgGog" Content="GOG Galaxy" Foreground="#ECEFF4" FontSize="13" Margin="0,0,6,4"/>
+                                        <CheckBox Name="ChkPkgBattleNet" Content="Blizzard Battle.net" Foreground="#ECEFF4" FontSize="13" Margin="0,0,0,4"/>
+                                    </UniformGrid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Category 3: Comunicação & Streaming -->
+                            <Border Grid.Row="1" Grid.Column="0" Background="#1E2235" CornerRadius="12" Padding="18" Margin="0,0,8,0">
+                                <StackPanel>
+                                    <TextBlock Text="🎙️ Comunicação &amp; Criação de Conteúdo" FontSize="15" FontWeight="Bold" Foreground="White" Margin="0,0,0,8"/>
+                                    <TextBlock Text="Comunicação por voz em baixa latência e gravação/transmissão acelerada por GPU (NVENC/AMF)." Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                    <CheckBox Name="ChkPkgDiscord" Content="Discord (Chat de Voz &amp; Comunidades)" Foreground="#ECEFF4" FontSize="13" Margin="0,0,0,8" IsChecked="True"/>
+                                    <CheckBox Name="ChkPkgObs" Content="OBS Studio (Gravação &amp; Lives)" Foreground="#ECEFF4" FontSize="13" Margin="0,0,0,4"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Category 4: Utilitários & Monitoramento -->
+                            <Border Grid.Row="1" Grid.Column="1" Background="#1E2235" CornerRadius="12" Padding="18" Margin="8,0,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="🛠️ Utilitários &amp; Telemetria de Hardware" FontSize="15" FontWeight="Bold" Foreground="White" Margin="0,0,0,8"/>
+                                    <TextBlock Text="Ferramentas consagradas para overlay de FPS/temperaturas em tempo real, sensores e compactação." Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                    <CheckBox Name="ChkPkgAfterburner" Content="MSI Afterburner (+ RivaTuner Overlay)" Foreground="#ECEFF4" FontSize="13" Margin="0,0,0,8"/>
+                                    <CheckBox Name="ChkPkgHwinfo" Content="HWiNFO (Sensores Térmicos &amp; Tensões)" Foreground="#ECEFF4" FontSize="13" Margin="0,0,0,8"/>
+                                    <CheckBox Name="ChkPkg7Zip" Content="7-Zip (Descompactador Ultraleve)" Foreground="#ECEFF4" FontSize="13" Margin="0,0,0,4" IsChecked="True"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
         </TabControl>
     </Grid>
 </Window>
@@ -661,6 +794,37 @@ $BadgeFpsBoost = $window.FindName("BadgeFpsBoost")
 $TxtBadgeFpsBoost = $window.FindName("TxtBadgeFpsBoost")
 $ContainerFpsGames = $window.FindName("ContainerFpsGames")
 
+# Tab 7 Pós-Formatação & Apps (WinGet)
+$TxtSetupSummary = $window.FindName("TxtSetupSummary")
+$BadgeWingetStatus = $window.FindName("BadgeWingetStatus")
+$TxtBadgeWingetStatus = $window.FindName("TxtBadgeWingetStatus")
+$TxtSetupDriverInfo = $window.FindName("TxtSetupDriverInfo")
+$BtnInstallGpuOfficial = $window.FindName("BtnInstallGpuOfficial")
+$BtnTriggerWinUpdate = $window.FindName("BtnTriggerWinUpdate")
+$BtnSelectEssentials = $window.FindName("BtnSelectEssentials")
+$BtnSelectAllPkgs = $window.FindName("BtnSelectAllPkgs")
+$BtnClearAllPkgs = $window.FindName("BtnClearAllPkgs")
+$BtnDryRunSetup = $window.FindName("BtnDryRunSetup")
+$BtnRunWingetInstall = $window.FindName("BtnRunWingetInstall")
+$BadgeSetupRuntimes = $window.FindName("BadgeSetupRuntimes")
+$TxtBadgeSetupRuntimes = $window.FindName("TxtBadgeSetupRuntimes")
+
+$ChkPkgVcX64 = $window.FindName("ChkPkgVcX64")
+$ChkPkgVcX86 = $window.FindName("ChkPkgVcX86")
+$ChkPkgDirectX = $window.FindName("ChkPkgDirectX")
+$ChkPkgDotNet8 = $window.FindName("ChkPkgDotNet8")
+$ChkPkgSteam = $window.FindName("ChkPkgSteam")
+$ChkPkgEpic = $window.FindName("ChkPkgEpic")
+$ChkPkgUbisoft = $window.FindName("ChkPkgUbisoft")
+$ChkPkgEaApp = $window.FindName("ChkPkgEaApp")
+$ChkPkgGog = $window.FindName("ChkPkgGog")
+$ChkPkgBattleNet = $window.FindName("ChkPkgBattleNet")
+$ChkPkgDiscord = $window.FindName("ChkPkgDiscord")
+$ChkPkgObs = $window.FindName("ChkPkgObs")
+$ChkPkgAfterburner = $window.FindName("ChkPkgAfterburner")
+$ChkPkgHwinfo = $window.FindName("ChkPkgHwinfo")
+$ChkPkg7Zip = $window.FindName("ChkPkg7Zip")
+
 # Helper function to set badge colors
 function Set-BadgeColor($badge, $textBlock, $text, $type) {
     $textBlock.Text = $text
@@ -785,7 +949,7 @@ function Run-AuditScan {
     $global:DiagnosticState.PcieGen = $pcieGen
     $global:DiagnosticState.PcieWidth = $pcieWidth
     $global:DiagnosticState.Cpu = @{ Name = $cpuName; Cores = $cpuCores; Threads = $cpuThreads }
-    $global:DiagnosticState.Gpu = @{ Name = $gpuName; Vendor = $gpuVendor; TechName = $rebarTechName; IsIntegrated = $isIntegratedGpu; Temp = $gpuTemp }
+    $global:DiagnosticState.Gpu = @{ Name = $gpuName; Vendor = $gpuVendor; TechName = $rebarTechName; IsIntegrated = $isIntegratedGpu; Temp = $gpuTemp; DriverVersion = "$($gpuObj.DriverVersion)" }
     $global:DiagnosticState.Motherboard = $boardInfo
 
     $tempStr = if ($gpuTemp) { " | Temp GPU: $gpuTemp °C" } else { "" }
@@ -1158,6 +1322,9 @@ function Run-AuditScan {
 
     # Update Tab 6: Calculadora Visual de FPS por Jogo
     Update-FpsEstimatorTab
+
+    # Update Tab 7: Pós-Formatação, Drivers & Apps Gamer
+    Update-PostFormatSetupTab
 }
 
 # Function: Populate Tab 2 (Consultor de Upgrades & Avaliação Individual)
@@ -2123,6 +2290,102 @@ function Update-FpsEstimatorTab {
     $global:DiagnosticState.FpsEstimates = $estimatesList
 }
 
+# Helper: Catalog of Post-Format WinGet Packages
+function Get-PostFormatPackagesCatalog {
+    return @(
+        @{ CheckBox = $ChkPkgVcX64;       Id = "Microsoft.VCRedist.2015+.x64";       BaseName = "Microsoft Visual C++ 2015–2022 Redistributable (x64)"; Category = "Runtimes"; Essential = $true }
+        @{ CheckBox = $ChkPkgVcX86;       Id = "Microsoft.VCRedist.2015+.x86";       BaseName = "Microsoft Visual C++ 2015–2022 Redistributable (x86)"; Category = "Runtimes"; Essential = $true }
+        @{ CheckBox = $ChkPkgDirectX;     Id = "Microsoft.DirectX";                  BaseName = "Microsoft DirectX End-User Runtime";                   Category = "Runtimes"; Essential = $true }
+        @{ CheckBox = $ChkPkgDotNet8;     Id = "Microsoft.DotNet.DesktopRuntime.8";  BaseName = "Microsoft .NET Desktop Runtime 8.0";                   Category = "Runtimes"; Essential = $true }
+        @{ CheckBox = $ChkPkgSteam;       Id = "Valve.Steam";                        BaseName = "Steam (Valve)";                                        Category = "Launchers"; Essential = $true }
+        @{ CheckBox = $ChkPkgEpic;        Id = "EpicGames.EpicGamesLauncher";        BaseName = "Epic Games Launcher";                                  Category = "Launchers"; Essential = $false }
+        @{ CheckBox = $ChkPkgUbisoft;     Id = "Ubisoft.Connect";                    BaseName = "Ubisoft Connect";                                      Category = "Launchers"; Essential = $false }
+        @{ CheckBox = $ChkPkgEaApp;       Id = "ElectronicArts.EADesktop";           BaseName = "EA App";                                               Category = "Launchers"; Essential = $false }
+        @{ CheckBox = $ChkPkgGog;         Id = "GOG.Galaxy";                         BaseName = "GOG Galaxy";                                           Category = "Launchers"; Essential = $false }
+        @{ CheckBox = $ChkPkgBattleNet;   Id = "Blizzard.BattleNet";                 BaseName = "Blizzard Battle.net";                                  Category = "Launchers"; Essential = $false }
+        @{ CheckBox = $ChkPkgDiscord;     Id = "Discord.Discord";                    BaseName = "Discord (Chat de Voz & Comunidades)";                  Category = "Comunicação"; Essential = $true }
+        @{ CheckBox = $ChkPkgObs;         Id = "OBSProject.OBSStudio";               BaseName = "OBS Studio (Gravação & Lives)";                        Category = "Comunicação"; Essential = $false }
+        @{ CheckBox = $ChkPkgAfterburner; Id = "Guru3D.Afterburner";                 BaseName = "MSI Afterburner (+ RivaTuner Overlay)";                Category = "Utilitários"; Essential = $false }
+        @{ CheckBox = $ChkPkgHwinfo;      Id = "REALiX.HWiNFO";                      BaseName = "HWiNFO (Sensores Térmicos & Tensões)";                 Category = "Utilitários"; Essential = $false }
+        @{ CheckBox = $ChkPkg7Zip;        Id = "7zip.7zip";                          BaseName = "7-Zip (Descompactador Ultraleve)";                     Category = "Utilitários"; Essential = $true }
+    )
+}
+
+# Function: Populate Tab 7 (Pós-Formatação, Drivers & Apps Gamer)
+function Update-PostFormatSetupTab {
+    $wingetCmd = Get-Command winget -ErrorAction SilentlyContinue
+    $hasWinget = ($null -ne $wingetCmd)
+
+    # Fast local checks for essential runtimes
+    $hasVcX64 = $false
+    $hasVcX86 = $false
+    $hasDotNet8 = $false
+
+    try {
+        $vc64 = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64" -ErrorAction SilentlyContinue
+        if (-not $vc64) { $vc64 = Get-ItemProperty "HKLM:\SOFTWARE\WOW6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\x64" -ErrorAction SilentlyContinue }
+        if ($vc64 -and $vc64.Installed -eq 1) { $hasVcX64 = $true }
+    } catch {}
+
+    try {
+        $vc86 = Get-ItemProperty "HKLM:\SOFTWARE\WOW6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\x86" -ErrorAction SilentlyContinue
+        if (-not $vc86) { $vc86 = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x86" -ErrorAction SilentlyContinue }
+        if ($vc86 -and $vc86.Installed -eq 1) { $hasVcX86 = $true }
+    } catch {}
+
+    try {
+        if (Test-Path "C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.*") {
+            $hasDotNet8 = $true
+        }
+    } catch {}
+
+    $ChkPkgVcX64.Content = "Microsoft Visual C++ 2015–2022 (x64)" + $(if ($hasVcX64) { "  [✅ Instalado]" } else { "  [⚠️ Pendente]" })
+    $ChkPkgVcX86.Content = "Microsoft Visual C++ 2015–2022 (x86)" + $(if ($hasVcX86) { "  [✅ Instalado]" } else { "  [⚠️ Pendente]" })
+    $ChkPkgDotNet8.Content = "Microsoft .NET Desktop Runtime 8.0" + $(if ($hasDotNet8) { "  [✅ Instalado]" } else { "" })
+
+    $runtimesComplete = ($hasVcX64 -and $hasVcX86)
+    if ($runtimesComplete) {
+        Set-BadgeColor $BadgeSetupRuntimes $TxtBadgeSetupRuntimes "VC++ INSTALADO" "success"
+    } else {
+        Set-BadgeColor $BadgeSetupRuntimes $TxtBadgeSetupRuntimes "FALTANDO VC++" "warning"
+    }
+
+    # Update WinGet status badge
+    if ($hasWinget) {
+        Set-BadgeColor $BadgeWingetStatus $TxtBadgeWingetStatus "WINGET ATIVO" "success"
+        $TxtSetupSummary.Text = "Gerenciador oficial WinGet detectado! Selecione abaixo os runtimes, launchers e utilitários desejados para instalar silenciosamente sem adwares."
+        $BtnRunWingetInstall.IsEnabled = $true
+    } else {
+        Set-BadgeColor $BadgeWingetStatus $TxtBadgeWingetStatus "WINGET AUSENTE" "danger"
+        $TxtSetupSummary.Text = "Atenção: O 'Instalador de Aplicativo' (winget) não foi encontrado no PATH. Atualize o 'Instalador de Aplicativo' na Microsoft Store antes de usar a instalação em 1 clique."
+        $BtnRunWingetInstall.IsEnabled = $false
+    }
+
+    # Update GPU Driver Assistant Info
+    $gpuVen = $global:DiagnosticState.Gpu.Vendor
+    $gpuNm = $global:DiagnosticState.Gpu.Name
+    $drvVer = $global:DiagnosticState.Gpu.DriverVersion
+
+    if ($gpuVen -eq "NVIDIA") {
+        $TxtSetupDriverInfo.Text = "GPU NVIDIA detectada: $gpuNm (Driver WMI: $drvVer). Instale o NVIDIA App / GeForce Experience ou baixe o driver Game Ready mais recente."
+        $BtnInstallGpuOfficial.Content = "🟢 NVIDIA App / Driver Oficial"
+    } elseif ($gpuVen -eq "AMD") {
+        $TxtSetupDriverInfo.Text = "GPU AMD Radeon detectada: $gpuNm (Driver WMI: $drvVer). Abra o portal oficial para baixar o instalador Auto-Detect do AMD Software: Adrenalin Edition."
+        $BtnInstallGpuOfficial.Content = "🔴 Baixar AMD Adrenalin Oficial"
+    } else {
+        $TxtSetupDriverInfo.Text = "Gráficos Intel detectados: $gpuNm (Driver WMI: $drvVer). Instale o Intel Driver & Support Assistant via WinGet para manter GPU e Wi-Fi/Bluetooth atualizados."
+        $BtnInstallGpuOfficial.Content = "🔵 Intel Driver & Support Assistant"
+    }
+
+    $global:DiagnosticState.Setup = @{
+        HasWinget = $hasWinget
+        HasVcX64 = $hasVcX64
+        HasVcX86 = $hasVcX86
+        HasDotNet8 = $hasDotNet8
+        RuntimesComplete = $runtimesComplete
+    }
+}
+
 # EVENT HANDLERS
 
 # Button: Reexaminar PC
@@ -2513,6 +2776,162 @@ $BtnFlushDns.Add_Click({
     }
 })
 
+# TAB 7 EVENT HANDLERS: PÓS-FORMATAÇÃO, DRIVERS & APPS GAMER
+
+# Button: Instalar Driver / App Oficial da GPU
+$BtnInstallGpuOfficial.Add_Click({
+    $gpuVen = $global:DiagnosticState.Gpu.Vendor
+    if ($gpuVen -eq "NVIDIA") {
+        $ans = [System.Windows.MessageBox]::Show(
+            "Placa NVIDIA detectada ($($global:DiagnosticState.Gpu.Name)).`n`n• Clique em SIM para instalar o NVIDIA GeForce Experience automaticamente via WinGet e abrir a página do novo NVIDIA App.`n• Clique em NÃO para abrir diretamente o buscador de drivers Game Ready da NVIDIA no navegador.",
+            "Drivers Oficiais NVIDIA",
+            [System.Windows.MessageBoxButton]::YesNoCancel,
+            [System.Windows.MessageBoxImage]::Question
+        )
+        if ($ans -eq [System.Windows.MessageBoxResult]::Yes) {
+            Start-Process "https://www.nvidia.com/pt-br/software/nvidia-app/"
+            if ($global:DiagnosticState.Setup.HasWinget) {
+                Start-Process powershell.exe -ArgumentList "-NoExit", "-ExecutionPolicy", "Bypass", "-Command", "Write-Host 'Instalando NVIDIA GeForce Experience via WinGet...' -ForegroundColor Cyan; winget install --id Nvidia.GeForceExperience -e --accept-package-agreements --accept-source-agreements"
+            }
+        } elseif ($ans -eq [System.Windows.MessageBoxResult]::No) {
+            Start-Process "https://www.nvidia.com/Download/index.aspx?lang=br"
+        }
+    } elseif ($gpuVen -eq "AMD") {
+        Start-Process "https://www.amd.com/pt/support"
+        [System.Windows.MessageBox]::Show(
+            "Abrimos o portal oficial de suporte da AMD no seu navegador!`n`nBaixe o instalador 'Auto-Detect and Install' do AMD Software: Adrenalin Edition para obter o driver gráfico e de chipset mais atualizado.",
+            "Drivers AMD Radeon",
+            [System.Windows.MessageBoxButton]::OK,
+            [System.Windows.MessageBoxImage]::Information
+        )
+    } else {
+        if ($global:DiagnosticState.Setup.HasWinget) {
+            Start-Process powershell.exe -ArgumentList "-NoExit", "-ExecutionPolicy", "Bypass", "-Command", "Write-Host 'Instalando Intel Driver & Support Assistant via WinGet...' -ForegroundColor Cyan; winget install --id Intel.IntelDriverAndSupportAssistant -e --accept-package-agreements --accept-source-agreements"
+        } else {
+            Start-Process "https://www.intel.com.br/content/www/br/pt/support/detect.html"
+        }
+    }
+})
+
+# Button: Buscar Drivers de Chipset, Rede e Áudio no Windows Update
+$BtnTriggerWinUpdate.Add_Click({
+    try {
+        Start-Process -FilePath "UsoClient.exe" -ArgumentList "StartScan" -WindowStyle Hidden -ErrorAction SilentlyContinue
+    } catch {}
+    Start-Process "ms-settings:windowsupdate"
+    [System.Windows.MessageBox]::Show(
+        "Varredura de drivers iniciada em segundo plano (UsoClient StartScan) e painel do Windows Update aberto!`n`nDica Pós-Formatação: Verifique também 'Opções avançadas -> Atualizações opcionais' no Windows Update para baixar drivers de chipset, áudio e rede da placa-mãe.",
+        "Windows Update Acionado",
+        [System.Windows.MessageBoxButton]::OK,
+        [System.Windows.MessageBoxImage]::Information
+    )
+})
+
+# Button: Marcar Essenciais
+$BtnSelectEssentials.Add_Click({
+    foreach ($item in (Get-PostFormatPackagesCatalog)) {
+        $item.CheckBox.IsChecked = [bool]$item.Essential
+    }
+})
+
+# Button: Marcar Todos
+$BtnSelectAllPkgs.Add_Click({
+    foreach ($item in (Get-PostFormatPackagesCatalog)) {
+        $item.CheckBox.IsChecked = $true
+    }
+})
+
+# Button: Limpar Seleção
+$BtnClearAllPkgs.Add_Click({
+    foreach ($item in (Get-PostFormatPackagesCatalog)) {
+        $item.CheckBox.IsChecked = $false
+    }
+})
+
+# Button: Simular Comandos (Dry-Run)
+$BtnDryRunSetup.Add_Click({
+    $selected = Get-PostFormatPackagesCatalog | Where-Object { $_.CheckBox.IsChecked -eq $true }
+    if (-not $selected -or $selected.Count -eq 0) {
+        [System.Windows.MessageBox]::Show("Marque pelo menos um aplicativo ou runtime antes de simular.", "Nenhum Item Selecionado", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+    $cmds = ($selected | ForEach-Object { "• $($_.BaseName)`n  winget install --id $($_.Id) -e --accept-package-agreements --accept-source-agreements --silent" }) -join "`n`n"
+    [System.Windows.MessageBox]::Show(
+        "=== MODO SIMULAÇÃO (DRY-RUN) — $($selected.Count) PACOTES ===`n`nOs seguintes comandos oficiais do WinGet serão executados:`n`n$cmds",
+        "Pré-Visualização de Comandos WinGet",
+        [System.Windows.MessageBoxButton]::OK,
+        [System.Windows.MessageBoxImage]::Information
+    )
+})
+
+# Button: Instalar Pacotes Selecionados via WinGet
+$BtnRunWingetInstall.Add_Click({
+    $selected = @(Get-PostFormatPackagesCatalog | Where-Object { $_.CheckBox.IsChecked -eq $true })
+    if ($selected.Count -eq 0) {
+        [System.Windows.MessageBox]::Show("Marque pelo menos um pacote na lista para iniciar a instalação.", "Seleção Vazia", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+
+    $pkgNames = ($selected | ForEach-Object { "  • $($_.BaseName) ($($_.Id))" }) -join "`n"
+    $confirm = [System.Windows.MessageBox]::Show(
+        "Deseja instalar automaticamente os $($selected.Count) pacotes selecionados via WinGet?`n`n$pkgNames`n`nUma janela dedicada acompanhará o download e a instalação silenciosa de cada item em tempo real.",
+        "Confirmar Instalação Pós-Formatação",
+        [System.Windows.MessageBoxButton]::YesNo,
+        [System.Windows.MessageBoxImage]::Question
+    )
+    if ($confirm -ne [System.Windows.MessageBoxResult]::Yes) { return }
+
+    $pkgLines = ($selected | ForEach-Object {
+        "    @{ Id = '$($_.Id)'; Name = '$($_.BaseName.Replace("'", "''"))' }"
+    }) -join "`n"
+
+    $runnerScript = @"
+`$OutputEncoding = [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+`$Host.UI.RawUI.WindowTitle = 'GameReady PC Doctor - Instalador Pos-Formatacao (WinGet)'
+Write-Host '====================================================================' -ForegroundColor DarkCyan
+Write-Host '  GAMEREADY PC DOCTOR - INSTALACAO AUTOMATICA POS-FORMATACAO' -ForegroundColor Cyan
+Write-Host '====================================================================' -ForegroundColor DarkCyan
+Write-Host 'Atualizando catalogo de fontes do WinGet...' -ForegroundColor Gray
+winget source update | Out-Null
+
+`$packages = @(
+$pkgLines
+)
+
+`$results = @()
+`$idx = 0
+foreach (`$p in `$packages) {
+    `$idx++
+    Write-Host ""
+    Write-Host "[`$idx/`$(`$packages.Count)] Instalando `$(`$p.Name) (`$(`$p.Id))..." -ForegroundColor White
+    winget install --id `$p.Id -e --accept-package-agreements --accept-source-agreements --silent
+    `$code = `$LASTEXITCODE
+    if (`$code -eq 0) {
+        Write-Host "  [OK] Instalado com sucesso!" -ForegroundColor Green
+        `$results += [PSCustomObject]@{ Pacote = `$p.Name; WinGetId = `$p.Id; Status = 'Instalado com Sucesso' }
+    } elseif (`$code -eq -1978335189) {
+        Write-Host "  [INFO] Ja estava instalado e na versao mais recente." -ForegroundColor DarkGreen
+        `$results += [PSCustomObject]@{ Pacote = `$p.Name; WinGetId = `$p.Id; Status = 'Ja Instalado / Atualizado' }
+    } else {
+        Write-Host "  [AVISO] Finalizado com codigo `$code (pode exigir reinicio ou interacao)." -ForegroundColor Yellow
+        `$results += [PSCustomObject]@{ Pacote = `$p.Name; WinGetId = `$p.Id; Status = "Aviso (Codigo `$code)" }
+    }
+}
+
+Write-Host ""
+Write-Host '====================================================================' -ForegroundColor DarkCyan
+Write-Host '  RESUMO FINAL DA INSTALACAO POS-FORMATACAO' -ForegroundColor Cyan
+Write-Host '====================================================================' -ForegroundColor DarkCyan
+`$results | Format-Table -AutoSize
+Write-Host 'Concluido! Recomendamos clicar em Reexaminar PC no GameReady PC Doctor e reiniciar o Windows.' -ForegroundColor Green
+Read-Host 'Pressione ENTER para fechar esta janela'
+"@
+
+    $tempRunnerPath = Join-Path $env:TEMP "GameReady_PostFormat_Installer.ps1"
+    $runnerScript | Out-File -FilePath $tempRunnerPath -Encoding utf8
+    Start-Process powershell.exe -ArgumentList "-ExecutionPolicy", "Bypass", "-NoProfile", "-File", "`"$tempRunnerPath`""
+})
+
 # Button: Criar Ponto de Restauração do Windows
 $BtnRestauracao.Add_Click({
     try {
@@ -2558,6 +2977,8 @@ $BtnLaudo.Add_Click({
         $throttleStatus = if ($diag.Network.ThrottlingDisabled) { "Liberado (Máximo)" } else { "Limitado (10 pct/ms)" }
         $netDnsStatus = $diag.Network.DnsType
         $netAdapterName = $diag.Network.AdapterName
+        $gpuDrvVer = if ($diag.Gpu.DriverVersion) { $diag.Gpu.DriverVersion } else { "N/A" }
+        $runtimesStatus = if ($diag.Setup -and $diag.Setup.RuntimesComplete) { "Instalados (VC++ x64/x86 OK)" } else { "Pendente (Instalar na aba Pós-Formatação)" }
 
         $fpsRowsHtml = ""
         if ($diag.FpsEstimates) {
@@ -2623,11 +3044,12 @@ $BtnLaudo.Add_Click({
         <div class="section-title">⚙️ Inventário de Hardware</div>
         <table>
             <tr><th width="30%">Processador (CPU)</th><td>$($diag.Cpu.Name) ($($diag.Cpu.Cores) Núcleos / $($diag.Cpu.Threads) Threads)</td></tr>
-            <tr><th>Placa de Vídeo (GPU)</th><td>$($diag.Gpu.Name) (Temp em Repouso: $tempStatus)</td></tr>
+            <tr><th>Placa de Vídeo (GPU)</th><td>$($diag.Gpu.Name) (Driver: $gpuDrvVer | Temp em Repouso: $tempStatus)</td></tr>
             <tr><th>Placa-Mãe</th><td>$($diag.Motherboard)</td></tr>
             <tr><th>Memória RAM</th><td>$ramStatus</td></tr>
             <tr><th>Disco do Sistema (C:)</th><td>$storageStatus</td></tr>
             <tr><th>Monitor &amp; Resolução</th><td>$monitorStatus</td></tr>
+            <tr><th>Runtimes de Jogos (VC++)</th><td>$runtimesStatus</td></tr>
         </table>
 
         <div class="section-title">📊 Auditoria dos 7 Pilares de Performance</div>
