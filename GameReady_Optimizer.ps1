@@ -10,8 +10,8 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="GameReady PC Doctor - Diagnóstico, Otimização, Pós-Formatação e Consultor de Upgrades" 
-        Height="860" Width="1220" 
+        Title="GameReady PC Doctor - Diagnóstico, Otimização, League of Legends, Pós-Formatação e Upgrades" 
+        Height="860" Width="1250" 
         WindowStartupLocation="CenterScreen" 
         Background="#0F111A" 
         Foreground="#ECEFF4"
@@ -46,13 +46,13 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
         <Style TargetType="TabItem">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="#94A3B8"/>
-            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontSize" Value="12.5"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Padding" Value="10,10"/>
+            <Setter Property="Padding" Value="9,9"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TabItem">
-                        <Border Name="Border" Background="{TemplateBinding Background}" BorderThickness="0,0,0,3" BorderBrush="Transparent" Margin="0,0,6,0">
+                        <Border Name="Border" Background="{TemplateBinding Background}" BorderThickness="0,0,0,3" BorderBrush="Transparent" Margin="0,0,4,0">
                             <ContentPresenter ContentSource="Header" Margin="{TemplateBinding Padding}"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -104,7 +104,7 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
         <!-- Navigation Tabs -->
         <TabControl Grid.Row="2" Background="Transparent" BorderThickness="0">
             <!-- TAB 1: OTIMIZADOR DE GARGALOS -->
-            <TabItem Header="🚀 Diagnóstico &amp; Otimização">
+            <TabItem Header="🚀 Diagnóstico">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,15,0,0">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -241,7 +241,7 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
             </TabItem>
 
             <!-- TAB 2: CONSULTOR DE UPGRADES E AVALIAÇÃO INDIVIDUAL -->
-            <TabItem Header="💡 Avaliação &amp; Upgrades">
+            <TabItem Header="💡 Upgrades">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,15,0,0">
                     <StackPanel>
                         <!-- Perfil e Nível de Hardware -->
@@ -268,7 +268,7 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
             </TabItem>
 
             <!-- TAB 3: VERIFICADOR DE SUCESSO -->
-            <TabItem Header="✅ Verificador de Sucesso">
+            <TabItem Header="✅ Checklist">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,15,0,0">
                     <StackPanel>
                         <!-- Score Header Card -->
@@ -391,8 +391,158 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
                 </ScrollViewer>
             </TabItem>
 
+            <!-- TAB: LEAGUE OF LEGENDS OPTIMIZER -->
+            <TabItem Header="⚔️ League of Legends">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,15,0,0">
+                    <StackPanel>
+                        <!-- Top Header Banner for League of Legends -->
+                        <Border Background="#1E2235" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                        <TextBlock Text="⚔️ Central de Otimização Competitiva — League of Legends" FontSize="18" FontWeight="Bold" Foreground="#38BDF8"/>
+                                        <Border Background="#C89B3C" CornerRadius="6" Padding="8,2" Margin="10,2,0,2">
+                                            <TextBlock Text="SUMMONER'S RIFT &amp; CLIENTE" FontSize="11" FontWeight="Bold" Foreground="#0F111A"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Name="TxtLolOverall" Text="Localizando diretório de instalação do League of Legends e auditando configurações..." FontSize="13" Foreground="#94A3B8" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Name="BtnLolOptimizeAll" Content="⚡ Otimizar Tudo p/ LoL (1 Clique)" Background="#10B981" Margin="0,0,10,0" Height="38"/>
+                                    <Border Name="BadgeLolOverall" Background="#334155" CornerRadius="8" Padding="14,8" VerticalAlignment="Center">
+                                        <TextBlock Name="TxtBadgeLolOverall" Text="ANALISANDO..." FontSize="12" FontWeight="Bold" Foreground="White"/>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- 6 Optimization Cards Grid (3x2) -->
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Card 1: GPU High Performance & CPU High Priority -->
+                            <Border Grid.Row="0" Grid.Column="0" Background="#1E2235" CornerRadius="12" Padding="18" Margin="0,0,10,14">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <TextBlock Text="🖥️ Prioridade Alta de CPU &amp; GPU Dedicada" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                        <Border Name="BadgeLolGpuCpu" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                            <TextBlock Name="TxtBadgeLolGpuCpu" Text="Checando..." FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock Name="TxtDescLolGpuCpu" Text="O LoL é altamente dependente de Single-Core nas teamfights 5v5. Vincular GPU dedicada e prioridade alta de CPU evita quedas no Barão/Ancião." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                    <Button Name="BtnLolGpuCpu" Content="⚡ Vincular GPU Máxima &amp; Prioridade Alta" Background="#10B981"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Card 2: Fullscreen Optimizations (FSO), High-DPI & GameDVR -->
+                            <Border Grid.Row="0" Grid.Column="1" Background="#1E2235" CornerRadius="12" Padding="18" Margin="10,0,0,14">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <TextBlock Text="🎯 Clique Instantâneo (Sem FSO, DPI &amp; GameDVR)" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                        <Border Name="BadgeLolInput" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                            <TextBlock Name="TxtBadgeLolInput" Text="Checando..." FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock Name="TxtDescLolInput" Text="Desativa Otimizações de Tela Cheia (DWM), aplica escala nativa High-DPI no executável do jogo e desliga gravações em segundo plano (GameDVR)." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                    <Button Name="BtnLolInput" Content="🎯 Eliminar Input Lag de Tela Cheia &amp; DVR" Background="#10B981"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Card 3: Competitive Pro-Play game.cfg Preset + Backup -->
+                            <Border Grid.Row="1" Grid.Column="0" Background="#1E2235" CornerRadius="12" Padding="18" Margin="0,0,10,14">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <TextBlock Text="⚔️ Preset Gráfico Competitivo (game.cfg)" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                        <Border Name="BadgeLolCfg" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                            <TextBlock Name="TxtBadgeLolCfg" Text="Checando..." FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock Name="TxtDescLolCfg" Text="Desliga sombras pesadas, enfeites visuais do mapa (Eye Candy/Godrays), V-Sync e Previsão de Movimento sem alterar seus atalhos, áudio ou câmera." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button Grid.Column="0" Name="BtnLolApplyCfg" Content="⚔️ Aplicar Preset Pro-Play" Background="#4F46E5" Margin="0,0,5,0"/>
+                                        <Button Grid.Column="1" Name="BtnLolRestoreCfg" Content="↩️ Restaurar" Background="#334155" Margin="5,0,0,0"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Card 4: Riot / League Client Low-Spec & Close During Match -->
+                            <Border Grid.Row="1" Grid.Column="1" Background="#1E2235" CornerRadius="12" Padding="18" Margin="10,0,0,14">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <TextBlock Text="🚀 Otimização do League Client (CEF / RAM)" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                        <Border Name="BadgeLolClient" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                            <TextBlock Name="TxtBadgeLolClient" Text="Checando..." FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock Name="TxtDescLolClient" Text="Os processos LeagueClientUxRender consomem até 1.5 GB de RAM durante a partida. Ativar o Modo Leve libera CPU e memória para o jogo." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button Grid.Column="0" Name="BtnLolClientFast" Content="🚀 Ativar Cliente Ultra-Leve" Background="#4F46E5" Margin="0,0,5,0"/>
+                                        <Button Grid.Column="1" Name="BtnLolClientNormal" Content="Padrão" Background="#334155" Margin="5,0,0,0"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Card 5: WebCache & Logs Cleanup -->
+                            <Border Grid.Row="2" Grid.Column="0" Background="#1E2235" CornerRadius="12" Padding="18" Margin="0,0,10,0">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <TextBlock Text="🧹 Limpeza de WebCache (Loja/Espólios) &amp; Logs" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                        <Border Name="BadgeLolCache" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                            <TextBlock Name="TxtBadgeLolCache" Text="Calculando..." FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock Name="TxtDescLolCache" Text="Corrige cliente travando na tela de Espólios, Loja lenta, tela preta pós-jogo e libera espaço ocupado por logs antigos de partidas e crashes." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button Grid.Column="0" Name="BtnLolCleanCache" Content="🧹 Limpar WebCache &amp; Logs" Background="#4F46E5" Margin="0,0,5,0"/>
+                                        <Button Grid.Column="1" Name="BtnLolOpenFolder" Content="📂 Pasta LoL" Background="#334155" Margin="5,0,0,0"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Card 6: Jitter & Kiting Stability Diagnostic -->
+                            <Border Grid.Row="2" Grid.Column="1" Background="#1E2235" CornerRadius="12" Padding="18" Margin="10,0,0,0">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <TextBlock Text="📡 Diagnóstico de Jitter &amp; Kiting (Ranked)" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                        <Border Name="BadgeLolJitter" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                            <TextBlock Name="TxtBadgeLolJitter" Text="Pronto" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock Name="TxtDescLolJitter" Text="No LoL, a oscilação entre pacotes (Jitter) trava o kiting/orbwalking e atrasa desvios de skillshots mesmo quando o ping médio parece baixo." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                    <Button Name="BtnLolTestJitter" Content="📡 Medir Ping, Jitter &amp; Perda de Pacotes" Background="#10B981"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
             <!-- TAB 5: REDE & PING GAMER -->
-            <TabItem Header="🌐 Rede &amp; Ping Gamer">
+            <TabItem Header="🌐 Rede &amp; Ping">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,15,0,0">
                     <StackPanel>
                         <!-- Top Header Banner for Network -->
@@ -505,7 +655,7 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
             </TabItem>
 
             <!-- TAB 6: CALCULADORA VISUAL DE FPS POR JOGO -->
-            <TabItem Header="🎯 Estimador de FPS">
+            <TabItem Header="🎯 Estimador FPS">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,15,0,0">
                     <StackPanel>
                         <!-- Top Header Banner for FPS Estimator -->
@@ -537,7 +687,7 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
             </TabItem>
 
             <!-- TAB 7: PÓS-FORMATAÇÃO, DRIVERS & APPS GAMER (WINGET) -->
-            <TabItem Header="📦 Pós-Formatação &amp; Apps">
+            <TabItem Header="📦 Pós-Formatação">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,15,0,0">
                     <StackPanel>
                         <!-- Top Header Banner for Post-Format Setup -->
@@ -824,6 +974,45 @@ $ChkPkgObs = $window.FindName("ChkPkgObs")
 $ChkPkgAfterburner = $window.FindName("ChkPkgAfterburner")
 $ChkPkgHwinfo = $window.FindName("ChkPkgHwinfo")
 $ChkPkg7Zip = $window.FindName("ChkPkg7Zip")
+
+# Tab League of Legends Optimizer
+$TxtLolOverall = $window.FindName("TxtLolOverall")
+$BtnLolOptimizeAll = $window.FindName("BtnLolOptimizeAll")
+$BadgeLolOverall = $window.FindName("BadgeLolOverall")
+$TxtBadgeLolOverall = $window.FindName("TxtBadgeLolOverall")
+
+$BadgeLolGpuCpu = $window.FindName("BadgeLolGpuCpu")
+$TxtBadgeLolGpuCpu = $window.FindName("TxtBadgeLolGpuCpu")
+$TxtDescLolGpuCpu = $window.FindName("TxtDescLolGpuCpu")
+$BtnLolGpuCpu = $window.FindName("BtnLolGpuCpu")
+
+$BadgeLolInput = $window.FindName("BadgeLolInput")
+$TxtBadgeLolInput = $window.FindName("TxtBadgeLolInput")
+$TxtDescLolInput = $window.FindName("TxtDescLolInput")
+$BtnLolInput = $window.FindName("BtnLolInput")
+
+$BadgeLolCfg = $window.FindName("BadgeLolCfg")
+$TxtBadgeLolCfg = $window.FindName("TxtBadgeLolCfg")
+$TxtDescLolCfg = $window.FindName("TxtDescLolCfg")
+$BtnLolApplyCfg = $window.FindName("BtnLolApplyCfg")
+$BtnLolRestoreCfg = $window.FindName("BtnLolRestoreCfg")
+
+$BadgeLolClient = $window.FindName("BadgeLolClient")
+$TxtBadgeLolClient = $window.FindName("TxtBadgeLolClient")
+$TxtDescLolClient = $window.FindName("TxtDescLolClient")
+$BtnLolClientFast = $window.FindName("BtnLolClientFast")
+$BtnLolClientNormal = $window.FindName("BtnLolClientNormal")
+
+$BadgeLolCache = $window.FindName("BadgeLolCache")
+$TxtBadgeLolCache = $window.FindName("TxtBadgeLolCache")
+$TxtDescLolCache = $window.FindName("TxtDescLolCache")
+$BtnLolCleanCache = $window.FindName("BtnLolCleanCache")
+$BtnLolOpenFolder = $window.FindName("BtnLolOpenFolder")
+
+$BadgeLolJitter = $window.FindName("BadgeLolJitter")
+$TxtBadgeLolJitter = $window.FindName("TxtBadgeLolJitter")
+$TxtDescLolJitter = $window.FindName("TxtDescLolJitter")
+$BtnLolTestJitter = $window.FindName("BtnLolTestJitter")
 
 # Helper function to set badge colors
 function Set-BadgeColor($badge, $textBlock, $text, $type) {
@@ -1325,6 +1514,9 @@ function Run-AuditScan {
 
     # Update Tab 7: Pós-Formatação, Drivers & Apps Gamer
     Update-PostFormatSetupTab
+
+    # Update Tab League of Legends Optimizer
+    Update-LolOptimizerTab
 }
 
 # Function: Populate Tab 2 (Consultor de Upgrades & Avaliação Individual)
@@ -2386,6 +2578,466 @@ function Update-PostFormatSetupTab {
     }
 }
 
+# Helper: Locate League of Legends Installation Directory Automatically
+function Find-LeagueOfLegendsPath {
+    # 1. Check RiotClientInstalls.json
+    $riotJsonPath = "C:\ProgramData\Riot Games\RiotClientInstalls.json"
+    if (Test-Path $riotJsonPath) {
+        try {
+            $rj = Get-Content $riotJsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            if ($rj.associated_client) {
+                foreach ($prop in $rj.associated_client.PSObject.Properties) {
+                    if ($prop.Name -match "League of Legends") {
+                        $cand = $prop.Name.Replace("/", "\").TrimEnd("\")
+                        if (Test-Path (Join-Path $cand "Game\League of Legends.exe")) {
+                            return $cand
+                        }
+                    }
+                }
+            }
+        } catch {}
+    }
+
+    # 2. Check Windows Uninstall Registry
+    foreach ($hive in @("HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Riot Game league_of_legends.live", "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Riot Game league_of_legends.live")) {
+        if (Test-Path $hive) {
+            try {
+                $loc = (Get-ItemProperty $hive -ErrorAction SilentlyContinue).InstallLocation
+                if ($loc) {
+                    $cand = $loc.Replace("/", "\").TrimEnd("\")
+                    if (Test-Path (Join-Path $cand "Game\League of Legends.exe")) {
+                        return $cand
+                    }
+                }
+            } catch {}
+        }
+    }
+
+    # 3. Check standard drives
+    foreach ($drv in @("C:", "D:", "E:", "F:", "G:")) {
+        $cand = "$drv\Riot Games\League of Legends"
+        if (Test-Path (Join-Path $cand "Game\League of Legends.exe")) {
+            return $cand
+        }
+    }
+
+    return $null
+}
+
+# Helper: Read key inside a specific [Section] of an INI file (game.cfg)
+function Get-LolIniValue($filePath, $sectionName, $keyName) {
+    if (-not (Test-Path $filePath)) { return $null }
+    $inSection = $false
+    foreach ($line in (Get-Content $filePath -Encoding UTF8 -ErrorAction SilentlyContinue)) {
+        $trimmed = $line.Trim()
+        if ($trimmed -match '^\[(.+)\]$') {
+            $inSection = ($matches[1] -ieq $sectionName)
+            continue
+        }
+        if ($inSection -and $trimmed -match "^$([regex]::Escape($keyName))\s*=\s*(.*)$") {
+            return $matches[1].Trim()
+        }
+    }
+    return $null
+}
+
+# Helper: Surgically update keys per [Section] in game.cfg without touching keybinds/audio/HUD
+function Set-LolIniValues($filePath, [hashtable]$sectionUpdates) {
+    $lines = if (Test-Path $filePath) { [System.Collections.Generic.List[string]]::new([string[]](Get-Content $filePath -Encoding UTF8)) } else { [System.Collections.Generic.List[string]]::new() }
+
+    foreach ($sec in $sectionUpdates.Keys) {
+        $kvMap = $sectionUpdates[$sec]
+        $secStart = -1
+        $secEnd = $lines.Count
+
+        for ($i = 0; $i -lt $lines.Count; $i++) {
+            if ($lines[$i].Trim() -match '^\[(.+)\]$') {
+                if ($matches[1] -ieq $sec) {
+                    $secStart = $i
+                } elseif ($secStart -ge 0 -and $secEnd -eq $lines.Count) {
+                    $secEnd = $i
+                    break
+                }
+            }
+        }
+
+        if ($secStart -lt 0) {
+            if ($lines.Count -gt 0 -and $lines[$lines.Count - 1].Trim() -ne "") { $lines.Add("") }
+            $lines.Add("[$sec]")
+            foreach ($k in $kvMap.Keys) {
+                $lines.Add("$k=$($kvMap[$k])")
+            }
+        } else {
+            foreach ($k in $kvMap.Keys) {
+                $val = $kvMap[$k]
+                $foundKey = $false
+                for ($j = $secStart + 1; $j -lt $secEnd; $j++) {
+                    if ($lines[$j].Trim() -match "^$([regex]::Escape($k))\s*=") {
+                        $lines[$j] = "$k=$val"
+                        $foundKey = $true
+                        break
+                    }
+                }
+                if (-not $foundKey) {
+                    $lines.Insert($secEnd, "$k=$val")
+                    $secEnd++
+                }
+            }
+        }
+    }
+
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllLines($filePath, $lines.ToArray(), $utf8NoBom)
+}
+
+# Helper: Check if LeagueClient or League of Legends match is currently running
+function Test-LolProcessRunning {
+    $inMatch = Get-Process -Name "League of Legends" -ErrorAction SilentlyContinue
+    $inClient = Get-Process -Name "LeagueClient","LeagueClientUx" -ErrorAction SilentlyContinue
+    return @{
+        InMatch = ($null -ne $inMatch)
+        InClient = ($null -ne $inClient)
+        AnyRunning = (($null -ne $inMatch) -or ($null -ne $inClient))
+    }
+}
+
+# Function: Populate League of Legends Optimizer Tab
+function Update-LolOptimizerTab {
+    $lolDir = Find-LeagueOfLegendsPath
+    $isInstalled = ($null -ne $lolDir)
+
+    if (-not $isInstalled) {
+        $TxtLolOverall.Text = "League of Legends não foi localizado neste PC. Caso esteja em uma pasta personalizada, instale pelo Riot Client para liberar as otimizações automáticas de arquivos (as otimizações de rede/sistema continuam disponíveis)."
+        Set-BadgeColor $BadgeLolOverall $TxtBadgeLolOverall "NÃO INSTALADO" "warning"
+        $BtnLolOptimizeAll.IsEnabled = $false
+        $BtnLolGpuCpu.IsEnabled = $false
+        $BtnLolInput.IsEnabled = $false
+        $BtnLolApplyCfg.IsEnabled = $false
+        $BtnLolRestoreCfg.IsEnabled = $false
+        $BtnLolClientFast.IsEnabled = $false
+        $BtnLolClientNormal.IsEnabled = $false
+        $BtnLolCleanCache.IsEnabled = $false
+        $BtnLolOpenFolder.IsEnabled = $false
+
+        Set-BadgeColor $BadgeLolGpuCpu $TxtBadgeLolGpuCpu "AGUARDANDO LOL" "default"
+        Set-BadgeColor $BadgeLolInput $TxtBadgeLolInput "AGUARDANDO LOL" "default"
+        Set-BadgeColor $BadgeLolCfg $TxtBadgeLolCfg "AGUARDANDO LOL" "default"
+        Set-BadgeColor $BadgeLolClient $TxtBadgeLolClient "AGUARDANDO LOL" "default"
+        Set-BadgeColor $BadgeLolCache $TxtBadgeLolCache "AGUARDANDO LOL" "default"
+
+        $global:DiagnosticState.LoL = @{ Installed = $false }
+        return
+    }
+
+    $gameExe = Join-Path $lolDir "Game\League of Legends.exe"
+    $gameCfg = Join-Path $lolDir "Config\game.cfg"
+    $gameCfgBak = Join-Path $lolDir "Config\game.cfg.gameready.bak"
+    $lcuPrefs = Join-Path $lolDir "Config\LCULocalPreferences.yaml"
+    $lcuSettings = Join-Path $lolDir "Config\LeagueClientSettings.yaml"
+
+    # Detect region/locale
+    $lolRegion = "BR"
+    if (Test-Path $lcuSettings) {
+        try {
+            $rawSet = Get-Content $lcuSettings -Raw -Encoding UTF8
+            if ($rawSet -match 'region:\s*"([^"]+)"') { $lolRegion = $matches[1] }
+        } catch {}
+    }
+
+    # 1. Check GPU High Performance & CPU High Priority
+    $hasGpuHigh = $false
+    $hasCpuHigh = $false
+    try {
+        $gpuPrefPath = "HKCU:\Software\Microsoft\DirectX\UserGpuPreferences"
+        if (Test-Path $gpuPrefPath) {
+            $gVal = (Get-ItemProperty -Path $gpuPrefPath -Name $gameExe -ErrorAction SilentlyContinue).$gameExe
+            if ($gVal -match "GpuPreference=2") { $hasGpuHigh = $true }
+        }
+    } catch {}
+    try {
+        $perfPath = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\League of Legends.exe\PerfOptions"
+        if (Test-Path $perfPath) {
+            $cVal = (Get-ItemProperty -Path $perfPath -Name "CpuPriorityClass" -ErrorAction SilentlyContinue).CpuPriorityClass
+            if ($cVal -eq 3) { $hasCpuHigh = $true }
+        }
+    } catch {}
+    $gpuCpuOk = ($hasGpuHigh -and $hasCpuHigh)
+
+    if ($gpuCpuOk) {
+        Set-BadgeColor $BadgeLolGpuCpu $TxtBadgeLolGpuCpu "GPU MÁX + CPU ALTA" "success"
+        $TxtDescLolGpuCpu.Text = "Excelente! 'League of Legends.exe' está vinculado à GPU de Alto Desempenho e inicia automaticamente com Prioridade Alta de CPU nas teamfights."
+        $BtnLolGpuCpu.IsEnabled = $false
+        $BtnLolGpuCpu.Content = "✅ Prioridade & GPU Ativas"
+        $BtnLolGpuCpu.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#334155")
+    } else {
+        Set-BadgeColor $BadgeLolGpuCpu $TxtBadgeLolGpuCpu "PRIORIDADE PADRÃO" "warning"
+        $TxtDescLolGpuCpu.Text = "O executável do LoL ainda opera em prioridade comum do Windows. Vincular GPU máxima e CPU High Priority estabiliza os FPS mínimos nas lutas 5v5."
+        $BtnLolGpuCpu.IsEnabled = $true
+        $BtnLolGpuCpu.Content = "⚡ Vincular GPU Máxima & Prioridade Alta"
+        $BtnLolGpuCpu.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#10B981")
+    }
+
+    # 2. Check Fullscreen Optimizations (FSO), High-DPI & GameDVR
+    $hasFsoOff = $false
+    $hasDvrOff = $false
+    try {
+        $layersPath = "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers"
+        if (Test-Path $layersPath) {
+            $lVal = (Get-ItemProperty -Path $layersPath -Name $gameExe -ErrorAction SilentlyContinue).$gameExe
+            if ($lVal -match "DISABLEDXMAXIMIZEDWINDOWEDMODE" -and $lVal -match "HIGHDPIAWARE") {
+                $hasFsoOff = $true
+            }
+        }
+    } catch {}
+    try {
+        $dvrVal = (Get-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR" -Name "AppCaptureEnabled" -ErrorAction SilentlyContinue).AppCaptureEnabled
+        $gcsVal = (Get-ItemProperty -Path "HKCU:\System\GameConfigStore" -Name "GameDVR_Enabled" -ErrorAction SilentlyContinue).GameDVR_Enabled
+        if (($null -ne $dvrVal -and $dvrVal -eq 0) -or ($null -ne $gcsVal -and $gcsVal -eq 0)) {
+            $hasDvrOff = $true
+        }
+    } catch {}
+    $inputOk = ($hasFsoOff -and $hasDvrOff)
+
+    if ($inputOk) {
+        Set-BadgeColor $BadgeLolInput $TxtBadgeLolInput "ZERO INPUT LAG" "success"
+        $TxtDescLolInput.Text = "Excelente! Otimizações de Tela Cheia desativadas, DPI nativo 1:1 no cursor e gravação em segundo plano (GameDVR) desligada."
+        $BtnLolInput.IsEnabled = $false
+        $BtnLolInput.Content = "✅ Latência de Clique Otimizada"
+        $BtnLolInput.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#334155")
+    } else {
+        Set-BadgeColor $BadgeLolInput $TxtBadgeLolInput "FSO / DVR ATIVOS" "warning"
+        $TxtDescLolInput.Text = "O compositor de janelas (FSO) ou o GameDVR estão ativos sobre o LoL, podendo causar atraso no clique direito (kiting) e tela preta no Alt+Tab."
+        $BtnLolInput.IsEnabled = $true
+        $BtnLolInput.Content = "🎯 Eliminar Input Lag de Tela Cheia & DVR"
+        $BtnLolInput.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#10B981")
+    }
+
+    # 3. Check game.cfg Competitive Preset
+    $winMode = Get-LolIniValue $gameCfg "General" "WindowMode"
+    $vsync = Get-LolIniValue $gameCfg "General" "WaitForVerticalSync"
+    $eyeCandy = Get-LolIniValue $gameCfg "General" "HideEyeCandy"
+    $shadows = Get-LolIniValue $gameCfg "Performance" "ShadowQuality"
+    $predict = Get-LolIniValue $gameCfg "General" "PredictMovement"
+    $hasCfgBackup = (Test-Path $gameCfgBak)
+
+    $cfgOk = ($vsync -eq "0" -and $eyeCandy -eq "1" -and $shadows -eq "0" -and $winMode -eq "0")
+    $winModeLabel = switch ($winMode) { "0" { "Tela Cheia" } "1" { "Janela" } "2" { "Sem Moldura" } default { "Padrão" } }
+
+    if ($cfgOk) {
+        Set-BadgeColor $BadgeLolCfg $TxtBadgeLolCfg "PRESET PRO-PLAY" "success"
+        $TxtDescLolCfg.Text = "Configurado p/ Ranked: Tela Cheia Exclusiva, Sombras Desligadas, Sem Enfeites de Mapa (EyeCandy Off) e V-Sync Off. Atalhos preservados!"
+        $BtnLolApplyCfg.Content = "✅ Preset Pro-Play Ativo"
+        $BtnLolApplyCfg.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#334155")
+    } else {
+        $shadowLbl = if ($shadows -eq "0") { "Sombras Off" } else { "Sombras Ativas" }
+        Set-BadgeColor $BadgeLolCfg $TxtBadgeLolCfg "$winModeLabel | $shadowLbl" "warning"
+        $TxtDescLolCfg.Text = "Atual: Modo $winModeLabel, $shadowLbl, EyeCandy=$(if ($eyeCandy -eq '1'){'Off'}else{'On'}). Aplique o Preset Pro-Play para +15% a +30% de FPS e máxima clareza visual."
+        $BtnLolApplyCfg.Content = "⚔️ Aplicar Preset Pro-Play"
+        $BtnLolApplyCfg.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#4F46E5")
+    }
+    $BtnLolApplyCfg.IsEnabled = $true
+    $BtnLolRestoreCfg.IsEnabled = $hasCfgBackup
+
+    # 4. Check League Client Low-Spec & Close During Game (LCULocalPreferences.yaml)
+    $closeClient = $false
+    $potatoMode = $false
+    if (Test-Path $lcuPrefs) {
+        try {
+            $rawLcu = Get-Content $lcuPrefs -Raw -Encoding UTF8
+            if ($rawLcu -match "closeLeagueClientDuringGame:\s*true") { $closeClient = $true }
+            if ($rawLcu -match "potatoModeEnabled:\s*true") { $potatoMode = $true }
+        } catch {}
+    }
+    $clientOk = ($closeClient -and $potatoMode)
+
+    if ($clientOk) {
+        Set-BadgeColor $BadgeLolClient $TxtBadgeLolClient "MODO ULTRA-LEVE" "success"
+        $TxtDescLolClient.Text = "Excelente! Modo Leve ativo e LeagueClient configurado para encerrar processos Chromium durante a partida, liberando até 1.5 GB de RAM."
+        $BtnLolClientFast.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#334155")
+        $BtnLolClientFast.Content = "✅ Cliente Leve Ativo"
+    } else {
+        Set-BadgeColor $BadgeLolClient $TxtBadgeLolClient "RODANDO EM FUNDO" "warning"
+        $TxtDescLolClient.Text = "O League Client permanece aberto consumindo RAM e CPU (CEF/Chromium) durante suas partidas. Ative o Modo Ultra-Leve para evitar engasgos."
+        $BtnLolClientFast.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#4F46E5")
+        $BtnLolClientFast.Content = "🚀 Ativar Cliente Ultra-Leve"
+    }
+    $BtnLolClientFast.IsEnabled = $true
+    $BtnLolClientNormal.IsEnabled = $true
+
+    # 5. Check LoL WebCache & Logs Size
+    $lolJunkBytes = 0
+    $lolCacheTargets = @(
+        (Join-Path $lolDir "Saved\webcache"),
+        (Join-Path $lolDir "Logs"),
+        (Join-Path $lolDir "Game\Logs"),
+        (Join-Path $env:LOCALAPPDATA "Riot Games\League of Legends\Logs")
+    )
+    foreach ($cp in $lolCacheTargets) {
+        if (Test-Path $cp) {
+            $sum = (Get-ChildItem -Path $cp -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
+            if ($sum) { $lolJunkBytes += $sum }
+        }
+    }
+    $dbgLog = Join-Path $lolDir "debug.log"
+    if (Test-Path $dbgLog) { $lolJunkBytes += (Get-Item $dbgLog -ErrorAction SilentlyContinue).Length }
+
+    $lolJunkMB = [math]::Round(($lolJunkBytes / 1MB), 1)
+    if ($lolJunkMB -ge 250) {
+        Set-BadgeColor $BadgeLolCache $TxtBadgeLolCache "$lolJunkMB MB ACUMULADOS" "warning"
+        $TxtDescLolCache.Text = "Foram encontrados $lolJunkMB MB em WebCache CEF e logs antigos do LoL. Limpar resolve travamentos na Loja/Espólios e acelera o pós-jogo."
+    } else {
+        Set-BadgeColor $BadgeLolCache $TxtBadgeLolCache "LIMPO ($lolJunkMB MB)" "success"
+        $TxtDescLolCache.Text = "Cache de navegador interno do cliente (webcache) e pasta de logs do LoL estão enxutos ($lolJunkMB MB)."
+    }
+    $BtnLolCleanCache.IsEnabled = $true
+    $BtnLolOpenFolder.IsEnabled = $true
+
+    # Overall Banner Score for LoL
+    $checksDone = @($gpuCpuOk, $inputOk, $cfgOk, $clientOk) | Where-Object { $_ -eq $true }
+    $doneCount = $checksDone.Count
+    $BtnLolOptimizeAll.IsEnabled = $true
+
+    if ($doneCount -eq 4) {
+        Set-BadgeColor $BadgeLolOverall $TxtBadgeLolOverall "100% PRONTO P/ RANKED" "success"
+        $TxtLolOverall.Text = "Instalação detectada em '$lolDir' (Região: $lolRegion). Todas as 4 camadas competitivas de CPU/GPU, Input 1:1, game.cfg e Cliente estão ativas!"
+    } else {
+        Set-BadgeColor $BadgeLolOverall $TxtBadgeLolOverall "$doneCount/4 OTIMIZADOS" "warning"
+        $TxtLolOverall.Text = "Instalação detectada em '$lolDir' (Região: $lolRegion). Use '⚡ Otimizar Tudo p/ LoL' ou ajuste cada módulo abaixo para máxima fluidez nas lutas 5v5."
+    }
+
+    $global:DiagnosticState.LoL = @{
+        Installed = $true
+        Path = $lolDir
+        Region = $lolRegion
+        GameExe = $gameExe
+        GameCfg = $gameCfg
+        GameCfgBak = $gameCfgBak
+        LcuPrefs = $lcuPrefs
+        GpuCpuOk = $gpuCpuOk
+        InputOk = $inputOk
+        CfgOk = $cfgOk
+        WindowModeLabel = $winModeLabel
+        ClientOk = $clientOk
+        CacheMB = $lolJunkMB
+    }
+}
+
+# Reusable LoL Optimization Actions
+function Invoke-LolGpuCpuOptimization {
+    $lol = $global:DiagnosticState.LoL
+    if (-not $lol -or -not $lol.Installed) { return }
+    $gpuPrefPath = "HKCU:\Software\Microsoft\DirectX\UserGpuPreferences"
+    if (-not (Test-Path $gpuPrefPath)) { New-Item -Path $gpuPrefPath -Force | Out-Null }
+    Set-ItemProperty -Path $gpuPrefPath -Name $lol.GameExe -Value "GpuPreference=2;" -Type String
+
+    $ifeoBase = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\League of Legends.exe"
+    $perfPath = Join-Path $ifeoBase "PerfOptions"
+    if (-not (Test-Path $perfPath)) { New-Item -Path $perfPath -Force | Out-Null }
+    Set-ItemProperty -Path $perfPath -Name "CpuPriorityClass" -Value 3 -Type DWord
+}
+
+function Invoke-LolInputOptimization {
+    $lol = $global:DiagnosticState.LoL
+    if (-not $lol -or -not $lol.Installed) { return }
+    $layersPath = "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers"
+    if (-not (Test-Path $layersPath)) { New-Item -Path $layersPath -Force | Out-Null }
+    Set-ItemProperty -Path $layersPath -Name $lol.GameExe -Value "~ DISABLEDXMAXIMIZEDWINDOWEDMODE HIGHDPIAWARE" -Type String
+
+    $dvrPath = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR"
+    if (-not (Test-Path $dvrPath)) { New-Item -Path $dvrPath -Force | Out-Null }
+    Set-ItemProperty -Path $dvrPath -Name "AppCaptureEnabled" -Value 0 -Type DWord
+
+    $gcsPath = "HKCU:\System\GameConfigStore"
+    if (-not (Test-Path $gcsPath)) { New-Item -Path $gcsPath -Force | Out-Null }
+    Set-ItemProperty -Path $gcsPath -Name "GameDVR_Enabled" -Value 0 -Type DWord
+    Set-ItemProperty -Path $gcsPath -Name "GameDVR_FSEBehaviorMode" -Value 2 -Type DWord
+}
+
+function Invoke-LolCfgPreset {
+    $lol = $global:DiagnosticState.LoL
+    if (-not $lol -or -not $lol.Installed) { return }
+    if ((Test-Path $lol.GameCfg) -and (-not (Test-Path $lol.GameCfgBak))) {
+        Copy-Item -Path $lol.GameCfg -Destination $lol.GameCfgBak -Force
+    }
+    $updates = @{
+        "General" = @{
+            "WindowMode" = "0"
+            "WaitForVerticalSync" = "0"
+            "HideEyeCandy" = "1"
+            "ShowGodray" = "0"
+            "PredictMovement" = "0"
+            "EnableLightFx" = "0"
+        }
+        "Performance" = @{
+            "ShadowQuality" = "0"
+            "EffectsQuality" = "1"
+            "EnvironmentQuality" = "1"
+            "CharacterQuality" = "2"
+            "EnableFXAA" = "0"
+        }
+    }
+    Set-LolIniValues -filePath $lol.GameCfg -sectionUpdates $updates
+}
+
+function Invoke-LolClientMode([bool]$enableUltraLight) {
+    $lol = $global:DiagnosticState.LoL
+    if (-not $lol -or -not $lol.Installed -or -not (Test-Path $lol.LcuPrefs)) { return }
+    $bakPath = "$($lol.LcuPrefs).gameready.bak"
+    if (-not (Test-Path $bakPath)) {
+        Copy-Item -Path $lol.LcuPrefs -Destination $bakPath -Force
+    }
+
+    $valStr = if ($enableUltraLight) { "true" } else { "false" }
+    $raw = Get-Content $lol.LcuPrefs -Raw -Encoding UTF8
+
+    if ($raw -match "closeLeagueClientDuringGame:\s*(true|false)") {
+        $raw = [regex]::Replace($raw, "closeLeagueClientDuringGame:\s*(true|false)", "closeLeagueClientDuringGame: $valStr")
+    } elseif ($raw -match "lol-user-experience:\r?\n\s+data:") {
+        $raw = [regex]::Replace($raw, "(lol-user-experience:\r?\n\s+data:)", "`$1`r`n        closeLeagueClientDuringGame: $valStr")
+    }
+
+    if ($raw -match "potatoModeEnabled:\s*(true|false)") {
+        $raw = [regex]::Replace($raw, "potatoModeEnabled:\s*(true|false)", "potatoModeEnabled: $valStr")
+    } elseif ($raw -match "closeLeagueClientDuringGame:\s*(true|false)") {
+        $raw = [regex]::Replace($raw, "(closeLeagueClientDuringGame:\s*(?:true|false))", "`$1`r`n        potatoModeEnabled: $valStr")
+    }
+
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($lol.LcuPrefs, $raw, $utf8NoBom)
+}
+
+function Invoke-LolCacheCleanup {
+    $lol = $global:DiagnosticState.LoL
+    if (-not $lol -or -not $lol.Installed) { return 0 }
+    $freedBytes = 0
+    $targets = @(
+        (Join-Path $lol.Path "Saved\webcache"),
+        (Join-Path $lol.Path "Logs"),
+        (Join-Path $lol.Path "Game\Logs"),
+        (Join-Path $env:LOCALAPPDATA "Riot Games\League of Legends\Logs")
+    )
+    foreach ($t in $targets) {
+        if (Test-Path $t) {
+            Get-ChildItem -Path $t -Recurse -File -Force -ErrorAction SilentlyContinue | ForEach-Object {
+                try {
+                    $sz = $_.Length
+                    Remove-Item $_.FullName -Force -ErrorAction Stop
+                    $freedBytes += $sz
+                } catch {}
+            }
+        }
+    }
+    $dbg = Join-Path $lol.Path "debug.log"
+    if (Test-Path $dbg) {
+        try {
+            $sz = (Get-Item $dbg).Length
+            Remove-Item $dbg -Force -ErrorAction Stop
+            $freedBytes += $sz
+        } catch {}
+    }
+    return [math]::Round(($freedBytes / 1MB), 1)
+}
+
 # EVENT HANDLERS
 
 # Button: Reexaminar PC
@@ -2932,6 +3584,225 @@ Read-Host 'Pressione ENTER para fechar esta janela'
     Start-Process powershell.exe -ArgumentList "-ExecutionPolicy", "Bypass", "-NoProfile", "-File", "`"$tempRunnerPath`""
 })
 
+# LEAGUE OF LEGENDS EVENT HANDLERS
+
+# Button: Vincular GPU Máxima & Prioridade Alta de CPU no League of Legends.exe
+$BtnLolGpuCpu.Add_Click({
+    try {
+        Invoke-LolGpuCpuOptimization
+        Update-LolOptimizerTab
+        [System.Windows.MessageBox]::Show(
+            "Otimização de Hardware aplicada para 'League of Legends.exe'!`n`n• GPU dedicada de Alto Desempenho forçada no DirectX Scheduler`n• Prioridade de CPU configurada como ALTA (CpuPriorityClass = 3) automaticamente ao entrar na partida.",
+            "GPU & CPU Priorizadas para LoL",
+            [System.Windows.MessageBoxButton]::OK,
+            [System.Windows.MessageBoxImage]::Information
+        )
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao aplicar prioridade de GPU/CPU: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+# Button: Eliminar Input Lag de Tela Cheia (FSO), High-DPI & GameDVR
+$BtnLolInput.Add_Click({
+    try {
+        Invoke-LolInputOptimization
+        Update-LolOptimizerTab
+        [System.Windows.MessageBox]::Show(
+            "Latência de Entrada otimizada com sucesso!`n`n• Otimizações de Tela Cheia (FSO) desativadas no executável da partida`n• Escala nativa High-DPI 1:1 aplicada ao cursor`n• Gravação em segundo plano Xbox GameDVR desativada.",
+            "Clique Instantâneo & Anti-DVR Ativo",
+            [System.Windows.MessageBoxButton]::OK,
+            [System.Windows.MessageBoxImage]::Information
+        )
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao ajustar parâmetros de tela cheia e DVR: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+# Button: Aplicar Preset Competitivo Pro-Play no game.cfg
+$BtnLolApplyCfg.Add_Click({
+    $procState = Test-LolProcessRunning
+    if ($procState.InMatch) {
+        [System.Windows.MessageBox]::Show("Você está com uma partida do League of Legends aberta neste momento! Feche a partida antes de aplicar o preset no game.cfg.", "Partida em Andamento", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+    try {
+        Invoke-LolCfgPreset
+        Update-LolOptimizerTab
+        [System.Windows.MessageBox]::Show(
+            "Preset Gráfico Competitivo (Pro-Play) aplicado no 'game.cfg'!`n`n• Tela Cheia Exclusiva (WindowMode = 0)`n• Sombras Desligadas (ShadowQuality = 0 — grande ganho de FPS e nitidez)`n• Enfeites do Mapa e Raios Solares desligados (HideEyeCandy = 1)`n• V-Sync e Previsão de Movimento desligados`n`nSeus atalhos, sensibilidade do mouse, volumes e câmera foram 100% preservados, e um backup automático foi criado.",
+            "Preset Pro-Play Aplicado",
+            [System.Windows.MessageBoxButton]::OK,
+            [System.Windows.MessageBoxImage]::Information
+        )
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao atualizar o arquivo game.cfg: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+# Button: Restaurar game.cfg original do backup
+$BtnLolRestoreCfg.Add_Click({
+    $lol = $global:DiagnosticState.LoL
+    if ($lol -and (Test-Path $lol.GameCfgBak)) {
+        try {
+            Copy-Item -Path $lol.GameCfgBak -Destination $lol.GameCfg -Force
+            Update-LolOptimizerTab
+            [System.Windows.MessageBox]::Show("Seu arquivo 'game.cfg' original foi restaurado com sucesso!", "Backup Restaurado", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+        } catch {
+            [System.Windows.MessageBox]::Show("Erro ao restaurar backup do game.cfg: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+        }
+    }
+})
+
+# Button: Ativar Cliente Riot Ultra-Leve
+$BtnLolClientFast.Add_Click({
+    $procState = Test-LolProcessRunning
+    if ($procState.AnyRunning) {
+        [System.Windows.MessageBox]::Show("Feche o League Client primeiro para salvar as preferências do Modo Ultra-Leve sem que o cliente sobrescreva o arquivo ao sair.", "Feche o League Client", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+    try {
+        Invoke-LolClientMode -enableUltraLight $true
+        Update-LolOptimizerTab
+        [System.Windows.MessageBox]::Show(
+            "League Client configurado no Modo Ultra-Leve!`n`n• Modo de Baixa Especificação ativado (desliga animações pesadas no lobby)`n• Fechar Cliente Durante a Partida ativado (libera até 1.5 GB de RAM e zera o uso de CPU do LeagueClientUxRender nas teamfights).",
+            "Cliente Ultra-Leve Ativado",
+            [System.Windows.MessageBoxButton]::OK,
+            [System.Windows.MessageBoxImage]::Information
+        )
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao otimizar LCULocalPreferences.yaml: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+# Button: Restaurar Cliente Padrão (Manter aberto na partida)
+$BtnLolClientNormal.Add_Click({
+    $procState = Test-LolProcessRunning
+    if ($procState.AnyRunning) {
+        [System.Windows.MessageBox]::Show("Feche o League Client antes de alterar esta configuração.", "Feche o League Client", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+    try {
+        Invoke-LolClientMode -enableUltraLight $false
+        Update-LolOptimizerTab
+        [System.Windows.MessageBox]::Show("O League Client voltou ao modo padrão (permanece aberto em segundo plano para ir direto à tela de Honra pós-jogo).", "Modo Padrão Restaurado", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao restaurar modo padrão do cliente: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+# Button: Limpar WebCache CEF & Logs do LoL
+$BtnLolCleanCache.Add_Click({
+    $procState = Test-LolProcessRunning
+    if ($procState.AnyRunning) {
+        [System.Windows.MessageBox]::Show("Feche o League Client e o jogo antes de limpar o WebCache e os Logs para que nenhum arquivo esteja em uso.", "League of Legends em Execução", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+    $freedMB = Invoke-LolCacheCleanup
+    Update-LolOptimizerTab
+    [System.Windows.MessageBox]::Show(
+        "Limpeza profunda do League of Legends concluída!`n`n• Espaço liberado: $freedMB MB`n• Cache CEF da Loja/Espólios (Saved\webcache) renovado`n• Logs antigos de partidas e relatórios de falha removidos.",
+        "WebCache & Logs Limpos",
+        [System.Windows.MessageBoxButton]::OK,
+        [System.Windows.MessageBoxImage]::Information
+    )
+})
+
+# Button: Abrir Pasta de Instalação do LoL
+$BtnLolOpenFolder.Add_Click({
+    $lol = $global:DiagnosticState.LoL
+    if ($lol -and $lol.Installed -and (Test-Path $lol.Path)) {
+        Start-Process "explorer.exe" -ArgumentList "`"$($lol.Path)`""
+    }
+})
+
+# Button: Testar Jitter & Estabilidade de Rota para Kiting/Ranked
+$BtnLolTestJitter.Add_Click({
+    $TxtBadgeLolJitter.Text = "Medindo..."
+    $BadgeLolJitter.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#78350F")
+    $window.Dispatcher.Invoke([Action]{}, [System.Windows.Threading.DispatcherPriority]::Render)
+
+    try {
+        $samples = @(Test-Connection -ComputerName 1.1.1.1 -Count 8 -ErrorAction SilentlyContinue)
+        $valid = @($samples | Where-Object { $null -ne $_.ResponseTime -and $_.ResponseTime -ge 0 })
+        if ($valid.Count -ge 2) {
+            $times = @($valid | ForEach-Object { [double]$_.ResponseTime })
+            $avgPing = [math]::Round((($times | Measure-Object -Average).Average), 1)
+            $maxPing = ($times | Measure-Object -Maximum).Maximum
+            $minPing = ($times | Measure-Object -Minimum).Minimum
+            $lossPct = [math]::Round(((8 - $valid.Count) / 8.0) * 100, 0)
+
+            $diffs = @()
+            for ($i = 1; $i -lt $times.Count; $i++) {
+                $diffs += [math]::Abs($times[$i] - $times[$i - 1])
+            }
+            $jitter = [math]::Round((($diffs | Measure-Object -Average).Average), 1)
+
+            if ($jitter -le 5 -and $lossPct -eq 0) {
+                Set-BadgeColor $BadgeLolJitter $TxtBadgeLolJitter "JITTER ${jitter}ms (ESTÁVEL)" "success"
+                $verdict = "🟢 CONEXÃO NÍVEL CAMPEONATO: Oscilação mínima (${jitter}ms) e 0% de perda. Perfeita para kiting/orbwalking rápido e desvios precisos!"
+            } elseif ($jitter -le 15 -and $lossPct -eq 0) {
+                Set-BadgeColor $BadgeLolJitter $TxtBadgeLolJitter "JITTER ${jitter}ms (MODERADO)" "warning"
+                $verdict = "🟡 CONEXÃO JOGÁVEL COM LEVE OSCILAÇÃO: Caso use Wi-Fi, prefira cabo de rede Ethernet e ative 'Desativar Algoritmo de Nagle' na aba Rede & Ping."
+            } else {
+                Set-BadgeColor $BadgeLolJitter $TxtBadgeLolJitter "JITTER ${jitter}ms (INSTÁVEL)" "danger"
+                $verdict = "🔴 ALERTA DE RUBBERBANDING / LAG SPIKE: Alta variação entre pacotes (${jitter}ms) ou perda ($lossPct%). Evite fila Ranqueada em Wi-Fi congestionado."
+            }
+
+            [System.Windows.MessageBox]::Show(
+                "=== DIAGNÓSTICO DE ESTABILIDADE PARA LEAGUE OF LEGENDS ===`n`n• Jitter Médio (Oscilação): $jitter ms`n• Ping Médio: $avgPing ms (Mín: $minPing ms | Pico: $maxPing ms)`n• Perda de Pacotes: $lossPct% ($($valid.Count)/8 pacotes entregues)`n`n$verdict",
+                "Estabilidade de Kiting & Skillshots",
+                [System.Windows.MessageBoxButton]::OK,
+                [System.Windows.MessageBoxImage]::Information
+            )
+        } else {
+            Set-BadgeColor $BadgeLolJitter $TxtBadgeLolJitter "FALHA DE REDE" "danger"
+            [System.Windows.MessageBox]::Show("Não foi possível medir a sequência de pacotes. Verifique sua conexão com a internet.", "Sem Resposta", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        }
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao medir Jitter: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+# Button: Otimizar TUDO para League of Legends em 1 Clique
+$BtnLolOptimizeAll.Add_Click({
+    $procState = Test-LolProcessRunning
+    if ($procState.AnyRunning) {
+        [System.Windows.MessageBox]::Show(
+            "Para aplicar TODAS as 5 otimizações (incluindo o Preset Pro-Play no game.cfg, o Modo Ultra-Leve do League Client e a limpeza do WebCache), feche o League Client primeiro e clique novamente!",
+            "Feche o League Client Primeiro",
+            [System.Windows.MessageBoxButton]::OK,
+            [System.Windows.MessageBoxImage]::Warning
+        )
+        return
+    }
+
+    $confirm = [System.Windows.MessageBox]::Show(
+        "Deseja aplicar o Pacote Completo de Otimização Competitiva para League of Legends agora?`n`n1. Prioridade Alta de CPU + GPU Dedicada p/ 'League of Legends.exe'`n2. Desativar Otimizações de Tela Cheia (FSO), High-DPI 1:1 e Xbox GameDVR`n3. Aplicar Preset Gráfico Pro-Play no 'game.cfg' (com backup reversível)`n4. Ativar Modo Ultra-Leve no League Client (fechar CEF na partida)`n5. Limpar WebCache da Loja/Espólios e Logs antigos",
+        "Confirmar Otimização Completa — League of Legends",
+        [System.Windows.MessageBoxButton]::YesNo,
+        [System.Windows.MessageBoxImage]::Question
+    )
+    if ($confirm -ne [System.Windows.MessageBoxResult]::Yes) { return }
+
+    try {
+        Invoke-LolGpuCpuOptimization
+        Invoke-LolInputOptimization
+        Invoke-LolCfgPreset
+        Invoke-LolClientMode -enableUltraLight $true
+        $freedMB = Invoke-LolCacheCleanup
+        Update-LolOptimizerTab
+
+        [System.Windows.MessageBox]::Show(
+            "Seu League of Legends está 100% OTIMIZADO PARA RANKED!`n`n✅ GPU de Alto Desempenho & CPU High Priority vinculadas`n✅ Input Lag de Tela Cheia (FSO) e GameDVR eliminados`n✅ Preset Pro-Play aplicado no game.cfg (backup salvo)`n✅ League Client configurado em Modo Ultra-Leve`n✅ $freedMB MB limpos do WebCache e Logs!",
+            "Otimização Completa Aplicada",
+            [System.Windows.MessageBoxButton]::OK,
+            [System.Windows.MessageBoxImage]::Information
+        )
+    } catch {
+        [System.Windows.MessageBox]::Show("Ocorreu um erro durante a otimização completa: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
 # Button: Criar Ponto de Restauração do Windows
 $BtnRestauracao.Add_Click({
     try {
@@ -2979,6 +3850,25 @@ $BtnLaudo.Add_Click({
         $netAdapterName = $diag.Network.AdapterName
         $gpuDrvVer = if ($diag.Gpu.DriverVersion) { $diag.Gpu.DriverVersion } else { "N/A" }
         $runtimesStatus = if ($diag.Setup -and $diag.Setup.RuntimesComplete) { "Instalados (VC++ x64/x86 OK)" } else { "Pendente (Instalar na aba Pós-Formatação)" }
+
+        $lolSectionHtml = ""
+        if ($diag.LoL -and $diag.LoL.Installed) {
+            $lolGpuBadge = if ($diag.LoL.GpuCpuOk) { "<span class='badge badge-success'>GPU Máx + CPU Alta</span>" } else { "<span class='badge badge-warning'>Prioridade Padrão</span>" }
+            $lolInpBadge = if ($diag.LoL.InputOk) { "<span class='badge badge-success'>Zero Input Lag</span>" } else { "<span class='badge badge-warning'>FSO / DVR Ativos</span>" }
+            $lolCfgBadge = if ($diag.LoL.CfgOk) { "<span class='badge badge-success'>Preset Pro-Play</span>" } else { "<span class='badge badge-warning'>$($diag.LoL.WindowModeLabel)</span>" }
+            $lolCliBadge = if ($diag.LoL.ClientOk) { "<span class='badge badge-success'>Modo Ultra-Leve</span>" } else { "<span class='badge badge-warning'>CEF em Fundo</span>" }
+            $lolSectionHtml = @"
+        <div class="section-title">⚔️ Auditoria Competitiva — League of Legends ($($diag.LoL.Region))</div>
+        <table>
+            <tr><th width="35%">Camada Auditada</th><th width="25%">Status</th><th>Detalhamento Técnico</th></tr>
+            <tr><td><b>Diretório Detectado</b></td><td><span class="badge badge-success">Instalado</span></td><td>$($diag.LoL.Path)</td></tr>
+            <tr><td><b>Prioridade de CPU &amp; GPU Dedicada</b></td><td>$lolGpuBadge</td><td>Agendamento DirectX High Performance e CpuPriorityClass=3 nas lutas 5v5.</td></tr>
+            <tr><td><b>Latência de Clique (FSO / DPI / DVR)</b></td><td>$lolInpBadge</td><td>Desativação de Fullscreen Optimizations, High-DPI nativo e GameDVR Off.</td></tr>
+            <tr><td><b>Configuração Gráfica (game.cfg)</b></td><td>$lolCfgBadge</td><td>Tela Cheia Exclusiva, Sombras Desligadas, EyeCandy Off e V-Sync Off.</td></tr>
+            <tr><td><b>Consumo do League Client (CEF)</b></td><td>$lolCliBadge</td><td>Modo de Baixa Especificação e fechamento automático do cliente durante a partida.</td></tr>
+        </table>
+"@
+        }
 
         $fpsRowsHtml = ""
         if ($diag.FpsEstimates) {
@@ -3129,6 +4019,8 @@ $BtnLaudo.Add_Click({
                 <td>$(if (-not $diag.Vanguard.TestSigning -and -not $diag.Vanguard.NoIntegrity) { 'Modo de testes desligado e assinatura de drivers ativa.' } else { 'Modo Testsigning ativo impede a inicialização do anti-cheat.' })</td>
             </tr>
         </table>
+
+        $lolSectionHtml
 
         <div class="section-title">🌐 Auditoria de Rede, Ping &amp; Conexão Gamer</div>
         <table>

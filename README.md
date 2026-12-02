@@ -1,19 +1,19 @@
-# ⚡ GameReady PC Doctor (v2.5)
+# ⚡ GameReady PC Doctor (v2.6)
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows"/>
   <img src="https://img.shields.io/badge/GPU%20Support-NVIDIA%20%7C%20AMD%20%7C%20Intel-76B900?style=for-the-badge" alt="Universal GPU"/>
   <img src="https://img.shields.io/badge/PowerShell-5.1%20%7C%207%2B-5391FE?style=for-the-badge&logo=powershell&logoColor=white" alt="PowerShell"/>
+  <img src="https://img.shields.io/badge/LoL%20%26%20Vanguard-Pro--Play%20Optimizer-C89B3C?style=for-the-badge" alt="LoL Optimizer"/>
   <img src="https://img.shields.io/badge/WinGet-Post--Format%20Setup-10B981?style=for-the-badge" alt="WinGet Automation"/>
-  <img src="https://img.shields.io/badge/Reports-HTML%20%7C%20PDF%20Export-38BDF8?style=for-the-badge" alt="PDF Reports"/>
   <img src="https://img.shields.io/badge/UI-Native%20WPF%20XAML-6366F1?style=for-the-badge" alt="WPF UI"/>
 </p>
 
-O **GameReady PC Doctor** é uma suíte portátil profissional de código aberto (**100% nativa, Zero-Install**) para Windows 10 e 11 que audita gargalos profundos de hardware/sistema, otimiza latência de entrada e rede, repara erros de anti-cheat, automatiza a instalação pós-formatação via **WinGet** e gera instantaneamente um **Laudo Técnico Profissional (HTML/PDF)** pronto para clientes e técnicos de informática.
+O **GameReady PC Doctor** é uma suíte portátil profissional de código aberto (**100% nativa, Zero-Install**) para Windows 10 e 11 que audita gargalos profundos de hardware/sistema, otimiza latência de entrada e rede, oferece uma central competitiva dedicada para **League of Legends** e **Riot Vanguard**, automatiza a instalação pós-formatação via **WinGet** e gera instantaneamente um **Laudo Técnico Profissional (HTML/PDF)** pronto para clientes e técnicos de informática.
 
 ---
 
-## 🗂️ Visão Geral das 7 Abas & Módulos Integrados
+## 🗂️ Visão Geral das 8 Abas & Módulos Integrados
 
 ### 1. 🚀 Diagnóstico & Otimização de Gargalos
 - **Suporte Universal Multi-GPU (Resizable BAR / SAM):**
@@ -38,15 +38,23 @@ O **GameReady PC Doctor** é uma suíte portátil profissional de código aberto
 - **Serviço VGC (Erros VAN 1067 / VAN 84):** Reparo em 1 clique para configurar o serviço `vgc` como **Automático** e iniciá-lo imediatamente.
 - **Integridade de Boot & Assinatura de Drivers (Erros VAN 128 / VAN 57):** Reparo em 1 clique via `bcdedit` para desativar `testsigning` e `nointegritychecks`.
 
-### 5. 🌐 Rede & Ping Gamer (TCP/IP & DNS Competitivo)
+### 5. ⚔️ Central Competitiva — League of Legends (Summoner's Rift & Cliente)
+- **Detecção Automática da Instalação & Região:** Localiza automaticamente o diretório do LoL via `RiotClientInstalls.json`, registro do Windows ou varredura de unidades, além da região configurada (`LeagueClientSettings.yaml`), oferecendo o botão **⚡ Otimizar Tudo p/ LoL (1 Clique)**.
+- **Prioridade Alta de CPU & GPU Dedicada (`League of Legends.exe`):** Vincula `GpuPreference=2` no agendador DirectX do Windows e `CpuPriorityClass = 3` (*High Priority* em `Image File Execution Options`), evitando quedas de FPS em *teamfights* 5v5 no Barão/Ancião.
+- **Clique Instantâneo (Sem FSO, High-DPI 1:1 & GameDVR Off):** Aplica `~ DISABLEDXMAXIMIZEDWINDOWEDMODE HIGHDPIAWARE` no executável da partida e desativa gravações em segundo plano do Xbox GameDVR, eliminando *input lag* no *kiting/orbwalking* e telas pretas no `Alt+Tab`.
+- **Preset Gráfico Pro-Play Cirúrgico (`game.cfg` + Backup Reversível):** Desativa sombras (`ShadowQuality=0`), enfeites de mapa (`HideEyeCandy=1`, `ShowGodray=0`), V-Sync e Previsão de Movimento em Tela Cheia Exclusiva (`WindowMode=0`) **sem alterar seus atalhos, sensibilidade, áudio ou HUD**, criando backup automático (`game.cfg.gameready.bak`) restaurável em 1 clique.
+- **League Client Ultra-Leve (`LCULocalPreferences.yaml`):** Ativa o Modo de Baixa Especificação e o fechamento automático dos processos Chromium (`LeagueClientUxRender.exe`) durante a partida, liberando até **1,5 GB de RAM** (com botão de retorno ao modo padrão).
+- **Limpeza de WebCache CEF & Diagnóstico de Jitter:** Limpa com segurança `Saved\webcache` (corrigindo travamentos na Loja/Espólios e pós-jogo) + `Logs`, e mede o **Jitter médio em ms** entre pacotes para avaliar estabilidade de *kiting* e desvio de *skillshots*.
+
+### 6. 🌐 Rede & Ping Gamer (TCP/IP & DNS Competitivo)
 - **Eliminação do Algoritmo de Nagle (`TcpAckFrequency=1` & `TCPNoDelay=1`):** Transmissão imediata de pacotes TCP sem retenção de buffer.
 - **Desativação de Network Throttling:** Libera `NetworkThrottlingIndex = 0xFFFFFFFF` e `SystemResponsiveness = 0`.
 - **DNS Gamer em 1 Clique & Diagnóstico de Ping:** Alternância rápida entre **Cloudflare (`1.1.1.1`)**, **Google (`8.8.8.8`)** e **DHCP**, medição de ping em tempo real e limpeza `Flush DNS` + `Winsock Reset`.
 
-### 6. 🎯 Estimador Visual de FPS por Jogo (1080p, 1% Low & 1440p)
+### 7. 🎯 Estimador Visual de FPS por Jogo (1080p, 1% Low & 1440p)
 - Cruza o índice do modelo de CPU, GPU dedicada/integrada, Dual-Channel e otimizações ativas para estimar **Média 1080p**, **1% Low** e **Média 1440p** em 8 jogos (*Valorant, CS2, League of Legends, Fortnite, GTA V / FiveM, Warzone, Red Dead Redemption 2 e Cyberpunk 2077*), exibindo também o ganho potencial (`+% FPS`) caso haja gargalos pendentes.
 
-### 7. 📦 Central Pós-Formatação: Drivers, Runtimes & Apps Gamer (WinGet)
+### 8. 📦 Central Pós-Formatação: Drivers, Runtimes & Apps Gamer (WinGet)
 - **Verificação Instantânea de Runtimes Anti-Erro DLL:** Detecta se o **Visual C++ 2015–2022 (x64/x86)** e o **.NET Desktop Runtime 8.0** já estão instalados, prevenindo falhas de `VCRUNTIME140.dll` e `MSVCP140.dll` em PCs recém-formatados.
 - **Assistente Oficial de Drivers por GPU & Windows Update:** Atalho inteligente adaptado à placa detectada (**NVIDIA App / GeForce Experience**, **AMD Software: Adrenalin Auto-Detect** ou **Intel Driver & Support Assistant**) + disparo automático de varredura de chipset/áudio/rede no Windows Update (`UsoClient StartScan`).
 - **Instalação Silenciosa em Lote (15 Pacotes Oficiais WinGet):**

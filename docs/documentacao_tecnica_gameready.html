@@ -194,7 +194,7 @@
   <div class="cover-meta-grid">
     <div class="cover-meta-item">
       <strong>Versão do Sistema</strong>
-      <span>v2.5.0 (7 Módulos Integrados)</span>
+      <span>v2.6.0 (8 Módulos Integrados)</span>
     </div>
     <div class="cover-meta-item">
       <strong>Plataformas Suportadas</strong>
@@ -239,9 +239,9 @@ Diferente de utilitários comerciais pesados que instalam serviços residentes e
 </ul>
 
 <div class="diagram-box">+-----------------------------------------------------------------------------------+
-|                        INTERFACE NATIVA WPF / XAML (7 ABAS)                       |
-|  [1. Diagnóstico] [2. Upgrades] [3. Checklist] [4. Vanguard] [5. Rede]            |
-|  [6. Estimador FPS] [7. Pós-Formatação &amp; WinGet] + [Laudo HTML/PDF &amp; Restore]     |
+|                        INTERFACE NATIVA WPF / XAML (8 ABAS)                       |
+|  [1. Diagnóstico] [2. Upgrades] [3. Checklist] [4. Vanguard] [5. League of Legends]|
+|  [6. Rede] [7. Estimador FPS] [8. Pós-Formatação &amp; WinGet] + [Laudo HTML/PDF]     |
 +-----------------------------------------+-----------------------------------------+
                                           |
                                           v
@@ -339,6 +339,17 @@ Jogos competitivos modernos como <i>Valorant</i> e <i>League of Legends</i> oper
     </tr>
   </tbody>
 </table>
+
+<h1>4.1 Central de Otimização Competitiva — League of Legends (Aba 5)</h1>
+<p>
+A engine DirectX 11 do <i>League of Legends</i> apresenta particularidades arquiteturais conhecidas: forte dependência de desempenho <i>Single-Thread</i> de CPU em lutas 5v5 tardias e alto consumo de memória/CPU em segundo plano pelos processos Chromium (<code>LeagueClientUxRender.exe</code>). O módulo especializado executa localização automática da instalação via <code>C:\ProgramData\Riot Games\RiotClientInstalls.json</code> e opera em seis camadas:
+</p>
+<ul>
+  <li><strong>Agendamento de GPU &amp; Prioridade de CPU (IFEO):</strong> Grava <code>GpuPreference=2;</code> em <code>DirectX\UserGpuPreferences</code> e define <code>CpuPriorityClass = 3</code> (High) em <code>Image File Execution Options\League of Legends.exe\PerfOptions</code>.</li>
+  <li><strong>Bypass de DWM / FSO, High-DPI &amp; GameDVR:</strong> Registra <code>~ DISABLEDXMAXIMIZEDWINDOWEDMODE HIGHDPIAWARE</code> em <code>AppCompatFlags\Layers</code> e desativa <code>AppCaptureEnabled</code> / <code>GameDVR_Enabled</code> para eliminar atraso no clique direito (<i>kiting/orbwalking</i>).</li>
+  <li><strong>Edição Cirúrgica de <code>Config\game.cfg</code> com Backup Reversível:</strong> Aplica <code>WindowMode=0</code>, <code>WaitForVerticalSync=0</code>, <code>HideEyeCandy=1</code>, <code>ShowGodray=0</code>, <code>PredictMovement=0</code> e <code>ShadowQuality=0</code> preservando integralmente atalhos, sensibilidade e HUD, mantendo cópia original em <code>game.cfg.gameready.bak</code>.</li>
+  <li><strong>Otimização CEF em <code>LCULocalPreferences.yaml</code> &amp; Limpeza de <code>Saved\webcache</code>:</strong> Habilita <code>closeLeagueClientDuringGame: true</code> e <code>potatoModeEnabled: true</code> (com trava de segurança caso o cliente esteja aberto), limpa caches corrompidos da Loja/Espólios e mede o <strong>Jitter médio (ms)</strong> entre pacotes ICMP.</li>
+</ul>
 
 <h1>5. Engenharia de Rede Competitiva e Redução de Latência</h1>
 <ul>
