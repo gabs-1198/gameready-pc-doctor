@@ -2643,7 +2643,12 @@ function Get-LolIniValue($filePath, $sectionName, $keyName) {
 
 # Helper: Surgically update keys per [Section] in game.cfg without touching keybinds/audio/HUD
 function Set-LolIniValues($filePath, [hashtable]$sectionUpdates) {
-    $lines = if (Test-Path $filePath) { [System.Collections.Generic.List[string]]::new([string[]](Get-Content $filePath -Encoding UTF8)) } else { [System.Collections.Generic.List[string]]::new() }
+    [System.Collections.Generic.List[string]]$lines = [System.Collections.Generic.List[string]]::new()
+    if (Test-Path -LiteralPath $filePath) {
+        foreach ($ln in @([System.IO.File]::ReadAllLines($filePath))) {
+            $null = $lines.Add([string]$ln)
+        }
+    }
 
     foreach ($sec in $sectionUpdates.Keys) {
         $kvMap = $sectionUpdates[$sec]
@@ -2662,10 +2667,10 @@ function Set-LolIniValues($filePath, [hashtable]$sectionUpdates) {
         }
 
         if ($secStart -lt 0) {
-            if ($lines.Count -gt 0 -and $lines[$lines.Count - 1].Trim() -ne "") { $lines.Add("") }
-            $lines.Add("[$sec]")
+            if ($lines.Count -gt 0 -and $lines[$lines.Count - 1].Trim() -ne "") { $null = $lines.Add("") }
+            $null = $lines.Add("[$sec]")
             foreach ($k in $kvMap.Keys) {
-                $lines.Add("$k=$($kvMap[$k])")
+                $null = $lines.Add("$k=$($kvMap[$k])")
             }
         } else {
             foreach ($k in $kvMap.Keys) {
@@ -2687,7 +2692,7 @@ function Set-LolIniValues($filePath, [hashtable]$sectionUpdates) {
     }
 
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    [System.IO.File]::WriteAllLines($filePath, $lines.ToArray(), $utf8NoBom)
+    [System.IO.File]::WriteAllLines($filePath, [string[]]@($lines), $utf8NoBom)
 }
 
 # Helper: Check if LeagueClient or League of Legends match is currently running
@@ -2748,18 +2753,12 @@ function Update-LolOptimizerTab {
     $hasGpuHigh = $false
     $hasCpuHigh = $false
     try {
-        $gpuPrefPath = "HKCU:\Software\Microsoft\DirectX\UserGpuPreferences"
-        if (Test-Path $gpuPrefPath) {
-            $gVal = (Get-ItemProperty -Path $gpuPrefPath -Name $gameExe -ErrorAction SilentlyContinue).$gameExe
-            if ($gVal -match "GpuPreference=2") { $hasGpuHigh = $true }
-        }
+        $gVal = [Microsoft.Win32.Registry]::GetValue("HKEY_CURRENT_USER\Software\Microsoft\DirectX\UserGpuPreferences", $gameExe, "")
+        if ("$gVal" -match "GpuPreference=2") { $hasGpuHigh = $true }
     } catch {}
     try {
-        $perfPath = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\League of Legends.exe\PerfOptions"
-        if (Test-Path $perfPath) {
-            $cVal = (Get-ItemProperty -Path $perfPath -Name "CpuPriorityClass" -ErrorAction SilentlyContinue).CpuPriorityClass
-            if ($cVal -eq 3) { $hasCpuHigh = $true }
-        }
+        $cVal = [Microsoft.Win32.Registry]::GetValue("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\League of Legends.exe\PerfOptions", "CpuPriorityClass", $null)
+        if ($null -ne $cVal -and [int]$cVal -eq 3) { $hasCpuHigh = $true }
     } catch {}
     $gpuCpuOk = ($hasGpuHigh -and $hasCpuHigh)
 
@@ -2781,18 +2780,15 @@ function Update-LolOptimizerTab {
     $hasFsoOff = $false
     $hasDvrOff = $false
     try {
-        $layersPath = "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers"
-        if (Test-Path $layersPath) {
-            $lVal = (Get-ItemProperty -Path $layersPath -Name $gameExe -ErrorAction SilentlyContinue).$gameExe
-            if ($lVal -match "DISABLEDXMAXIMIZEDWINDOWEDMODE" -and $lVal -match "HIGHDPIAWARE") {
-                $hasFsoOff = $true
-            }
+        $lVal = [Microsoft.Win32.Registry]::GetValue("HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers", $gameExe, "")
+        if ("$lVal" -match "DISABLEDXMAXIMIZEDWINDOWEDMODE" -and "$lVal" -match "HIGHDPIAWARE") {
+            $hasFsoOff = $true
         }
     } catch {}
     try {
-        $dvrVal = (Get-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR" -Name "AppCaptureEnabled" -ErrorAction SilentlyContinue).AppCaptureEnabled
-        $gcsVal = (Get-ItemProperty -Path "HKCU:\System\GameConfigStore" -Name "GameDVR_Enabled" -ErrorAction SilentlyContinue).GameDVR_Enabled
-        if (($null -ne $dvrVal -and $dvrVal -eq 0) -or ($null -ne $gcsVal -and $gcsVal -eq 0)) {
+        $dvrVal = [Microsoft.Win32.Registry]::GetValue("HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR", "AppCaptureEnabled", $null)
+        $gcsVal = [Microsoft.Win32.Registry]::GetValue("HKEY_CURRENT_USER\System\GameConfigStore", "GameDVR_Enabled", $null)
+        if (($null -ne $dvrVal -and [int]$dvrVal -eq 0) -or ($null -ne $gcsVal -and [int]$gcsVal -eq 0)) {
             $hasDvrOff = $true
         }
     } catch {}
@@ -2893,7 +2889,7 @@ function Update-LolOptimizerTab {
     $BtnLolOpenFolder.IsEnabled = $true
 
     # Overall Banner Score for LoL
-    $checksDone = @($gpuCpuOk, $inputOk, $cfgOk, $clientOk) | Where-Object { $_ -eq $true }
+    $checksDone = @(@($gpuCpuOk, $inputOk, $cfgOk, $clientOk) | Where-Object { $_ -eq $true })
     $doneCount = $checksDone.Count
     $BtnLolOptimizeAll.IsEnabled = $true
 
@@ -2926,31 +2922,17 @@ function Update-LolOptimizerTab {
 function Invoke-LolGpuCpuOptimization {
     $lol = $global:DiagnosticState.LoL
     if (-not $lol -or -not $lol.Installed) { return }
-    $gpuPrefPath = "HKCU:\Software\Microsoft\DirectX\UserGpuPreferences"
-    if (-not (Test-Path $gpuPrefPath)) { New-Item -Path $gpuPrefPath -Force | Out-Null }
-    Set-ItemProperty -Path $gpuPrefPath -Name $lol.GameExe -Value "GpuPreference=2;" -Type String
-
-    $ifeoBase = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\League of Legends.exe"
-    $perfPath = Join-Path $ifeoBase "PerfOptions"
-    if (-not (Test-Path $perfPath)) { New-Item -Path $perfPath -Force | Out-Null }
-    Set-ItemProperty -Path $perfPath -Name "CpuPriorityClass" -Value 3 -Type DWord
+    [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\Software\Microsoft\DirectX\UserGpuPreferences", $lol.GameExe, "GpuPreference=2;", [Microsoft.Win32.RegistryValueKind]::String)
+    [Microsoft.Win32.Registry]::SetValue("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\League of Legends.exe\PerfOptions", "CpuPriorityClass", 3, [Microsoft.Win32.RegistryValueKind]::DWord)
 }
 
 function Invoke-LolInputOptimization {
     $lol = $global:DiagnosticState.LoL
     if (-not $lol -or -not $lol.Installed) { return }
-    $layersPath = "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers"
-    if (-not (Test-Path $layersPath)) { New-Item -Path $layersPath -Force | Out-Null }
-    Set-ItemProperty -Path $layersPath -Name $lol.GameExe -Value "~ DISABLEDXMAXIMIZEDWINDOWEDMODE HIGHDPIAWARE" -Type String
-
-    $dvrPath = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR"
-    if (-not (Test-Path $dvrPath)) { New-Item -Path $dvrPath -Force | Out-Null }
-    Set-ItemProperty -Path $dvrPath -Name "AppCaptureEnabled" -Value 0 -Type DWord
-
-    $gcsPath = "HKCU:\System\GameConfigStore"
-    if (-not (Test-Path $gcsPath)) { New-Item -Path $gcsPath -Force | Out-Null }
-    Set-ItemProperty -Path $gcsPath -Name "GameDVR_Enabled" -Value 0 -Type DWord
-    Set-ItemProperty -Path $gcsPath -Name "GameDVR_FSEBehaviorMode" -Value 2 -Type DWord
+    [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers", $lol.GameExe, "~ DISABLEDXMAXIMIZEDWINDOWEDMODE HIGHDPIAWARE", [Microsoft.Win32.RegistryValueKind]::String)
+    [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR", "AppCaptureEnabled", 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+    [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\System\GameConfigStore", "GameDVR_Enabled", 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+    [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\System\GameConfigStore", "GameDVR_FSEBehaviorMode", 2, [Microsoft.Win32.RegistryValueKind]::DWord)
 }
 
 function Invoke-LolCfgPreset {
