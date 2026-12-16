@@ -194,7 +194,7 @@
   <div class="cover-meta-grid">
     <div class="cover-meta-item">
       <strong>Versão do Sistema</strong>
-      <span>v2.6.0 (8 Módulos Integrados)</span>
+      <span>v2.7.0 (9 Módulos Integrados)</span>
     </div>
     <div class="cover-meta-item">
       <strong>Plataformas Suportadas</strong>
@@ -239,9 +239,9 @@ Diferente de utilitários comerciais pesados que instalam serviços residentes e
 </ul>
 
 <div class="diagram-box">+-----------------------------------------------------------------------------------+
-|                        INTERFACE NATIVA WPF / XAML (8 ABAS)                       |
+|                        INTERFACE NATIVA WPF / XAML (9 ABAS)                       |
 |  [1. Diagnóstico] [2. Upgrades] [3. Checklist] [4. Vanguard] [5. League of Legends]|
-|  [6. Rede] [7. Estimador FPS] [8. Pós-Formatação &amp; WinGet] + [Laudo HTML/PDF]     |
+|  [6. Valorant &amp; Deadlock] [7. Rede] [8. Estimador FPS] [9. Pós-Formatação WinGet]  |
 +-----------------------------------------+-----------------------------------------+
                                           |
                                           v
@@ -296,9 +296,15 @@ Diferente de utilitários comerciais pesados que instalam serviços residentes e
 
 <div class="page-break"></div>
 
-<h1>3. Otimizações de Sistema, Caches Multi-GPU e Precisão 1:1</h1>
+<h1>3. Otimizações Sob Medida por Peça, Caches Multi-GPU e Precisão 1:1</h1>
+<p>
+A <strong>Aba 1 (🚀 Diagnóstico)</strong> conta com um motor dinâmico (<code>Update-HardwareSpecificDiagnosticsTab</code>) que inspeciona cada componente físico e o sistema operacional do computador onde o script foi executado, gerando recomendações e botões de aplicação em 1 clique específicos para aquele hardware:
+</p>
 <ul>
-  <li><strong>Plano de Energia Desempenho Máximo:</strong> Desbloqueia o esquema oculto de estações de trabalho da Microsoft via <code>powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61</code> e o define como ativo, eliminando micro-stutters causados por <i>core parking</i> e transições de estado C-State.</li>
+  <li><strong>Processador (CPU):</strong> Identifica topologia AMD Ryzen / X3D ou Intel Híbrida e aplica <code>Win32PrioritySeparation = 0x26</code> (38 decimal) + <i>Core Unparking</i> (<code>CPMINCORES = 100</code> via <code>powercfg</code>).</li>
+  <li><strong>Placa de Vídeo (GPU):</strong> Configura <code>Multimedia\SystemProfile\Tasks\Games</code> (<code>GPU Priority = 8</code>, <code>Scheduling Category = High</code>) e aplica ajuste condicional por fabricante: <strong>HAGS</strong> (<code>HwSchMode = 2</code>) para NVIDIA, desativação de <strong>ULPS</strong> (<code>EnableUlps = 0</code>) para AMD Radeon, ou desativação de transparências para iGPUs.</li>
+  <li><strong>Memória RAM &amp; Disco <code>C:</code>:</strong> Calibra <code>SvcHostSplitThresholdInKB</code> exatamente para a RAM instalada em KB, desativa apps em segundo plano em sistemas &le; 16 GB, desliga carimbo NTFS <code>disablelastaccess</code> + verifica <code>TRIM</code> em SSDs/NVMe e preserva <code>SysMain</code> em HDDs mecânicos.</li>
+  <li><strong>Sistema Operacional &amp; Chassi (Desktop vs. Notebook):</strong> Desativa upload P2P do Windows Update (<code>DODownloadMode = 0</code>), GameDVR, aceleração do mouse (<code>MouseSpeed = 0</code>) e economia PCIe ASPM na tomada, além do plano <strong>Desempenho Máximo</strong> (<code>e9a42b02-d5df-448d-aa00-03f14749eb61</code>).</li>
   <li><strong>Isolamento de Núcleo (VBS / Memory Integrity):</strong> Consulta <code>Win32_DeviceGuard</code> (<code>VirtualizationBasedSecurityStatus -eq 2</code>) para identificar perda de 3% a 8% de FPS por sobrecarga de hipervisor.</li>
   <li><strong>Calibração de Mira 1:1 (Raw Mouse Input):</strong> Zera as chaves <code>MouseSpeed</code>, <code>MouseThreshold1</code> e <code>MouseThreshold2</code> em <code>HKCU:\Control Panel\Mouse</code>, removendo a curva de aceleração não-linear do ponteiro do Windows.</li>
   <li><strong>Limpeza Universal de Shaders:</strong> Varre e remove com segurança caches obsoletos compilados por drivers antigos em placas <strong>NVIDIA</strong> (<code>DXCache</code>, <code>GLCache</code>, <code>D3DSCache</code>), <strong>AMD Radeon</strong> (<code>DxCache</code>, <code>D3DCache</code>, <code>OglCache</code>) e <strong>Intel Arc</strong> (<code>ShaderCache</code>), além de <code>%TEMP%</code> e <code>CrashDumps</code>.</li>
@@ -351,6 +357,15 @@ A engine DirectX 11 do <i>League of Legends</i> apresenta particularidades arqui
   <li><strong>Otimização CEF em <code>LCULocalPreferences.yaml</code> &amp; Limpeza de <code>Saved\webcache</code>:</strong> Habilita <code>closeLeagueClientDuringGame: true</code> e <code>potatoModeEnabled: true</code> (com trava de segurança caso o cliente esteja aberto), limpa caches corrompidos da Loja/Espólios e mede o <strong>Jitter médio (ms)</strong> entre pacotes ICMP.</li>
 </ul>
 
+<h1>4.2 Central Competitiva Dupla — VALORANT &amp; Deadlock (Aba 6)</h1>
+<p>
+A <strong>Aba 6 (🎯 Valorant &amp; Deadlock)</strong> incorpora uma arquitetura de sub-navegação com dois motores dedicados para os principais shooters táticos/híbridos competitivos da atualidade, preservando backups reversíveis (<code>.gameready.bak</code>) sem bloquear arquivos como somente leitura:
+</p>
+<ul>
+  <li><strong>Módulo VALORANT (Unreal Engine 4/5 &amp; 128-Tick):</strong> Detecta automaticamente <code>VALORANT-Win64-Shipping.exe</code> e perfis em <code>%LOCALAPPDATA%\VALORANT\Saved\Config\*\Windows\GameUserSettings.ini</code>; vincula GPU máxima + <code>CpuPriorityClass=3</code>, remove Fullscreen Optimizations (FSO) + GameDVR, aplica o <i>Preset Radiante</i> em <code>ScalabilityGroups</code> preservando mira/sensibilidade, reduz prioridade em segundo plano do <code>RiotClientUxRender.exe</code> (<code>CpuPriorityClass=5</code>) e audita o Jitter frente à janela sub-frame de <strong>7.8 ms (128-tick)</strong>.</li>
+  <li><strong>Módulo DEADLOCK (Valve Source 2 • AppID <code>1422450</code>):</strong> Analisa <code>libraryfolders.vdf</code> da Steam em múltiplas unidades para localizar <code>deadlock.exe</code>, gera <code>game\citadel\cfg\autoexec.cfg</code> compatível com VAC (<code>fps_max 0</code>, <code>engine_low_latency_sleep_after_client_tick true</code>, <code>rate 786432</code>, <code>cl_interp_ratio 1</code>), otimiza cirurgicamente <code>userdata\*\1422450\local\cfg\video.txt</code> (desligando Motion Blur, V-Sync, Sombras, Bloom, Fog e SSAO e ativando Low Latency), limpa <code>shadercache\1422450</code> + dumps <code>.mdmp</code> e gera opções de inicialização Steam calibradas para a contagem física de núcleos da CPU.</li>
+</ul>
+
 <h1>5. Engenharia de Rede Competitiva e Redução de Latência</h1>
 <ul>
   <li><strong>Desativação do Algoritmo de Nagle:</strong> Localiza a interface ativa em <code>HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\{GUID}</code> e aplica <code>TcpAckFrequency = 1</code> e <code>TCPNoDelay = 1</code>, impedindo o agrupamento artificial de pacotes TCP pequenos.</li>
@@ -393,7 +408,7 @@ Por fim, o botão <strong>📄 Gerar Laudo Técnico</strong> consolida todos os 
 </p>
 
 <div style="margin-top:30px; padding-top:12px; border-top:1px solid #cbd5e1; text-align:center; font-size:8pt; color:#64748b;">
-  GameReady PC Doctor v2.5.0 — Especificação Técnica Oficial — Desenvolvido por Gabriel Lopes (Licença MIT)
+  GameReady PC Doctor v2.7.0 — Especificação Técnica Oficial — Desenvolvido por Gabriel Lopes (Licença MIT)
 </div>
 
 </body>
