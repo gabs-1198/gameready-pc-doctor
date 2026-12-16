@@ -10,8 +10,8 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="GameReady PC Doctor - Diagnóstico, Otimização, League of Legends, Pós-Formatação e Upgrades" 
-        Height="860" Width="1250" 
+        Title="GameReady PC Doctor - Diagnóstico, Valorant, Deadlock, League of Legends, Pós-Formatação e Upgrades" 
+        Height="870" Width="1290" 
         WindowStartupLocation="CenterScreen" 
         Background="#0F111A" 
         Foreground="#ECEFF4"
@@ -46,13 +46,13 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
         <Style TargetType="TabItem">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="#94A3B8"/>
-            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontSize" Value="12"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Padding" Value="9,9"/>
+            <Setter Property="Padding" Value="7,8"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TabItem">
-                        <Border Name="Border" Background="{TemplateBinding Background}" BorderThickness="0,0,0,3" BorderBrush="Transparent" Margin="0,0,4,0">
+                        <Border Name="Border" Background="{TemplateBinding Background}" BorderThickness="0,0,0,3" BorderBrush="Transparent" Margin="0,0,2,0">
                             <ContentPresenter ContentSource="Header" Margin="{TemplateBinding Padding}"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -103,10 +103,42 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
 
         <!-- Navigation Tabs -->
         <TabControl Grid.Row="2" Background="Transparent" BorderThickness="0">
-            <!-- TAB 1: OTIMIZADOR DE GARGALOS -->
+            <!-- TAB 1: DIAGNÓSTICO POR PEÇA E OTIMIZADOR DE GARGALOS -->
             <TabItem Header="🚀 Diagnóstico">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,15,0,0">
-                    <Grid>
+                    <StackPanel>
+                        <!-- Hero Banner: Diagnóstico Sob Medida por Peça & Sistema -->
+                        <Border Background="#1E2235" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                        <TextBlock Text="🧬 Diagnóstico Sob Medida — Peça por Peça &amp; Sistema" FontSize="18" FontWeight="Bold" Foreground="#38BDF8"/>
+                                        <Border Background="#6366F1" CornerRadius="6" Padding="8,2" Margin="10,2,0,2">
+                                            <TextBlock Text="AUTO-DETECÇÃO DE HARDWARE" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Name="TxtSpecProfileSummary" Text="Analisando CPU, GPU, Memória RAM, Disco C:, Chassi e Windows para gerar recomendações exatas..." FontSize="13" Foreground="#94A3B8" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Name="BtnOptimizeAllSpecs" Content="⚡ Otimizar Tudo p/ Este PC (1 Clique)" Background="#10B981" Margin="0,0,10,0" Height="38"/>
+                                    <Border Name="BadgeSpecOverall" Background="#334155" CornerRadius="8" Padding="14,8" VerticalAlignment="Center">
+                                        <TextBlock Name="TxtBadgeSpecOverall" Text="ANALISANDO..." FontSize="12" FontWeight="Bold" Foreground="White"/>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Dynamic Per-Component Optimization Cards -->
+                        <UniformGrid Name="ContainerSpecOptimizations" Columns="2" VerticalAlignment="Top" Margin="0,0,0,10"/>
+
+                        <!-- Section Header: Classic 8-Pillar Hardware & Windows Audit -->
+                        <TextBlock Text="📊 Auditoria Técnica dos 8 Pilares Fundamentais" FontSize="15" FontWeight="Bold" Foreground="#E2E8F0" Margin="2,4,0,12"/>
+
+                        <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
@@ -237,6 +269,7 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
                             </StackPanel>
                         </Border>
                     </Grid>
+                    </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
@@ -523,7 +556,7 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
                                 </StackPanel>
                             </Border>
 
-                            <!-- Card 6: Jitter & Kiting Stability Diagnostic -->
+                                    <!-- Card 6: Jitter & Kiting Stability Diagnostic -->
                             <Border Grid.Row="2" Grid.Column="1" Background="#1E2235" CornerRadius="12" Padding="18" Margin="10,0,0,0">
                                 <StackPanel>
                                     <Grid Margin="0,0,0,10">
@@ -537,6 +570,310 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
                                 </StackPanel>
                             </Border>
                         </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB VALORANT & DEADLOCK COMPETITIVE OPTIMIZER -->
+            <TabItem Header="🎯 Valorant &amp; Deadlock">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,15,0,0">
+                    <StackPanel>
+                        <!-- Sub-Navigation Pill Selector -->
+                        <Border Background="#181C2E" CornerRadius="10" Padding="8" Margin="0,0,0,14">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" Name="BtnSwitchValorant" Content="🎯 VALORANT (Riot Games • Unreal Engine • 128-Tick)" Background="#E11D48" Margin="0,0,6,0" Height="38"/>
+                                <Button Grid.Column="1" Name="BtnSwitchDeadlock" Content="🔮 DEADLOCK (Valve • Source 2 • 6v6 Shooter)" Background="#2A3048" Margin="6,0,0,0" Height="38"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- ================= PANEL 1: VALORANT ================= -->
+                        <StackPanel Name="PanelValorant" Visibility="Visible">
+                            <!-- Top Header Banner for Valorant -->
+                            <Border Background="#1E2235" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                            <TextBlock Text="🎯 Central Competitiva — VALORANT" FontSize="18" FontWeight="Bold" Foreground="#FB7185"/>
+                                            <Border Background="#E11D48" CornerRadius="6" Padding="8,2" Margin="10,2,0,2">
+                                                <TextBlock Text="UNREAL ENGINE &amp; 128-TICK" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Name="TxtValOverall" Text="Localizando diretório do VALORANT e perfis GameUserSettings.ini..." FontSize="13" Foreground="#94A3B8" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Name="BtnValOptimizeAll" Content="⚡ Otimizar Tudo p/ Valorant (1 Clique)" Background="#E11D48" Margin="0,0,10,0" Height="38"/>
+                                        <Border Name="BadgeValOverall" Background="#334155" CornerRadius="8" Padding="14,8" VerticalAlignment="Center">
+                                            <TextBlock Name="TxtBadgeValOverall" Text="ANALISANDO..." FontSize="12" FontWeight="Bold" Foreground="White"/>
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- Valorant 6 Cards Grid (3x2) -->
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Val Card 1: GPU High Perf & CPU High Priority -->
+                                <Border Grid.Row="0" Grid.Column="0" Background="#1E2235" CornerRadius="12" Padding="18" Margin="0,0,10,14">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,10">
+                                            <TextBlock Text="🖥️ Prioridade Alta de CPU &amp; GPU Dedicada" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                            <Border Name="BadgeValGpuCpu" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                                <TextBlock Name="TxtBadgeValGpuCpu" Text="Checando..." FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Name="TxtDescValGpuCpu" Text="O Valorant é intensivo em CPU (Render Thread). Vincular 'VALORANT-Win64-Shipping.exe' à GPU máxima e CPU High Priority eleva o 1% Low durante execs com smokes/ults." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                        <Button Name="BtnValGpuCpu" Content="⚡ Vincular GPU Máxima &amp; Prioridade Alta" Background="#10B981"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Val Card 2: Zero Aim Input Lag (FSO, High-DPI & GameDVR) -->
+                                <Border Grid.Row="0" Grid.Column="1" Background="#1E2235" CornerRadius="12" Padding="18" Margin="10,0,0,14">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,10">
+                                            <TextBlock Text="🎯 Mira Pura 1:1 (Sem FSO, High-DPI &amp; DVR)" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                            <Border Name="BadgeValInput" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                                <TextBlock Name="TxtBadgeValInput" Text="Checando..." FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Name="TxtDescValInput" Text="Desativa Otimizações de Tela Cheia (FSO) no binário Shipping, aplica override High-DPI nativo e desliga o Xbox GameDVR para zero atraso em microajustes e flicks." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                        <Button Name="BtnValInput" Content="🎯 Eliminar Input Lag de Tela Cheia &amp; DVR" Background="#10B981"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Val Card 3: GameUserSettings.ini Radiant Preset -->
+                                <Border Grid.Row="1" Grid.Column="0" Background="#1E2235" CornerRadius="12" Padding="18" Margin="0,0,10,14">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,10">
+                                            <TextBlock Text="⚙️ Preset Radiante (GameUserSettings.ini)" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                            <Border Name="BadgeValIni" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                                <TextBlock Name="TxtBadgeValIni" Text="Checando..." FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Name="TxtDescValIni" Text="Ajusta ScalabilityGroups para Competitivo (Sombras/Efeitos/Pós-Proc em 0, Escala 100%, V-Sync Off e Tela Cheia Exclusiva) preservando mira e sensibilidade." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="2*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0" Name="BtnValApplyIni" Content="🎯 Aplicar Preset Radiante" Background="#E11D48" Margin="0,0,5,0"/>
+                                            <Button Grid.Column="1" Name="BtnValRestoreIni" Content="↩️ Restaurar" Background="#334155" Margin="5,0,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Val Card 4: Vanguard VGC & Riot Client CEF Priority -->
+                                <Border Grid.Row="1" Grid.Column="1" Background="#1E2235" CornerRadius="12" Padding="18" Margin="10,0,0,14">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,10">
+                                            <TextBlock Text="🛡️ Estabilidade Vanguard &amp; Riot Client Leve" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                            <Border Name="BadgeValVanguard" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                                <TextBlock Name="TxtBadgeValVanguard" Text="Checando..." FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Name="TxtDescValVanguard" Text="Garante serviço 'vgc' em Inicialização Automática (evita VAN 1067/84) e reduz a prioridade de CPU do RiotClientUxRender em segundo plano durante a partida." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                        <Button Name="BtnValFixVanguard" Content="🛡️ Estabilizar VGC &amp; Riot Client em Fundo" Background="#4F46E5"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Val Card 5: Logs, CrashDumps & WebCache Cleanup -->
+                                <Border Grid.Row="2" Grid.Column="0" Background="#1E2235" CornerRadius="12" Padding="18" Margin="0,0,10,0">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,10">
+                                            <TextBlock Text="🧹 Limpeza de Logs, Crashes &amp; WebCache" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                            <Border Name="BadgeValCache" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                                <TextBlock Name="TxtBadgeValCache" Text="0 MB" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Name="TxtDescValCache" Text="Remove CrashDumps pesados, logs antigos e cache CEF acumulado em %LOCALAPPDATA%\VALORANT\Saved sem apagar seus perfis ou keybinds." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="2*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0" Name="BtnValCleanCache" Content="🧹 Limpar Logs &amp; Crashes" Background="#4F46E5" Margin="0,0,5,0"/>
+                                            <Button Grid.Column="1" Name="BtnValOpenConfig" Content="📂 Configs" Background="#334155" Margin="5,0,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Val Card 6: 128-Tick Sub-Frame Jitter Check -->
+                                <Border Grid.Row="2" Grid.Column="1" Background="#1E2235" CornerRadius="12" Padding="18" Margin="10,0,0,0">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,10">
+                                            <TextBlock Text="📡 Teste de Estabilidade 128-Tick (7.8ms)" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                            <Border Name="BadgeValJitter" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                                <TextBlock Name="TxtBadgeValJitter" Text="Pronto" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Name="TxtDescValJitter" Text="Servidores 128-tick do Valorant atualizam a cada 7.8ms. Oscilações acima disso causam 'Network Problem', teleporte no strafe e tiros não registrados." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                        <Button Name="BtnValTestJitter" Content="📡 Testar Estabilidade 128-Tick Agora" Background="#10B981"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- ================= PANEL 2: DEADLOCK ================= -->
+                        <StackPanel Name="PanelDeadlock" Visibility="Collapsed">
+                            <!-- Top Header Banner for Deadlock -->
+                            <Border Background="#1E2235" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                            <TextBlock Text="🔮 Central Competitiva — DEADLOCK" FontSize="18" FontWeight="Bold" Foreground="#F59E0B"/>
+                                            <Border Background="#D97706" CornerRadius="6" Padding="8,2" Margin="10,2,0,2">
+                                                <TextBlock Text="VALVE SOURCE 2 • APPID 1422450" FontSize="11" FontWeight="Bold" Foreground="#0F111A"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Name="TxtDlOverall" Text="Localizando biblioteca Steam, binário deadlock.exe e perfis Source 2..." FontSize="13" Foreground="#94A3B8" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Name="BtnDlOptimizeAll" Content="⚡ Otimizar Tudo p/ Deadlock (1 Clique)" Background="#D97706" Margin="0,0,10,0" Height="38"/>
+                                        <Border Name="BadgeDlOverall" Background="#334155" CornerRadius="8" Padding="14,8" VerticalAlignment="Center">
+                                            <TextBlock Name="TxtBadgeDlOverall" Text="ANALISANDO..." FontSize="12" FontWeight="Bold" Foreground="White"/>
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- Deadlock 6 Cards Grid (3x2) -->
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- DL Card 1: GPU Max & CPU High Priority (deadlock.exe) -->
+                                <Border Grid.Row="0" Grid.Column="0" Background="#1E2235" CornerRadius="12" Padding="18" Margin="0,0,10,14">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,10">
+                                            <TextBlock Text="🖥️ Prioridade Alta Source 2 &amp; GPU Dedicada" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                            <Border Name="BadgeDlGpuCpu" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                                <TextBlock Name="TxtBadgeDlGpuCpu" Text="Checando..." FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Name="TxtDescDlGpuCpu" Text="As lutas 6v6 no Patrono com dezenas de creeps/partículas exigem muito da CPU na engine Source 2. Vincula 'deadlock.exe' à GPU máxima e CPU High Priority." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                        <Button Name="BtnDlGpuCpu" Content="⚡ Vincular GPU Máxima &amp; Prioridade Alta" Background="#10B981"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- DL Card 2: Bypass DWM (FSO Off, High-DPI 1:1 & GameDVR Off) -->
+                                <Border Grid.Row="0" Grid.Column="1" Background="#1E2235" CornerRadius="12" Padding="18" Margin="10,0,0,14">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,10">
+                                            <TextBlock Text="🎯 Tracking &amp; Dash-Jump Instantâneo (Sem FSO)" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                            <Border Name="BadgeDlInput" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                                <TextBlock Name="TxtBadgeDlInput" Text="Checando..." FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Name="TxtDescDlInput" Text="Remove a camada de Otimizações de Tela Cheia (FSO), ativa High-DPI 1:1 no 'deadlock.exe' e desliga o GameDVR para tracking fluido de almas (denies) e movimentação." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                        <Button Name="BtnDlInput" Content="🎯 Eliminar Input Lag no Deadlock" Background="#10B981"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- DL Card 3: Competitive autoexec.cfg Generator -->
+                                <Border Grid.Row="1" Grid.Column="0" Background="#1E2235" CornerRadius="12" Padding="18" Margin="0,0,10,14">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,10">
+                                            <TextBlock Text="📜 Gerador Competitivo autoexec.cfg (Source 2)" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                            <Border Name="BadgeDlAutoexec" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                                <TextBlock Name="TxtBadgeDlAutoexec" Text="Checando..." FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Name="TxtDescDlAutoexec" Text="Configura 'game\citadel\cfg\autoexec.cfg' com convars oficiais seguras (fps_max 0, low_latency_sleep, rate máxima 786432 e interp mínima) com backup reversível." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="2*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0" Name="BtnDlApplyAutoexec" Content="🔮 Gerar autoexec.cfg Pro" Background="#D97706" Margin="0,0,5,0"/>
+                                            <Button Grid.Column="1" Name="BtnDlRestoreAutoexec" Content="↩️ Restaurar" Background="#334155" Margin="5,0,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- DL Card 4: Source 2 video.txt Competitive Preset -->
+                                <Border Grid.Row="1" Grid.Column="1" Background="#1E2235" CornerRadius="12" Padding="18" Margin="10,0,0,14">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,10">
+                                            <TextBlock Text="🎬 Otimização Gráfica Source 2 (video.txt)" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                            <Border Name="BadgeDlVideo" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                                <TextBlock Name="TxtBadgeDlVideo" Text="Checando..." FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Name="TxtDescDlVideo" Text="Desativa Motion Blur, V-Sync, SSAO, Bloom, Depth of Field, Fog e Sombras pesadas no 'video.txt' da sua conta Steam, ativando Low Latency (Reflex)." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="2*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0" Name="BtnDlApplyVideo" Content="🎬 Otimizar video.txt" Background="#4F46E5" Margin="0,0,5,0"/>
+                                            <Button Grid.Column="1" Name="BtnDlRestoreVideo" Content="↩️ Restaurar" Background="#334155" Margin="5,0,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- DL Card 5: ShaderCache 1422450 & Crash Dumps Cleanup -->
+                                <Border Grid.Row="2" Grid.Column="0" Background="#1E2235" CornerRadius="12" Padding="18" Margin="0,0,10,0">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,10">
+                                            <TextBlock Text="🧹 ShaderCache Source 2 &amp; Dumps (.mdmp)" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                            <Border Name="BadgeDlCache" HorizontalAlignment="Right" Background="#334155" CornerRadius="6" Padding="8,3">
+                                                <TextBlock Name="TxtBadgeDlCache" Text="0 MB" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Name="TxtDescDlCache" Text="Limpa arquivos .mdmp de crash em 'bin\win64' e caches corrompidos em 'shadercache\1422450' que causam travadinhas após patches frequentes do Deadlock." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="2*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0" Name="BtnDlCleanCache" Content="🧹 Limpar ShaderCache &amp; Dumps" Background="#4F46E5" Margin="0,0,5,0"/>
+                                            <Button Grid.Column="1" Name="BtnDlOpenFolder" Content="📂 Pasta Cfg" Background="#334155" Margin="5,0,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- DL Card 6: Tailored Steam Launch Options -->
+                                <Border Grid.Row="2" Grid.Column="1" Background="#1E2235" CornerRadius="12" Padding="18" Margin="10,0,0,0">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,10">
+                                            <TextBlock Text="🚀 Opções de Inicialização Steam Sob Medida" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                                            <Border Name="BadgeDlLaunch" HorizontalAlignment="Right" Background="#065F46" CornerRadius="6" Padding="8,3">
+                                                <TextBlock Name="TxtBadgeDlLaunch" Text="PRONTO" FontSize="11" FontWeight="Bold" Foreground="#34D399"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Name="TxtDescDlLaunch" Text="Gera e copia os parâmetros ideais da Steam (-novid +exec autoexec.cfg -threads) calibrados para os núcleos reais do seu processador." TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,14" MinHeight="44"/>
+                                        <Button Name="BtnDlCopyLaunch" Content="📋 Copiar Opções de Inicialização Steam" Background="#10B981"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
@@ -832,6 +1169,13 @@ $BtnReescanear = $window.FindName("BtnReescanear")
 $BtnRestauracao = $window.FindName("BtnRestauracao")
 $BtnLaudo = $window.FindName("BtnLaudo")
 
+# Tab 1 Dynamic Per-Component Hardware Diagnostics
+$TxtSpecProfileSummary = $window.FindName("TxtSpecProfileSummary")
+$BtnOptimizeAllSpecs = $window.FindName("BtnOptimizeAllSpecs")
+$BadgeSpecOverall = $window.FindName("BadgeSpecOverall")
+$TxtBadgeSpecOverall = $window.FindName("TxtBadgeSpecOverall")
+$ContainerSpecOptimizations = $window.FindName("ContainerSpecOptimizations")
+
 # Card 1 Rebar
 $BadgeRebar = $window.FindName("BadgeRebar")
 $TxtBadgeRebar = $window.FindName("TxtBadgeRebar")
@@ -1014,6 +1358,89 @@ $TxtBadgeLolJitter = $window.FindName("TxtBadgeLolJitter")
 $TxtDescLolJitter = $window.FindName("TxtDescLolJitter")
 $BtnLolTestJitter = $window.FindName("BtnLolTestJitter")
 
+# Tab Valorant & Deadlock Optimizer
+$BtnSwitchValorant = $window.FindName("BtnSwitchValorant")
+$BtnSwitchDeadlock = $window.FindName("BtnSwitchDeadlock")
+$PanelValorant = $window.FindName("PanelValorant")
+$PanelDeadlock = $window.FindName("PanelDeadlock")
+
+# Valorant Controls
+$TxtValOverall = $window.FindName("TxtValOverall")
+$BtnValOptimizeAll = $window.FindName("BtnValOptimizeAll")
+$BadgeValOverall = $window.FindName("BadgeValOverall")
+$TxtBadgeValOverall = $window.FindName("TxtBadgeValOverall")
+
+$BadgeValGpuCpu = $window.FindName("BadgeValGpuCpu")
+$TxtBadgeValGpuCpu = $window.FindName("TxtBadgeValGpuCpu")
+$TxtDescValGpuCpu = $window.FindName("TxtDescValGpuCpu")
+$BtnValGpuCpu = $window.FindName("BtnValGpuCpu")
+
+$BadgeValInput = $window.FindName("BadgeValInput")
+$TxtBadgeValInput = $window.FindName("TxtBadgeValInput")
+$TxtDescValInput = $window.FindName("TxtDescValInput")
+$BtnValInput = $window.FindName("BtnValInput")
+
+$BadgeValIni = $window.FindName("BadgeValIni")
+$TxtBadgeValIni = $window.FindName("TxtBadgeValIni")
+$TxtDescValIni = $window.FindName("TxtDescValIni")
+$BtnValApplyIni = $window.FindName("BtnValApplyIni")
+$BtnValRestoreIni = $window.FindName("BtnValRestoreIni")
+
+$BadgeValVanguard = $window.FindName("BadgeValVanguard")
+$TxtBadgeValVanguard = $window.FindName("TxtBadgeValVanguard")
+$TxtDescValVanguard = $window.FindName("TxtDescValVanguard")
+$BtnValFixVanguard = $window.FindName("BtnValFixVanguard")
+
+$BadgeValCache = $window.FindName("BadgeValCache")
+$TxtBadgeValCache = $window.FindName("TxtBadgeValCache")
+$TxtDescValCache = $window.FindName("TxtDescValCache")
+$BtnValCleanCache = $window.FindName("BtnValCleanCache")
+$BtnValOpenConfig = $window.FindName("BtnValOpenConfig")
+
+$BadgeValJitter = $window.FindName("BadgeValJitter")
+$TxtBadgeValJitter = $window.FindName("TxtBadgeValJitter")
+$TxtDescValJitter = $window.FindName("TxtDescValJitter")
+$BtnValTestJitter = $window.FindName("BtnValTestJitter")
+
+# Deadlock Controls
+$TxtDlOverall = $window.FindName("TxtDlOverall")
+$BtnDlOptimizeAll = $window.FindName("BtnDlOptimizeAll")
+$BadgeDlOverall = $window.FindName("BadgeDlOverall")
+$TxtBadgeDlOverall = $window.FindName("TxtBadgeDlOverall")
+
+$BadgeDlGpuCpu = $window.FindName("BadgeDlGpuCpu")
+$TxtBadgeDlGpuCpu = $window.FindName("TxtBadgeDlGpuCpu")
+$TxtDescDlGpuCpu = $window.FindName("TxtDescDlGpuCpu")
+$BtnDlGpuCpu = $window.FindName("BtnDlGpuCpu")
+
+$BadgeDlInput = $window.FindName("BadgeDlInput")
+$TxtBadgeDlInput = $window.FindName("TxtBadgeDlInput")
+$TxtDescDlInput = $window.FindName("TxtDescDlInput")
+$BtnDlInput = $window.FindName("BtnDlInput")
+
+$BadgeDlAutoexec = $window.FindName("BadgeDlAutoexec")
+$TxtBadgeDlAutoexec = $window.FindName("TxtBadgeDlAutoexec")
+$TxtDescDlAutoexec = $window.FindName("TxtDescDlAutoexec")
+$BtnDlApplyAutoexec = $window.FindName("BtnDlApplyAutoexec")
+$BtnDlRestoreAutoexec = $window.FindName("BtnDlRestoreAutoexec")
+
+$BadgeDlVideo = $window.FindName("BadgeDlVideo")
+$TxtBadgeDlVideo = $window.FindName("TxtBadgeDlVideo")
+$TxtDescDlVideo = $window.FindName("TxtDescDlVideo")
+$BtnDlApplyVideo = $window.FindName("BtnDlApplyVideo")
+$BtnDlRestoreVideo = $window.FindName("BtnDlRestoreVideo")
+
+$BadgeDlCache = $window.FindName("BadgeDlCache")
+$TxtBadgeDlCache = $window.FindName("TxtBadgeDlCache")
+$TxtDescDlCache = $window.FindName("TxtDescDlCache")
+$BtnDlCleanCache = $window.FindName("BtnDlCleanCache")
+$BtnDlOpenFolder = $window.FindName("BtnDlOpenFolder")
+
+$BadgeDlLaunch = $window.FindName("BadgeDlLaunch")
+$TxtBadgeDlLaunch = $window.FindName("TxtBadgeDlLaunch")
+$TxtDescDlLaunch = $window.FindName("TxtDescDlLaunch")
+$BtnDlCopyLaunch = $window.FindName("BtnDlCopyLaunch")
+
 # Helper function to set badge colors
 function Set-BadgeColor($badge, $textBlock, $text, $type) {
     $textBlock.Text = $text
@@ -1037,21 +1464,30 @@ function Set-BadgeColor($badge, $textBlock, $text, $type) {
     }
 }
 
-# Helper function: Prompt user to restart computer after changes
+# Global state to track pending restart and hold scan results
+$global:PendingRestart = $false
+$global:PendingRestartActions = [System.Collections.Generic.List[string]]::new()
+$global:RestartOnExitConfirmed = $false
+
+# Helper function: Mark restart as pending and notify user (actual restart prompt runs on window close)
 function Ask-RestartPrompt($actionDescription) {
-    $msg = "$actionDescription`n`nDeseja REINICIAR o computador agora para que as alterações entrem em vigor com efeito total e imediato no Windows e nos jogos?`n`n(Recomendamos reiniciar para recarregar todos os novos parâmetros do sistema)."
-    $choice = [System.Windows.MessageBox]::Show(
-        $msg,
-        "Deseja Reiniciar o Computador?",
-        [System.Windows.MessageBoxButton]::YesNo,
-        [System.Windows.MessageBoxImage]::Question
-    )
-    if ($choice -eq [System.Windows.MessageBoxResult]::Yes) {
-        Restart-Computer -Force
+    $global:PendingRestart = $true
+    $summaryLine = ($actionDescription -split "`r?`n" | Where-Object { $_.Trim() -ne "" } | Select-Object -First 1)
+    if ($summaryLine) {
+        $summaryLine = $summaryLine.Trim()
+        if (-not $global:PendingRestartActions.Contains($summaryLine)) {
+            $global:PendingRestartActions.Add($summaryLine)
+        }
     }
+    $msg = "$actionDescription`n`nℹ️ Reinicialização pendente: o aviso para reiniciar o computador será exibido apenas quando você fechar o GameReady PC Doctor, para que você possa continuar aplicando outras otimizações."
+    [System.Windows.MessageBox]::Show(
+        $msg,
+        "Otimização Aplicada",
+        [System.Windows.MessageBoxButton]::OK,
+        [System.Windows.MessageBoxImage]::Information
+    ) | Out-Null
 }
 
-# Global state to hold scan results
 $global:DiagnosticState = @{}
 
 # Function: Run Complete Audit Scan
@@ -1069,9 +1505,24 @@ function Run-AuditScan {
     $gpuName = $gpuObj.Name
     $isIntegratedGpu = ($gpuName -match "Intel\(R\) HD|Intel\(R\) UHD|Iris|Radeon\(TM\) Graphics|Vega" -and $gpuName -notmatch "RTX|GTX|Radeon RX")
 
-    # 3. Motherboard
+    # 3. Motherboard, OS & Chassis (Desktop vs Notebook)
     $boardObj = Get-CimInstance Win32_BaseBoard | Select-Object -First 1 Manufacturer, Product
     $boardInfo = "$($boardObj.Manufacturer) $($boardObj.Product)"
+
+    $osObj = Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue | Select-Object -First 1 Caption, BuildNumber
+    $osCaption = if ($osObj -and $osObj.Caption) { $osObj.Caption.Trim() } else { "Windows" }
+    $osBuild = if ($osObj -and $osObj.BuildNumber) { [int]$osObj.BuildNumber } else { 19045 }
+    $isWin11 = ($osBuild -ge 22000)
+
+    $hasBattery = $false
+    try {
+        $bat = @(Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue)
+        if ($bat.Count -gt 0) { $hasBattery = $true }
+    } catch {}
+    $chassisLabel = if ($hasBattery) { "Notebook Gamer" } else { "Desktop" }
+
+    $global:DiagnosticState.OS = @{ Caption = $osCaption; Build = $osBuild; IsWin11 = $isWin11 }
+    $global:DiagnosticState.Chassis = @{ IsLaptop = $hasBattery; Label = $chassisLabel }
 
     $TxtSpecs.Text = "$cpuName | $gpuName | Placa-Mãe: $boardInfo"
 
@@ -1497,6 +1948,9 @@ function Run-AuditScan {
         $TxtDescGameMode.Text = "O Modo de Jogo está desligado. Recomenda-se ativar para garantir prioridade de CPU para os jogos."
     }
 
+    # Update Tab 1 Dynamic Per-Component Diagnostics
+    Update-HardwareSpecificDiagnosticsTab
+
     # Update Tab 2: Individual Upgrade Advisor
     Update-UpgradeAdvisorTab
 
@@ -1517,6 +1971,352 @@ function Run-AuditScan {
 
     # Update Tab League of Legends Optimizer
     Update-LolOptimizerTab
+
+    # Update Tab Valorant & Deadlock Optimizer
+    Update-ValorantOptimizerTab
+    Update-DeadlockOptimizerTab
+}
+
+# ==============================================================================
+# TAB 1: DYNAMIC PER-COMPONENT HARDWARE & OS DIAGNOSTIC ENGINE
+# ==============================================================================
+
+function Invoke-SpecOptimizationByKey([string]$key) {
+    $diag = $global:DiagnosticState
+    if (-not $diag) { return }
+
+    switch ($key) {
+        "CPU" {
+            # Quantum / Foreground priority boost for games + Core Unparking on AC
+            [Microsoft.Win32.Registry]::SetValue("HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\PriorityControl", "Win32PrioritySeparation", 38, [Microsoft.Win32.RegistryValueKind]::DWord)
+            powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR CPMINCORES 100 2>$null
+            powercfg /setactive SCHEME_CURRENT 2>$null
+        }
+        "GPU" {
+            # MMCSS Games Task Priority (Official Windows Multimedia Class Scheduler)
+            $mmcssGames = "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games"
+            [Microsoft.Win32.Registry]::SetValue($mmcssGames, "GPU Priority", 8, [Microsoft.Win32.RegistryValueKind]::DWord)
+            [Microsoft.Win32.Registry]::SetValue($mmcssGames, "Priority", 6, [Microsoft.Win32.RegistryValueKind]::DWord)
+            [Microsoft.Win32.Registry]::SetValue($mmcssGames, "Scheduling Category", "High", [Microsoft.Win32.RegistryValueKind]::String)
+            [Microsoft.Win32.Registry]::SetValue($mmcssGames, "SFIO Priority", "High", [Microsoft.Win32.RegistryValueKind]::String)
+
+            if ($diag.Gpu.Vendor -eq "NVIDIA" -and $diag.OS.Build -ge 19041) {
+                [Microsoft.Win32.Registry]::SetValue("HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\GraphicsDrivers", "HwSchMode", 2, [Microsoft.Win32.RegistryValueKind]::DWord)
+            } elseif ($diag.Gpu.Vendor -eq "AMD") {
+                try {
+                    $gpuKeys = Get-ChildItem -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}' -ErrorAction SilentlyContinue
+                    foreach ($k in $gpuKeys) {
+                        $prop = Get-ItemProperty -Path $k.PSPath -ErrorAction SilentlyContinue
+                        if ($null -ne $prop.EnableUlps) {
+                            Set-ItemProperty -Path $k.PSPath -Name "EnableUlps" -Value 0 -ErrorAction SilentlyContinue
+                        }
+                    }
+                } catch {}
+            }
+            if ($diag.Gpu.IsIntegrated) {
+                [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "EnableTransparency", 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+            }
+        }
+        "RAM" {
+            # Match SvcHostSplitThresholdInKB to exact installed physical RAM
+            $ramKB = [int]([math]::Max(4, [int]$diag.RAM.Cap) * 1024 * 1024)
+            [Microsoft.Win32.Registry]::SetValue("HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control", "SvcHostSplitThresholdInKB", $ramKB, [Microsoft.Win32.RegistryValueKind]::DWord)
+            if ($diag.RAM.Cap -le 16) {
+                [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications", "GlobalUserDisabled", 1, [Microsoft.Win32.RegistryValueKind]::DWord)
+            }
+        }
+        "Storage" {
+            if ($diag.Storage.IsSSD) {
+                fsutil behavior set disablelastaccess 1 2>$null | Out-Null
+                fsutil behavior set DisableDeleteNotification 0 2>$null | Out-Null
+            } else {
+                # HDD: Keep SysMain enabled to accelerate asset loading
+                $sm = Get-Service -Name "SysMain" -ErrorAction SilentlyContinue
+                if ($sm) {
+                    Set-Service -Name "SysMain" -StartupType Automatic -ErrorAction SilentlyContinue
+                    if ($sm.Status -ne "Running") { Start-Service -Name "SysMain" -ErrorAction SilentlyContinue }
+                }
+            }
+        }
+        "OS" {
+            [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\Software\Microsoft\GameBar", "AutoGameModeEnabled", 1, [Microsoft.Win32.RegistryValueKind]::DWord)
+            [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR", "AppCaptureEnabled", 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+            [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\System\GameConfigStore", "GameDVR_Enabled", 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+            [Microsoft.Win32.Registry]::SetValue("HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization", "DODownloadMode", 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+            Set-ItemProperty -Path 'HKCU:\Control Panel\Mouse' -Name 'MouseSpeed' -Value '0' -ErrorAction SilentlyContinue
+            Set-ItemProperty -Path 'HKCU:\Control Panel\Mouse' -Name 'MouseThreshold1' -Value '0' -ErrorAction SilentlyContinue
+            Set-ItemProperty -Path 'HKCU:\Control Panel\Mouse' -Name 'MouseThreshold2' -Value '0' -ErrorAction SilentlyContinue
+        }
+        "Power" {
+            powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 2>$null | Out-Null
+            $schemes = powercfg /list
+            $guid = $null
+            foreach ($line in $schemes) {
+                if ($line -match "([a-f0-9\-]{36})\s+\((?:Desempenho M|Ultimate)") { $guid = $matches[1]; break }
+            }
+            if ($guid) { powercfg /setactive $guid 2>$null | Out-Null }
+            else { powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c 2>$null | Out-Null }
+            # Disable PCIe Link State Power Management (ASPM) on AC for zero GPU/NVMe wakeup latency
+            powercfg /setacvalueindex SCHEME_CURRENT SUB_PCIEXPRESS ASPM 0 2>$null
+            powercfg /setactive SCHEME_CURRENT 2>$null
+        }
+    }
+}
+
+function Update-HardwareSpecificDiagnosticsTab {
+    $ContainerSpecOptimizations.Children.Clear()
+    $diag = $global:DiagnosticState
+    if (-not $diag -or -not $diag.Cpu) { return }
+
+    $cpuName = $diag.Cpu.Name
+    $cpuCores = [int]$diag.Cpu.Cores
+    $cpuThreads = [int]$diag.Cpu.Threads
+    $gpuName = $diag.Gpu.Name
+    $gpuVendor = $diag.Gpu.Vendor
+    $isIgpu = $diag.Gpu.IsIntegrated
+    $ramGB = [int]$diag.RAM.Cap
+    $ramSpeed = $diag.RAM.Speed
+    $ramDual = $diag.RAM.Dual
+    $diskType = $diag.Storage.DriveType
+    $isSSD = $diag.Storage.IsSSD
+    $osCaption = $diag.OS.Caption
+    $osBuild = [int]$diag.OS.Build
+    $isWin11 = $diag.OS.IsWin11
+    $chassisLabel = $diag.Chassis.Label
+
+    $TxtSpecProfileSummary.Text = "Perfil detectado neste PC ($chassisLabel): $cpuName ($cpuCores N/$cpuThreads T) | $gpuName | $ramGB GB RAM @ $ramSpeed MHz | Disco C: $diskType | $osCaption (Build $osBuild)."
+
+    [System.Collections.Generic.List[PSObject]]$specCards = [System.Collections.Generic.List[PSObject]]::new()
+
+    # 1. CPU Audit (Win32PrioritySeparation + Core Unpark)
+    $win32Prio = [Microsoft.Win32.Registry]::GetValue("HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\PriorityControl", "Win32PrioritySeparation", 2)
+    $cpuOptOk = ([int]$win32Prio -eq 38)
+    $cpuArchHint = if ($cpuName -match "AMD|Ryzen") {
+        if ($cpuName -match "X3D") { "Arquitetura AMD Ryzen X3D detectada (3D V-Cache sensível a latência de threads)." }
+        else { "Arquitetura AMD Ryzen detectada ($cpuCores núcleos / $cpuThreads threads)." }
+    } elseif ($cpuName -match "1[2-5]\d{3}|Ultra") {
+        "Arquitetura Intel Híbrida (P-Cores + E-Cores) detectada ($cpuCores núcleos / $cpuThreads threads)."
+    } else {
+        "Processador $cpuCores núcleos / $cpuThreads threads detectado."
+    }
+    $specCards.Add([PSCustomObject]@{
+        Key = "CPU"
+        Title = "🖥️ Processador (CPU)"
+        Subtitle = $cpuName
+        IsOk = $cpuOptOk
+        BadgeText = if ($cpuOptOk) { "QUANTUM 0x26 OK" } else { "OTIMIZAR CPU" }
+        Desc = "$cpuArchHint $(if ($cpuOptOk) { 'Win32PrioritySeparation=0x26 ativo: o Windows prioriza a janela do jogo e mantém 100% dos núcleos ativos na tomada.' } else { 'O escalonamento padrão divide tempo de CPU igualmente com apps em fundo. Aplicar Quantum 0x26 + Core Unpark reduz micro-stuttering.' })"
+        BtnText = if ($cpuOptOk) { "✅ CPU Priorizada p/ Jogos" } else { "⚡ Priorizar CPU p/ Jogos (0x26 + Unpark)" }
+    })
+
+    # 2. GPU Audit (MMCSS Games + Vendor-Specific: NVIDIA HAGS / AMD ULPS / iGPU Transparency)
+    $mmcssGames = "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games"
+    $mmGpuPrio = [Microsoft.Win32.Registry]::GetValue($mmcssGames, "GPU Priority", 0)
+    $mmSched = [Microsoft.Win32.Registry]::GetValue($mmcssGames, "Scheduling Category", "")
+    $mmOk = ([int]$mmGpuPrio -eq 8 -and "$mmSched" -eq "High")
+
+    $vendorOk = $true
+    $gpuAdvice = ""
+    if ($gpuVendor -eq "NVIDIA" -and $osBuild -ge 19041) {
+        $hagsVal = [Microsoft.Win32.Registry]::GetValue("HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\GraphicsDrivers", "HwSchMode", 0)
+        $vendorOk = ([int]$hagsVal -eq 2)
+        $gpuAdvice = "NVIDIA detectada: agendamento MMCSS Games + HAGS (Hardware-Accelerated GPU Scheduling) reduzem fila de renderização e liberam DLSS 3/Reflex."
+    } elseif ($gpuVendor -eq "AMD") {
+        $ulpsActive = $false
+        try {
+            $gpuKeys = Get-ChildItem -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}' -ErrorAction SilentlyContinue
+            foreach ($k in $gpuKeys) {
+                $prop = Get-ItemProperty -Path $k.PSPath -ErrorAction SilentlyContinue
+                if ($null -ne $prop.EnableUlps -and [int]$prop.EnableUlps -eq 1) { $ulpsActive = $true }
+            }
+        } catch {}
+        $vendorOk = (-not $ulpsActive)
+        $gpuAdvice = "AMD Radeon detectada: desativar ULPS (Ultra Low Power State) evita quedas bruscas de clock e engasgos + prioridade MMCSS Games."
+    } elseif ($isIgpu) {
+        $transp = [Microsoft.Win32.Registry]::GetValue("HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "EnableTransparency", 1)
+        $vendorOk = ([int]$transp -eq 0)
+        $gpuAdvice = "Vídeo Integrado (iGPU) detectado: desativar transparências do Windows e priorizar MMCSS economiza banda compartilhada de VRAM/RAM."
+    } else {
+        $gpuAdvice = "GPU dedicada detectada: configura prioridade máxima MMCSS Games (GPU Priority=8, Scheduling=High) no agendador DirectX."
+    }
+    $gpuSpecOk = ($mmOk -and $vendorOk)
+    $specCards.Add([PSCustomObject]@{
+        Key = "GPU"
+        Title = "🎮 Placa de Vídeo ($gpuVendor)"
+        Subtitle = $gpuName
+        IsOk = $gpuSpecOk
+        BadgeText = if ($gpuSpecOk) { "GPU OTIMIZADA" } else { "OTIMIZAR $gpuVendor" }
+        Desc = $gpuAdvice
+        BtnText = if ($gpuSpecOk) { "✅ GPU & MMCSS Ativos" } else { "⚡ Otimizar GPU ($gpuVendor) & MMCSS" }
+    })
+
+    # 3. RAM Audit (SvcHostSplitThresholdInKB matched to physical RAM + Background Apps if <=16GB)
+    $expectedKB = [int]([math]::Max(4, $ramGB) * 1024 * 1024)
+    $currSplit = [Microsoft.Win32.Registry]::GetValue("HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control", "SvcHostSplitThresholdInKB", 380000)
+    $splitOk = ([int]$currSplit -ge ($expectedKB - 1024))
+    $bgOk = $true
+    if ($ramGB -le 16) {
+        $bgVal = [Microsoft.Win32.Registry]::GetValue("HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications", "GlobalUserDisabled", 0)
+        $bgOk = ([int]$bgVal -eq 1)
+    }
+    $ramSpecOk = ($splitOk -and $bgOk)
+    $ramChanNote = if ($ramDual) { "Dual-Channel ativo" } else { "Single-Channel (considere 2º pente)" }
+    $specCards.Add([PSCustomObject]@{
+        Key = "RAM"
+        Title = "🧠 Memória RAM ($ramGB GB)"
+        Subtitle = "$ramGB GB @ $ramSpeed MHz ($ramChanNote)"
+        IsOk = $ramSpecOk
+        BadgeText = if ($ramSpecOk) { "CALIBRADA ($ramGB GB)" } else { "OTIMIZAR RAM" }
+        Desc = if ($ramGB -le 16) {
+            "PC com $ramGB GB: calibra SvcHostSplitThresholdInKB exatamente para $ramGB GB e bloqueia apps UWP em segundo plano para sobrar memória livre nos jogos."
+        } else {
+            "PC com $ramGB GB: calibra SvcHostSplitThresholdInKB para $ramGB GB, consolidando serviços do Windows e reduzindo trocas de contexto na CPU."
+        }
+        BtnText = if ($ramSpecOk) { "✅ RAM Calibrada" } else { "⚡ Calibrar RAM ($ramGB GB) & Fundo" }
+    })
+
+    # 4. Storage C: Audit (SSD NTFS LastAccess + TRIM vs HDD SysMain)
+    $storageSpecOk = $false
+    $storageDesc = ""
+    if ($isSSD) {
+        $laDisabled = $false
+        $trimEnabled = $true
+        try {
+            $laOut = (fsutil behavior query disablelastaccess 2>$null) -join " "
+            if ($laOut -match "=\s*1\b|=\s*3\b") { $laDisabled = $true }
+            $trOut = (fsutil behavior query DisableDeleteNotification 2>$null) -join " "
+            if ($trOut -match "=\s*1\b") { $trimEnabled = $false }
+        } catch {}
+        $storageSpecOk = ($laDisabled -and $trimEnabled)
+        $storageDesc = "Unidade C: é $diskType ($($diag.Storage.Model)). Desativar o carimbo 'Last Access' NTFS e garantir TRIM ativo evita escritas inúteis e micro-travadas ao carregar mapas."
+    } else {
+        $sm = Get-Service -Name "SysMain" -ErrorAction SilentlyContinue
+        $storageSpecOk = ($null -ne $sm -and $sm.StartType -eq "Automatic")
+        $storageDesc = "Unidade C: é HDD Mecânico ($($diag.Storage.Model)). Diferente de SSDs, em HDDs o serviço SysMain DEVE ficar ligado para pré-carregar arquivos e evitar travamentos."
+    }
+    $specCards.Add([PSCustomObject]@{
+        Key = "Storage"
+        Title = "💾 Armazenamento ($diskType)"
+        Subtitle = "$($diag.Storage.Model) ($($diag.Storage.FreeGB) GB livres)"
+        IsOk = $storageSpecOk
+        BadgeText = if ($storageSpecOk) { "DISCO OTIMIZADO" } else { "OTIMIZAR DISCO" }
+        Desc = $storageDesc
+        BtnText = if ($storageSpecOk) { "✅ Disco Otimizado" } elseif ($isSSD) { "⚡ Otimizar SSD (NTFS + TRIM)" } else { "⚡ Garantir SysMain no HDD" }
+    })
+
+    # 5. Windows OS Audit (Game Mode + GameDVR Off + Mouse 1:1 + Delivery Optimization P2P Off)
+    $dvrApp = [Microsoft.Win32.Registry]::GetValue("HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR", "AppCaptureEnabled", 1)
+    $doMode = [Microsoft.Win32.Registry]::GetValue("HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization", "DODownloadMode", -1)
+    $osSpecOk = ($diag.GameMode -and $diag.MouseAccelOff -and [int]$dvrApp -eq 0 -and [int]$doMode -eq 0)
+    $winTag = if ($isWin11) { "Windows 11 (Build $osBuild)" } else { "Windows 10 (Build $osBuild)" }
+    $specCards.Add([PSCustomObject]@{
+        Key = "OS"
+        Title = "🪟 Sistema Operacional"
+        Subtitle = $winTag
+        IsOk = $osSpecOk
+        BadgeText = if ($osSpecOk) { "WINDOWS OTIMIZADO" } else { "OTIMIZAR WINDOWS" }
+        Desc = "Ativa Modo de Jogo, desliga gravação oculta GameDVR, aplica Mira 1:1 (MouseSpeed=0) e bloqueia upload P2P do Windows Update (Delivery Optimization) para não dar lag."
+        BtnText = if ($osSpecOk) { "✅ Windows Calibrado" } else { "⚡ Otimizar Windows p/ Jogos" }
+    })
+
+    # 6. Chassis & Power Audit (Desktop vs Notebook + PCIe ASPM Off)
+    $powerSpecOk = $diag.Power
+    $specCards.Add([PSCustomObject]@{
+        Key = "Power"
+        Title = "💻 Chassi & Energia ($chassisLabel)"
+        Subtitle = if ($diag.Chassis.IsLaptop) { "Perfil Notebook Gamer (Tomada AC)" } else { "Perfil Desktop (Performance Máxima)" }
+        IsOk = $powerSpecOk
+        BadgeText = if ($powerSpecOk) { "ENERGIA MÁXIMA" } else { "OTIMIZAR ENERGIA" }
+        Desc = if ($diag.Chassis.IsLaptop) {
+            "Notebook detectado: ativa Desempenho Máximo e desliga economia PCIe Link State (ASPM) na tomada para a GPU dedicada e NVMe não sofrerem throttling (jogue conectado)."
+        } else {
+            "Desktop detectado: ativa Desempenho Máximo e desliga economia de energia PCIe Link State (ASPM) para resposta instantânea da placa de vídeo e SSD."
+        }
+        BtnText = if ($powerSpecOk) { "✅ Energia no Máximo" } else { "⚡ Otimizar Energia ($chassisLabel)" }
+    })
+
+    $doneCount = @($specCards | Where-Object { $_.IsOk -eq $true }).Count
+    $totalCount = $specCards.Count
+    if ($doneCount -eq $totalCount) {
+        Set-BadgeColor $BadgeSpecOverall $TxtBadgeSpecOverall "100% OTIMIZADO P/ ESTE PC" "success"
+    } else {
+        Set-BadgeColor $BadgeSpecOverall $TxtBadgeSpecOverall "$doneCount/$totalCount OTIMIZADOS" "warning"
+    }
+
+    $global:DiagnosticState.SpecDiagnostics = $specCards
+
+    for ($i = 0; $i -lt $specCards.Count; $i++) {
+        $sc = $specCards[$i]
+        $card = New-Object Windows.Controls.Border
+        $card.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#1E2235")
+        $card.CornerRadius = New-Object Windows.CornerRadius(12)
+        $card.Padding = New-Object Windows.Thickness(16)
+        $marginRight = if (($i % 2) -eq 0) { 8 } else { 0 }
+        $marginLeft = if (($i % 2) -eq 1) { 8 } else { 0 }
+        $card.Margin = New-Object Windows.Thickness($marginLeft, 0, $marginRight, 12)
+
+        $stack = New-Object Windows.Controls.StackPanel
+
+        $hdr = New-Object Windows.Controls.Grid
+        $hdr.Margin = New-Object Windows.Thickness(0, 0, 0, 4)
+        $tTitle = New-Object Windows.Controls.TextBlock
+        $tTitle.Text = $sc.Title
+        $tTitle.FontSize = 14.5
+        $tTitle.FontWeight = "Bold"
+        $tTitle.Foreground = [Windows.Media.BrushConverter]::new().ConvertFromString("#F8FAFC")
+        $null = $hdr.Children.Add($tTitle)
+
+        $bBadge = New-Object Windows.Controls.Border
+        $bBadge.HorizontalAlignment = "Right"
+        $bBadge.CornerRadius = New-Object Windows.CornerRadius(6)
+        $bBadge.Padding = New-Object Windows.Thickness(8, 2, 8, 2)
+        $bBadge.Background = [Windows.Media.BrushConverter]::new().ConvertFromString($(if ($sc.IsOk) { "#065F46" } else { "#78350F" }))
+        $bTxt = New-Object Windows.Controls.TextBlock
+        $bTxt.Text = $sc.BadgeText
+        $bTxt.FontSize = 10.5
+        $bTxt.FontWeight = "Bold"
+        $bTxt.Foreground = [Windows.Media.BrushConverter]::new().ConvertFromString($(if ($sc.IsOk) { "#34D399" } else { "#FBBF24" }))
+        $bBadge.Child = $bTxt
+        $null = $hdr.Children.Add($bBadge)
+        $null = $stack.Children.Add($hdr)
+
+        $tSub = New-Object Windows.Controls.TextBlock
+        $tSub.Text = $sc.Subtitle
+        $tSub.FontSize = 11.5
+        $tSub.FontWeight = "SemiBold"
+        $tSub.Foreground = [Windows.Media.BrushConverter]::new().ConvertFromString("#38BDF8")
+        $tSub.Margin = New-Object Windows.Thickness(0, 0, 0, 6)
+        $null = $stack.Children.Add($tSub)
+
+        $tDesc = New-Object Windows.Controls.TextBlock
+        $tDesc.Text = $sc.Desc
+        $tDesc.TextWrapping = "Wrap"
+        $tDesc.FontSize = 11.5
+        $tDesc.Foreground = [Windows.Media.BrushConverter]::new().ConvertFromString("#94A3B8")
+        $tDesc.Margin = New-Object Windows.Thickness(0, 0, 0, 12)
+        $tDesc.MinHeight = 40
+        $null = $stack.Children.Add($tDesc)
+
+        $btn = New-Object Windows.Controls.Button
+        $btn.Content = $sc.BtnText
+        $btn.Tag = $sc.Key
+        $btn.IsEnabled = (-not $sc.IsOk)
+        $btn.Background = [Windows.Media.BrushConverter]::new().ConvertFromString($(if ($sc.IsOk) { "#334155" } else { "#10B981" }))
+        $btn.Add_Click({
+            param($sender, $e)
+            try {
+                Invoke-SpecOptimizationByKey -key ([string]$sender.Tag)
+                Run-AuditScan
+                Ask-RestartPrompt "Otimização aplicada com sucesso para $($sender.Tag)!"
+            } catch {
+                [System.Windows.MessageBox]::Show("Erro ao aplicar otimização ($($sender.Tag)): $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+            }
+        })
+        $null = $stack.Children.Add($btn)
+
+        $card.Child = $stack
+        $null = $ContainerSpecOptimizations.Children.Add($card)
+    }
 }
 
 # Function: Populate Tab 2 (Consultor de Upgrades & Avaliação Individual)
@@ -2319,12 +3119,12 @@ function Update-FpsEstimatorTab {
     # 4. Game Profiles Catalog
     $gamesCatalog = @(
         @{ Name = "🎯 Valorant"; Preset = "Competitivo (1080p / 1440p)"; Base1080 = 330; CpuWeight = 0.65; GpuWeight = 0.35; Ratio1440 = 0.82 },
+        @{ Name = "🔮 Deadlock (Source 2)"; Preset = "Competitivo 6v6 / Low Latency"; Base1080 = 165; CpuWeight = 0.55; GpuWeight = 0.45; Ratio1440 = 0.75 },
         @{ Name = "🔫 Counter-Strike 2 (CS2)"; Preset = "Competitivo / Sombras Médias"; Base1080 = 220; CpuWeight = 0.55; GpuWeight = 0.45; Ratio1440 = 0.76 },
         @{ Name = "⚔️ League of Legends"; Preset = "Qualidade Muito Alta"; Base1080 = 260; CpuWeight = 0.65; GpuWeight = 0.35; Ratio1440 = 0.85 },
         @{ Name = "🏗️ Fortnite"; Preset = "Modo Desempenho / Competitivo"; Base1080 = 230; CpuWeight = 0.55; GpuWeight = 0.45; Ratio1440 = 0.76 },
         @{ Name = "🚓 GTA V / FiveM (Roleplay)"; Preset = "Muito Alto / Cidade Cheia"; Base1080 = 115; CpuWeight = 0.50; GpuWeight = 0.50; Ratio1440 = 0.75 },
         @{ Name = "🪂 Call of Duty: Warzone"; Preset = "Competitivo + DLSS/FSR Qualidade"; Base1080 = 128; CpuWeight = 0.45; GpuWeight = 0.55; Ratio1440 = 0.74 },
-        @{ Name = "🐎 Red Dead Redemption 2"; Preset = "Qualidade Alta / Texturas Ultra"; Base1080 = 88; CpuWeight = 0.25; GpuWeight = 0.75; Ratio1440 = 0.70 },
         @{ Name = "🤖 Cyberpunk 2077"; Preset = "Qualidade Alta + Upscaling"; Base1080 = 92; CpuWeight = 0.28; GpuWeight = 0.72; Ratio1440 = 0.70 }
     )
 
@@ -3020,6 +3820,834 @@ function Invoke-LolCacheCleanup {
     return [math]::Round(($freedBytes / 1MB), 1)
 }
 
+# ==============================================================================
+# VALORANT & DEADLOCK COMPETITIVE OPTIMIZER ENGINE
+# ==============================================================================
+
+function Find-ValorantInstallation {
+    $liveDir = $null
+
+    # 1. Check RiotClientInstalls.json
+    $riotJsonPath = "C:\ProgramData\Riot Games\RiotClientInstalls.json"
+    if (Test-Path $riotJsonPath) {
+        try {
+            $rj = Get-Content $riotJsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            if ($rj.associated_client) {
+                foreach ($prop in $rj.associated_client.PSObject.Properties) {
+                    if ($prop.Name -match "VALORANT") {
+                        $cand = $prop.Name.Replace("/", "\").TrimEnd("\")
+                        $shipCand = Join-Path $cand "ShooterGame\Binaries\Win64\VALORANT-Win64-Shipping.exe"
+                        if (Test-Path $shipCand) { $liveDir = $cand; break }
+                    }
+                }
+            }
+        } catch {}
+    }
+
+    # 2. Check Windows Uninstall Registry
+    if (-not $liveDir) {
+        foreach ($hive in @("HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Riot Game valorant.live", "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Riot Game valorant.live")) {
+            if (Test-Path $hive) {
+                try {
+                    $loc = (Get-ItemProperty $hive -ErrorAction SilentlyContinue).InstallLocation
+                    if ($loc) {
+                        $cand = $loc.Replace("/", "\").TrimEnd("\")
+                        if (Test-Path (Join-Path $cand "ShooterGame\Binaries\Win64\VALORANT-Win64-Shipping.exe")) {
+                            $liveDir = $cand
+                            break
+                        }
+                    }
+                } catch {}
+            }
+        }
+    }
+
+    # 3. Check standard drives
+    if (-not $liveDir) {
+        foreach ($drv in @("C:", "D:", "E:", "F:", "G:")) {
+            $cand = "$drv\Riot Games\VALORANT\live"
+            if (Test-Path (Join-Path $cand "ShooterGame\Binaries\Win64\VALORANT-Win64-Shipping.exe")) {
+                $liveDir = $cand
+                break
+            }
+        }
+    }
+
+    # Find GameUserSettings.ini across user profiles in %LOCALAPPDATA%\VALORANT\Saved\Config
+    $savedRoot = Join-Path $env:LOCALAPPDATA "VALORANT\Saved"
+    $cfgRoot = Join-Path $savedRoot "Config"
+    [System.Collections.Generic.List[string]]$iniFiles = [System.Collections.Generic.List[string]]::new()
+    if (Test-Path $cfgRoot) {
+        $foundInis = @(Get-ChildItem -Path $cfgRoot -Recurse -Filter "GameUserSettings.ini" -File -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch "CrashReportClient" })
+        foreach ($fi in $foundInis) {
+            $null = $iniFiles.Add([string]$fi.FullName)
+        }
+    }
+
+    if (-not $liveDir -and $iniFiles.Count -eq 0) {
+        return @{ Installed = $false }
+    }
+
+    $shippingExe = if ($liveDir) { Join-Path $liveDir "ShooterGame\Binaries\Win64\VALORANT-Win64-Shipping.exe" } else { $null }
+    return @{
+        Installed = ($null -ne $liveDir)
+        LiveDir = $liveDir
+        ShippingExe = $shippingExe
+        SavedRoot = $savedRoot
+        ConfigRoot = $cfgRoot
+        IniFiles = [string[]]@($iniFiles)
+    }
+}
+
+function Test-ValorantProcessRunning {
+    $valProc = Get-Process -Name "VALORANT","VALORANT-Win64-Shipping" -ErrorAction SilentlyContinue
+    return ($null -ne $valProc)
+}
+
+function Update-ValorantOptimizerTab {
+    $valInfo = Find-ValorantInstallation
+    if (-not $valInfo.Installed) {
+        $TxtValOverall.Text = "VALORANT não foi localizado neste PC (procurei em RiotClientInstalls.json e unidades C:–G:). Instale pelo Riot Client para liberar as otimizações automáticas do executável e do GameUserSettings.ini (o Teste 128-Tick já está disponível!)."
+        Set-BadgeColor $BadgeValOverall $TxtBadgeValOverall "NÃO INSTALADO" "warning"
+        $BtnValOptimizeAll.IsEnabled = $false
+        $BtnValGpuCpu.IsEnabled = $false
+        $BtnValInput.IsEnabled = $false
+        $BtnValApplyIni.IsEnabled = $false
+        $BtnValRestoreIni.IsEnabled = $false
+        $BtnValFixVanguard.IsEnabled = $true
+        $BtnValCleanCache.IsEnabled = $false
+        $BtnValOpenConfig.IsEnabled = (Test-Path $valInfo.ConfigRoot)
+
+        Set-BadgeColor $BadgeValGpuCpu $TxtBadgeValGpuCpu "AGUARDANDO JOGO" "default"
+        Set-BadgeColor $BadgeValInput $TxtBadgeValInput "AGUARDANDO JOGO" "default"
+        Set-BadgeColor $BadgeValIni $TxtBadgeValIni "AGUARDANDO JOGO" "default"
+        Set-BadgeColor $BadgeValCache $TxtBadgeValCache "AGUARDANDO JOGO" "default"
+
+        # Still check Vanguard / RiotClient background priority
+        $vgcSvc = Get-Service -Name "vgc" -ErrorAction SilentlyContinue
+        $rcLow = $false
+        try {
+            $rcVal = [Microsoft.Win32.Registry]::GetValue("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\RiotClientUxRender.exe\PerfOptions", "CpuPriorityClass", $null)
+            if ($null -ne $rcVal -and [int]$rcVal -eq 5) { $rcLow = $true }
+        } catch {}
+        if (($vgcSvc -and $vgcSvc.StartType -eq 'Automatic') -and $rcLow) {
+            Set-BadgeColor $BadgeValVanguard $TxtBadgeValVanguard "VGC AUTO + CEF LEVE" "success"
+        } else {
+            Set-BadgeColor $BadgeValVanguard $TxtBadgeValVanguard "DISPONÍVEL" "warning"
+        }
+
+        $global:DiagnosticState.Valorant = @{ Installed = $false }
+        return
+    }
+
+    $shipExe = $valInfo.ShippingExe
+
+    # 1. GPU High Perf & CPU High Priority
+    $hasGpuHigh = $false
+    $hasCpuHigh = $false
+    try {
+        $gVal = [Microsoft.Win32.Registry]::GetValue("HKEY_CURRENT_USER\Software\Microsoft\DirectX\UserGpuPreferences", $shipExe, "")
+        if ("$gVal" -match "GpuPreference=2") { $hasGpuHigh = $true }
+    } catch {}
+    try {
+        $cVal = [Microsoft.Win32.Registry]::GetValue("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\VALORANT-Win64-Shipping.exe\PerfOptions", "CpuPriorityClass", $null)
+        if ($null -ne $cVal -and [int]$cVal -eq 3) { $hasCpuHigh = $true }
+    } catch {}
+    $gpuCpuOk = ($hasGpuHigh -and $hasCpuHigh)
+
+    if ($gpuCpuOk) {
+        Set-BadgeColor $BadgeValGpuCpu $TxtBadgeValGpuCpu "GPU MÁX + CPU ALTA" "success"
+        $TxtDescValGpuCpu.Text = "Excelente! 'VALORANT-Win64-Shipping.exe' vinculado à GPU de Alto Desempenho e Prioridade Alta de CPU para sustentar FPS altos nas execs."
+        $BtnValGpuCpu.IsEnabled = $false
+        $BtnValGpuCpu.Content = "✅ Prioridade & GPU Ativas"
+        $BtnValGpuCpu.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#334155")
+    } else {
+        Set-BadgeColor $BadgeValGpuCpu $TxtBadgeValGpuCpu "PRIORIDADE PADRÃO" "warning"
+        $TxtDescValGpuCpu.Text = "O binário Shipping do Valorant opera em prioridade comum. Vincular GPU dedicada e CPU High Priority eleva os 1% Lows durante smokes e ultimates."
+        $BtnValGpuCpu.IsEnabled = $true
+        $BtnValGpuCpu.Content = "⚡ Vincular GPU Máxima & Prioridade Alta"
+        $BtnValGpuCpu.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#10B981")
+    }
+
+    # 2. FSO Off, High-DPI & GameDVR Off
+    $hasFsoOff = $false
+    $hasDvrOff = $false
+    try {
+        $lVal = [Microsoft.Win32.Registry]::GetValue("HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers", $shipExe, "")
+        if ("$lVal" -match "DISABLEDXMAXIMIZEDWINDOWEDMODE" -and "$lVal" -match "HIGHDPIAWARE") { $hasFsoOff = $true }
+    } catch {}
+    try {
+        $dvrVal = [Microsoft.Win32.Registry]::GetValue("HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR", "AppCaptureEnabled", $null)
+        $gcsVal = [Microsoft.Win32.Registry]::GetValue("HKEY_CURRENT_USER\System\GameConfigStore", "GameDVR_Enabled", $null)
+        if (($null -ne $dvrVal -and [int]$dvrVal -eq 0) -or ($null -ne $gcsVal -and [int]$gcsVal -eq 0)) { $hasDvrOff = $true }
+    } catch {}
+    $inputOk = ($hasFsoOff -and $hasDvrOff)
+
+    if ($inputOk) {
+        Set-BadgeColor $BadgeValInput $TxtBadgeValInput "MIRA PURA 1:1" "success"
+        $TxtDescValInput.Text = "Excelente! FSO desativado no binário Shipping, High-DPI nativo ativo e Xbox GameDVR desligado para menor input lag possível nos flicks."
+        $BtnValInput.IsEnabled = $false
+        $BtnValInput.Content = "✅ Mira Pura & Sem FSO Ativos"
+        $BtnValInput.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#334155")
+    } else {
+        Set-BadgeColor $BadgeValInput $TxtBadgeValInput "FSO / DVR ATIVOS" "warning"
+        $TxtDescValInput.Text = "Otimizações de Tela Cheia (FSO) ou GameDVR estão interceptando quadros do Valorant. Desative para resposta imediata do mouse."
+        $BtnValInput.IsEnabled = $true
+        $BtnValInput.Content = "🎯 Eliminar Input Lag de Tela Cheia & DVR"
+        $BtnValInput.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#10B981")
+    }
+
+    # 3. GameUserSettings.ini Radiant Preset
+    $iniFiles = @($valInfo.IniFiles)
+    $iniOk = $false
+    $hasIniBackup = $false
+    if ($iniFiles.Count -gt 0) {
+        $allOptimized = $true
+        foreach ($ini in $iniFiles) {
+            if (Test-Path "$ini.gameready.bak") { $hasIniBackup = $true }
+            $sh = Get-LolIniValue $ini "ScalabilityGroups" "sg.ShadowQuality"
+            $pp = Get-LolIniValue $ini "ScalabilityGroups" "sg.PostProcessQuality"
+            $vs = Get-LolIniValue $ini "/Script/ShooterGame.ShooterGameUserSettings" "bUseVSync"
+            if ($sh -ne "0" -or $pp -ne "0" -or ($vs -and $vs -ine "False")) {
+                $allOptimized = $false
+            }
+        }
+        $iniOk = $allOptimized
+        $BtnValApplyIni.IsEnabled = $true
+        $BtnValRestoreIni.IsEnabled = $hasIniBackup
+        if ($iniOk) {
+            Set-BadgeColor $BadgeValIni $TxtBadgeValIni "PRESET RADIANTE ($($iniFiles.Count))" "success"
+            $TxtDescValIni.Text = "Configurado em $($iniFiles.Count) perfil(is): ScalabilityGroups Competitivos (0), V-Sync Off, Resolução 100% e Tela Cheia Exclusiva!"
+            $BtnValApplyIni.Content = "✅ Preset Radiante Ativo"
+            $BtnValApplyIni.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#334155")
+        } else {
+            Set-BadgeColor $BadgeValIni $TxtBadgeValIni "$($iniFiles.Count) PERFIL(IS) PADRÃO" "warning"
+            $TxtDescValIni.Text = "Detectado(s) $($iniFiles.Count) perfil(is) GameUserSettings.ini com efeitos/sombras extras. Aplique o Preset Radiante para máximo FPS (sensibilidade intocada)."
+            $BtnValApplyIni.Content = "🎯 Aplicar Preset Radiante"
+            $BtnValApplyIni.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#E11D48")
+        }
+    } else {
+        Set-BadgeColor $BadgeValIni $TxtBadgeValIni "ABRIR JOGO 1x" "default"
+        $TxtDescValIni.Text = "Nenhum GameUserSettings.ini gerado ainda em %LOCALAPPDATA%\VALORANT. Abra o Valorant uma vez para o jogo criar a pasta do seu perfil Riot."
+        $BtnValApplyIni.IsEnabled = $false
+        $BtnValRestoreIni.IsEnabled = $false
+    }
+
+    # 4. Vanguard VGC & RiotClientUxRender Background Priority
+    $vgcSvc = Get-Service -Name "vgc" -ErrorAction SilentlyContinue
+    $vgcAuto = ($null -ne $vgcSvc -and $vgcSvc.StartType -eq 'Automatic')
+    $rcTamed = $false
+    try {
+        $rcVal = [Microsoft.Win32.Registry]::GetValue("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\RiotClientUxRender.exe\PerfOptions", "CpuPriorityClass", $null)
+        if ($null -ne $rcVal -and [int]$rcVal -eq 5) { $rcTamed = $true }
+    } catch {}
+    $vanguardOk = ($vgcAuto -and $rcTamed)
+
+    if ($vanguardOk) {
+        Set-BadgeColor $BadgeValVanguard $TxtBadgeValVanguard "VGC AUTO + CEF LEVE" "success"
+        $TxtDescValVanguard.Text = "Excelente! Serviço Vanguard (vgc) em inicialização automática e renderizador CEF do Riot Client limitado à prioridade Abaixo do Normal."
+        $BtnValFixVanguard.IsEnabled = $false
+        $BtnValFixVanguard.Content = "✅ VGC & Riot Client Estabilizados"
+        $BtnValFixVanguard.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#334155")
+    } else {
+        Set-BadgeColor $BadgeValVanguard $TxtBadgeValVanguard "AJUSTE RECOMENDADO" "warning"
+        $TxtDescValVanguard.Text = "Garante o serviço 'vgc' em Automático (prevenindo desconexões VAN 1067) e reduz o uso de CPU do RiotClientUxRender em segundo plano."
+        $BtnValFixVanguard.IsEnabled = $true
+        $BtnValFixVanguard.Content = "🛡️ Estabilizar VGC & Riot Client em Fundo"
+        $BtnValFixVanguard.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#4F46E5")
+    }
+
+    # 5. Logs, Crashes & WebCache size
+    $valJunkBytes = 0
+    foreach ($sub in @("Logs", "Crashes", "webcache")) {
+        $p = Join-Path $valInfo.SavedRoot $sub
+        if (Test-Path $p) {
+            $sum = (Get-ChildItem -Path $p -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
+            if ($sum) { $valJunkBytes += $sum }
+        }
+    }
+    $valJunkMB = [math]::Round(($valJunkBytes / 1MB), 1)
+    if ($valJunkMB -ge 150) {
+        Set-BadgeColor $BadgeValCache $TxtBadgeValCache "$valJunkMB MB ACUMULADOS" "warning"
+        $TxtDescValCache.Text = "Encontrados $valJunkMB MB em CrashDumps, logs e webcache do Valorant. Limpar libera espaço e evita leituras desnecessárias."
+    } else {
+        Set-BadgeColor $BadgeValCache $TxtBadgeValCache "LIMPO ($valJunkMB MB)" "success"
+        $TxtDescValCache.Text = "Pastas Saved\Logs, Crashes e webcache do Valorant estão limpas ($valJunkMB MB)."
+    }
+    $BtnValCleanCache.IsEnabled = $true
+    $BtnValOpenConfig.IsEnabled = $true
+    $BtnValOptimizeAll.IsEnabled = $true
+
+    $checksDone = @(@($gpuCpuOk, $inputOk, ($iniOk -or $iniFiles.Count -eq 0), $vanguardOk) | Where-Object { $_ -eq $true }).Count
+    if ($checksDone -eq 4) {
+        Set-BadgeColor $BadgeValOverall $TxtBadgeValOverall "100% PRONTO P/ RADIANTE" "success"
+        $TxtValOverall.Text = "VALORANT detectado em '$($valInfo.LiveDir)'. Todas as 4 camadas competitivas (CPU/GPU, Mira 1:1 sem FSO, GameUserSettings e VGC) estão otimizadas!"
+    } else {
+        Set-BadgeColor $BadgeValOverall $TxtBadgeValOverall "$checksDone/4 OTIMIZADOS" "warning"
+        $TxtValOverall.Text = "VALORANT detectado em '$($valInfo.LiveDir)'. Clique em '⚡ Otimizar Tudo p/ Valorant' para aplicar todas as camadas competitivas de uma vez."
+    }
+
+    $global:DiagnosticState.Valorant = @{
+        Installed = $true
+        LiveDir = $valInfo.LiveDir
+        ShippingExe = $shipExe
+        SavedRoot = $valInfo.SavedRoot
+        ConfigRoot = $valInfo.ConfigRoot
+        IniFiles = $iniFiles
+        GpuCpuOk = $gpuCpuOk
+        InputOk = $inputOk
+        IniOk = $iniOk
+        VanguardOk = $vanguardOk
+        CacheMB = $valJunkMB
+    }
+}
+
+function Invoke-ValorantGpuCpuOptimization {
+    $val = $global:DiagnosticState.Valorant
+    if (-not $val -or -not $val.Installed) { return }
+    [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\Software\Microsoft\DirectX\UserGpuPreferences", $val.ShippingExe, "GpuPreference=2;", [Microsoft.Win32.RegistryValueKind]::String)
+    [Microsoft.Win32.Registry]::SetValue("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\VALORANT-Win64-Shipping.exe\PerfOptions", "CpuPriorityClass", 3, [Microsoft.Win32.RegistryValueKind]::DWord)
+}
+
+function Invoke-ValorantInputOptimization {
+    $val = $global:DiagnosticState.Valorant
+    if (-not $val -or -not $val.Installed) { return }
+    [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers", $val.ShippingExe, "~ DISABLEDXMAXIMIZEDWINDOWEDMODE HIGHDPIAWARE", [Microsoft.Win32.RegistryValueKind]::String)
+    [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR", "AppCaptureEnabled", 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+    [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\System\GameConfigStore", "GameDVR_Enabled", 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+    [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\System\GameConfigStore", "GameDVR_FSEBehaviorMode", 2, [Microsoft.Win32.RegistryValueKind]::DWord)
+}
+
+function Invoke-ValorantIniPreset {
+    $val = $global:DiagnosticState.Valorant
+    if (-not $val -or -not $val.Installed -or @($val.IniFiles).Count -eq 0) { return 0 }
+    $updates = @{
+        "ScalabilityGroups" = @{
+            "sg.ResolutionQuality" = "100.000000"
+            "sg.ViewDistanceQuality" = "0"
+            "sg.AntiAliasingQuality" = "0"
+            "sg.ShadowQuality" = "0"
+            "sg.PostProcessQuality" = "0"
+            "sg.TextureQuality" = "0"
+            "sg.EffectsQuality" = "0"
+            "sg.FoliageQuality" = "0"
+            "sg.ShadingQuality" = "0"
+        }
+        "/Script/ShooterGame.ShooterGameUserSettings" = @{
+            "bUseVSync" = "False"
+            "bUseDynamicResolution" = "False"
+            "FullscreenMode" = "0"
+            "PreferredFullscreenMode" = "0"
+        }
+    }
+    $count = 0
+    foreach ($ini in @($val.IniFiles)) {
+        if (Test-Path -LiteralPath $ini) {
+            # Ensure not Read-Only
+            $item = Get-Item -LiteralPath $ini -Force -ErrorAction SilentlyContinue
+            if ($item -and $item.IsReadOnly) { $item.IsReadOnly = $false }
+            $bak = "$ini.gameready.bak"
+            if (-not (Test-Path -LiteralPath $bak)) {
+                Copy-Item -LiteralPath $ini -Destination $bak -Force
+            }
+            Set-LolIniValues -filePath $ini -sectionUpdates $updates
+            $count++
+        }
+    }
+    return $count
+}
+
+function Invoke-ValorantVanguardAndClientOptimization {
+    $vgcSvc = Get-Service -Name "vgc" -ErrorAction SilentlyContinue
+    if ($vgcSvc) {
+        Set-Service -Name "vgc" -StartupType Automatic -ErrorAction SilentlyContinue
+    }
+    # Set RiotClientUxRender.exe to Below Normal (5) so CEF browser never steals CPU slices during Valorant/LoL matches
+    [Microsoft.Win32.Registry]::SetValue("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\RiotClientUxRender.exe\PerfOptions", "CpuPriorityClass", 5, [Microsoft.Win32.RegistryValueKind]::DWord)
+}
+
+function Invoke-ValorantCacheCleanup {
+    $val = $global:DiagnosticState.Valorant
+    if (-not $val -or -not $val.SavedRoot) { return 0 }
+    $freedBytes = 0
+    foreach ($sub in @("Logs", "Crashes", "webcache")) {
+        $p = Join-Path $val.SavedRoot $sub
+        if (Test-Path $p) {
+            Get-ChildItem -Path $p -Recurse -File -Force -ErrorAction SilentlyContinue | ForEach-Object {
+                try {
+                    $sz = $_.Length
+                    Remove-Item $_.FullName -Force -ErrorAction Stop
+                    $freedBytes += $sz
+                } catch {}
+            }
+        }
+    }
+    return [math]::Round(($freedBytes / 1MB), 1)
+}
+
+# ==============================================================================
+# DEADLOCK (VALVE SOURCE 2 - APPID 1422450) OPTIMIZATION FUNCTIONS
+# ==============================================================================
+
+function Find-DeadlockInstallation {
+    $steamRoot = $null
+    try {
+        $sReg = Get-ItemProperty "HKCU:\Software\Valve\Steam" -ErrorAction SilentlyContinue
+        if ($sReg -and $sReg.SteamPath) {
+            $candSteam = $sReg.SteamPath.Replace("/", "\").TrimEnd("\")
+            if (Test-Path $candSteam) { $steamRoot = $candSteam }
+        }
+    } catch {}
+
+    if (-not $steamRoot) {
+        foreach ($cand in @("C:\Program Files (x86)\Steam", "C:\Program Files\Steam", "D:\Steam")) {
+            if (Test-Path $cand) { $steamRoot = $cand; break }
+        }
+    }
+
+    [System.Collections.Generic.List[string]]$libPaths = [System.Collections.Generic.List[string]]::new()
+    if ($steamRoot) {
+        $null = $libPaths.Add([string]$steamRoot)
+        $vdfPath = Join-Path $steamRoot "steamapps\libraryfolders.vdf"
+        if (Test-Path $vdfPath) {
+            try {
+                foreach ($ln in (Get-Content $vdfPath -Encoding UTF8 -ErrorAction SilentlyContinue)) {
+                    if ($ln -match '"path"\s+"([^"]+)"') {
+                        $parsedLib = $matches[1].Replace("\\", "\").TrimEnd("\")
+                        if ((Test-Path $parsedLib) -and (-not $libPaths.Contains($parsedLib))) {
+                            $null = $libPaths.Add([string]$parsedLib)
+                        }
+                    }
+                }
+            } catch {}
+        }
+    }
+
+    foreach ($drv in @("C:", "D:", "E:", "F:", "G:")) {
+        foreach ($extra in @("$drv\SteamLibrary", "$drv\Program Files (x86)\Steam")) {
+            if ((Test-Path $extra) -and (-not $libPaths.Contains($extra))) {
+                $null = $libPaths.Add([string]$extra)
+            }
+        }
+    }
+
+    $dlRoot = $null
+    $matchedLib = $null
+    foreach ($lib in $libPaths) {
+        $candDl = Join-Path $lib "steamapps\common\Deadlock"
+        if (Test-Path (Join-Path $candDl "game\bin\win64")) {
+            $dlRoot = $candDl
+            $matchedLib = $lib
+            break
+        }
+    }
+
+    if (-not $dlRoot) {
+        return @{ Installed = $false; SteamRoot = $steamRoot }
+    }
+
+    $binDir = Join-Path $dlRoot "game\bin\win64"
+    $gameExe = Join-Path $binDir "deadlock.exe"
+    if (-not (Test-Path $gameExe)) {
+        $altExe = Join-Path $binDir "project8.exe"
+        if (Test-Path $altExe) { $gameExe = $altExe }
+    }
+    $exeName = [System.IO.Path]::GetFileName($gameExe)
+    $cfgDir = Join-Path $dlRoot "game\citadel\cfg"
+    $autoexecPath = Join-Path $cfgDir "autoexec.cfg"
+    $shaderCacheDir = if ($matchedLib) { Join-Path $matchedLib "steamapps\shadercache\1422450" } else { $null }
+
+    # Locate Steam userdata\*\1422450\local\cfg\video.txt files
+    [System.Collections.Generic.List[string]]$videoFiles = [System.Collections.Generic.List[string]]::new()
+    if ($steamRoot) {
+        $udRoot = Join-Path $steamRoot "userdata"
+        if (Test-Path $udRoot) {
+            $udFolders = @(Get-ChildItem -Path $udRoot -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "0" })
+            foreach ($udf in $udFolders) {
+                $vidCand = Join-Path $udf.FullName "1422450\local\cfg\video.txt"
+                if (Test-Path $vidCand) {
+                    $null = $videoFiles.Add([string]$vidCand)
+                }
+            }
+        }
+    }
+
+    return @{
+        Installed = $true
+        SteamRoot = $steamRoot
+        DeadlockRoot = $dlRoot
+        BinDir = $binDir
+        GameExe = $gameExe
+        ExeName = $exeName
+        CfgDir = $cfgDir
+        AutoexecPath = $autoexecPath
+        AutoexecBak = "$autoexecPath.gameready.bak"
+        VideoFiles = [string[]]@($videoFiles)
+        ShaderCacheDir = $shaderCacheDir
+    }
+}
+
+function Test-DeadlockProcessRunning {
+    $dlProc = Get-Process -Name "deadlock","project8" -ErrorAction SilentlyContinue
+    return ($null -ne $dlProc)
+}
+
+function Get-Source2VideoValue($filePath, $keyName) {
+    if (-not (Test-Path -LiteralPath $filePath)) { return $null }
+    foreach ($ln in @([System.IO.File]::ReadAllLines($filePath))) {
+        if ($ln -match "^\s*`"$([regex]::Escape($keyName))`"\s+`"([^`"]*)`"") {
+            return $matches[1]
+        }
+    }
+    return $null
+}
+
+function Set-Source2VideoValues($filePath, [hashtable]$kvUpdates) {
+    if (-not (Test-Path -LiteralPath $filePath)) { return }
+    [System.Collections.Generic.List[string]]$lines = [System.Collections.Generic.List[string]]::new()
+    foreach ($ln in @([System.IO.File]::ReadAllLines($filePath))) {
+        $null = $lines.Add([string]$ln)
+    }
+
+    $closeBraceIdx = -1
+    for ($i = $lines.Count - 1; $i -ge 0; $i--) {
+        if ($lines[$i].Trim() -eq "}") {
+            $closeBraceIdx = $i
+            break
+        }
+    }
+
+    foreach ($k in $kvUpdates.Keys) {
+        $val = $kvUpdates[$k]
+        $found = $false
+        for ($j = 0; $j -lt $lines.Count; $j++) {
+            if ($lines[$j] -match "^(\s*`"$([regex]::Escape($k))`"\s+)`"[^`"]*`"") {
+                $lines[$j] = "$($matches[1])`"$val`""
+                $found = $true
+                break
+            }
+        }
+        if (-not $found -and $closeBraceIdx -ge 0) {
+            $lines.Insert($closeBraceIdx, "`t`"$k`"`t`t`"$val`"")
+            $closeBraceIdx++
+        }
+    }
+
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllLines($filePath, [string[]]@($lines), $utf8NoBom)
+}
+
+function Update-DeadlockOptimizerTab {
+    $dl = Find-DeadlockInstallation
+    $cpuCores = if ($global:DiagnosticState.Cpu -and $global:DiagnosticState.Cpu.Cores) { [int]$global:DiagnosticState.Cpu.Cores } else { 6 }
+    $recThreads = [math]::Max(4, $cpuCores)
+    $launchOpts = "-novid +exec autoexec.cfg -threads $recThreads"
+
+    if (-not $dl.Installed) {
+        $TxtDlOverall.Text = "Deadlock não foi encontrado nas bibliotecas da Steam neste PC. Instale pela Steam para liberar as otimizações automáticas do Source 2 (você já pode copiar as opções de inicialização abaixo)."
+        Set-BadgeColor $BadgeDlOverall $TxtBadgeDlOverall "NÃO INSTALADO" "warning"
+        $BtnDlOptimizeAll.IsEnabled = $false
+        $BtnDlGpuCpu.IsEnabled = $false
+        $BtnDlInput.IsEnabled = $false
+        $BtnDlApplyAutoexec.IsEnabled = $false
+        $BtnDlRestoreAutoexec.IsEnabled = $false
+        $BtnDlApplyVideo.IsEnabled = $false
+        $BtnDlRestoreVideo.IsEnabled = $false
+        $BtnDlCleanCache.IsEnabled = $false
+        $BtnDlOpenFolder.IsEnabled = $false
+
+        Set-BadgeColor $BadgeDlGpuCpu $TxtBadgeDlGpuCpu "AGUARDANDO JOGO" "default"
+        Set-BadgeColor $BadgeDlInput $TxtBadgeDlInput "AGUARDANDO JOGO" "default"
+        Set-BadgeColor $BadgeDlAutoexec $TxtBadgeDlAutoexec "AGUARDANDO JOGO" "default"
+        Set-BadgeColor $BadgeDlVideo $TxtBadgeDlVideo "AGUARDANDO JOGO" "default"
+        Set-BadgeColor $BadgeDlCache $TxtBadgeDlCache "AGUARDANDO JOGO" "default"
+        Set-BadgeColor $BadgeDlLaunch $TxtBadgeDlLaunch "$recThreads CORES" "success"
+        $TxtDescDlLaunch.Text = "Parâmetros calibrados p/ sua CPU ($cpuCores núcleos): '$launchOpts'."
+
+        $global:DiagnosticState.Deadlock = @{ Installed = $false; LaunchOptions = $launchOpts }
+        return
+    }
+
+    # 1. GPU High Perf & CPU High Priority
+    $hasGpuHigh = $false
+    $hasCpuHigh = $false
+    try {
+        $gVal = [Microsoft.Win32.Registry]::GetValue("HKEY_CURRENT_USER\Software\Microsoft\DirectX\UserGpuPreferences", $dl.GameExe, "")
+        if ("$gVal" -match "GpuPreference=2") { $hasGpuHigh = $true }
+    } catch {}
+    try {
+        $cVal = [Microsoft.Win32.Registry]::GetValue("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\$($dl.ExeName)\PerfOptions", "CpuPriorityClass", $null)
+        if ($null -ne $cVal -and [int]$cVal -eq 3) { $hasCpuHigh = $true }
+    } catch {}
+    $gpuCpuOk = ($hasGpuHigh -and $hasCpuHigh)
+
+    if ($gpuCpuOk) {
+        Set-BadgeColor $BadgeDlGpuCpu $TxtBadgeDlGpuCpu "GPU MÁX + CPU ALTA" "success"
+        $TxtDescDlGpuCpu.Text = "Excelente! '$($dl.ExeName)' vinculado à GPU de Alto Desempenho e Prioridade Alta de CPU para sustentar FPS nas lutas 6v6 no Patrono."
+        $BtnDlGpuCpu.IsEnabled = $false
+        $BtnDlGpuCpu.Content = "✅ Prioridade & GPU Ativas"
+        $BtnDlGpuCpu.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#334155")
+    } else {
+        Set-BadgeColor $BadgeDlGpuCpu $TxtBadgeDlGpuCpu "PRIORIDADE PADRÃO" "warning"
+        $TxtDescDlGpuCpu.Text = "O binário '$($dl.ExeName)' ainda opera em prioridade comum. Vincular GPU dedicada e CPU High Priority reduz quedas bruscas no late-game 6v6."
+        $BtnDlGpuCpu.IsEnabled = $true
+        $BtnDlGpuCpu.Content = "⚡ Vincular GPU Máxima & Prioridade Alta"
+        $BtnDlGpuCpu.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#10B981")
+    }
+
+    # 2. FSO Off, High-DPI 1:1 & GameDVR Off
+    $hasFsoOff = $false
+    $hasDvrOff = $false
+    try {
+        $lVal = [Microsoft.Win32.Registry]::GetValue("HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers", $dl.GameExe, "")
+        if ("$lVal" -match "DISABLEDXMAXIMIZEDWINDOWEDMODE" -and "$lVal" -match "HIGHDPIAWARE") { $hasFsoOff = $true }
+    } catch {}
+    try {
+        $dvrVal = [Microsoft.Win32.Registry]::GetValue("HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR", "AppCaptureEnabled", $null)
+        $gcsVal = [Microsoft.Win32.Registry]::GetValue("HKEY_CURRENT_USER\System\GameConfigStore", "GameDVR_Enabled", $null)
+        if (($null -ne $dvrVal -and [int]$dvrVal -eq 0) -or ($null -ne $gcsVal -and [int]$gcsVal -eq 0)) { $hasDvrOff = $true }
+    } catch {}
+    $inputOk = ($hasFsoOff -and $hasDvrOff)
+
+    if ($inputOk) {
+        Set-BadgeColor $BadgeDlInput $TxtBadgeDlInput "ZERO INPUT LAG" "success"
+        $TxtDescDlInput.Text = "Excelente! FSO desativado em '$($dl.ExeName)', escala High-DPI 1:1 ativa e GameDVR desligado para tracking fluido de almas e dash-jumps."
+        $BtnDlInput.IsEnabled = $false
+        $BtnDlInput.Content = "✅ Latência Source 2 Otimizada"
+        $BtnDlInput.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#334155")
+    } else {
+        Set-BadgeColor $BadgeDlInput $TxtBadgeDlInput "FSO / DVR ATIVOS" "warning"
+        $TxtDescDlInput.Text = "Otimizações de Tela Cheia (FSO) ou GameDVR estão ativos sobre o Deadlock. Desative para resposta imediata de mira no tracking aéreo."
+        $BtnDlInput.IsEnabled = $true
+        $BtnDlInput.Content = "🎯 Eliminar Input Lag no Deadlock"
+        $BtnDlInput.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#10B981")
+    }
+
+    # 3. Competitive autoexec.cfg check
+    $autoexecOk = $false
+    $hasAutoBak = (Test-Path -LiteralPath $dl.AutoexecBak)
+    if (Test-Path -LiteralPath $dl.AutoexecPath) {
+        $aeRaw = Get-Content -LiteralPath $dl.AutoexecPath -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+        if ($aeRaw -and ($aeRaw -match "GameReady PC Doctor" -or ($aeRaw -match "fps_max" -and $aeRaw -match "engine_low_latency_sleep_after_client_tick"))) {
+            $autoexecOk = $true
+        }
+    }
+    $BtnDlApplyAutoexec.IsEnabled = $true
+    $BtnDlRestoreAutoexec.IsEnabled = $hasAutoBak
+
+    if ($autoexecOk) {
+        Set-BadgeColor $BadgeDlAutoexec $TxtBadgeDlAutoexec "AUTOEXEC ATIVO" "success"
+        $TxtDescDlAutoexec.Text = "Arquivo 'citadel\cfg\autoexec.cfg' ativo com fps_max 0, low_latency_sleep, rate 786432 e cl_interp_ratio 1 (100% compatível com VAC)."
+        $BtnDlApplyAutoexec.Content = "✅ autoexec.cfg Ativo"
+        $BtnDlApplyAutoexec.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#334155")
+    } else {
+        $szInfo = if (Test-Path -LiteralPath $dl.AutoexecPath) { "vazio/padrão" } else { "ausente" }
+        Set-BadgeColor $BadgeDlAutoexec $TxtBadgeDlAutoexec "AUTOEXEC $($szInfo.ToUpper())" "warning"
+        $TxtDescDlAutoexec.Text = "Seu 'autoexec.cfg' está $szInfo. Gere o perfil competitivo Source 2 para destravar quadros, estabilizar frametime e otimizar pacotes de rede."
+        $BtnDlApplyAutoexec.Content = "🔮 Gerar autoexec.cfg Pro"
+        $BtnDlApplyAutoexec.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#D97706")
+    }
+
+    # 4. Source 2 video.txt check
+    $vidFiles = @($dl.VideoFiles)
+    $videoOk = $false
+    $hasVidBak = $false
+    if ($vidFiles.Count -gt 0) {
+        $allVidOk = $true
+        foreach ($vf in $vidFiles) {
+            if (Test-Path -LiteralPath "$vf.gameready.bak") { $hasVidBak = $true }
+            $mb = Get-Source2VideoValue $vf "setting.r_citadel_motion_blur"
+            $vs = Get-Source2VideoValue $vf "setting.mat_vsync"
+            $sh = Get-Source2VideoValue $vf "setting.r_citadel_shadow_quality"
+            $ll = Get-Source2VideoValue $vf "setting.r_low_latency"
+            if ($mb -ne "0" -or $vs -ne "0" -or $sh -ne "0" -or $ll -ne "1") {
+                $allVidOk = $false
+            }
+        }
+        $videoOk = $allVidOk
+        $BtnDlApplyVideo.IsEnabled = $true
+        $BtnDlRestoreVideo.IsEnabled = $hasVidBak
+
+        if ($videoOk) {
+            Set-BadgeColor $BadgeDlVideo $TxtBadgeDlVideo "PRESET COMPETITIVO" "success"
+            $TxtDescDlVideo.Text = "Excelente! Motion Blur desligado, V-Sync Off, Sombras/Fog/Bloom/SSAO otimizados e Low Latency (Reflex) ativo em $($vidFiles.Count) conta(s) Steam."
+            $BtnDlApplyVideo.Content = "✅ video.txt Otimizado"
+            $BtnDlApplyVideo.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#334155")
+        } else {
+            Set-BadgeColor $BadgeDlVideo $TxtBadgeDlVideo "MOTION BLUR / EFEITOS" "warning"
+            $TxtDescDlVideo.Text = "Seu 'video.txt' ainda possui Motion Blur ou efeitos pesados ativos. Otimize para ganhar nitidez imediata nos duelos e +15% a +25% de FPS."
+            $BtnDlApplyVideo.Content = "🎬 Otimizar video.txt"
+            $BtnDlApplyVideo.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#4F46E5")
+        }
+    } else {
+        Set-BadgeColor $BadgeDlVideo $TxtBadgeDlVideo "ABRIR JOGO 1x" "default"
+        $TxtDescDlVideo.Text = "Nenhum 'video.txt' localizado em Steam\userdata\*\1422450. Inicie o Deadlock uma vez para gerar o arquivo da sua conta."
+        $BtnDlApplyVideo.IsEnabled = $false
+        $BtnDlRestoreVideo.IsEnabled = $false
+    }
+
+    # 5. ShaderCache 1422450 & .mdmp crash dumps
+    $dlJunkBytes = 0
+    if ($dl.ShaderCacheDir -and (Test-Path $dl.ShaderCacheDir)) {
+        $sumSc = (Get-ChildItem -Path $dl.ShaderCacheDir -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
+        if ($sumSc) { $dlJunkBytes += $sumSc }
+    }
+    if (Test-Path $dl.BinDir) {
+        $sumMdmp = (Get-ChildItem -Path $dl.BinDir -Filter "*.mdmp" -File -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
+        if ($sumMdmp) { $dlJunkBytes += $sumMdmp }
+    }
+    $dlJunkMB = [math]::Round(($dlJunkBytes / 1MB), 1)
+    if ($dlJunkMB -ge 200) {
+        Set-BadgeColor $BadgeDlCache $TxtBadgeDlCache "$dlJunkMB MB ACUMULADOS" "warning"
+        $TxtDescDlCache.Text = "Encontrados $dlJunkMB MB em ShaderCache 1422450 e dumps (.mdmp). Limpar elimina engasgos de shaders antigos após atualizações."
+    } else {
+        Set-BadgeColor $BadgeDlCache $TxtBadgeDlCache "ENXUTO ($dlJunkMB MB)" "success"
+        $TxtDescDlCache.Text = "ShaderCache do AppID 1422450 e pasta bin\win64 sem acúmulo excessivo ($dlJunkMB MB)."
+    }
+    $BtnDlCleanCache.IsEnabled = $true
+    $BtnDlOpenFolder.IsEnabled = $true
+
+    # 6. Tailored Steam Launch Options
+    Set-BadgeColor $BadgeDlLaunch $TxtBadgeDlLaunch "$recThreads THREADS" "success"
+    $TxtDescDlLaunch.Text = "Calibrado para sua CPU ($cpuCores núcleos): '$launchOpts'. Clique para copiar e colar nas Propriedades do Deadlock na Steam."
+    $BtnDlCopyLaunch.IsEnabled = $true
+    $BtnDlOptimizeAll.IsEnabled = $true
+
+    # Overall Banner
+    $doneDl = @(@($gpuCpuOk, $inputOk, $autoexecOk, ($videoOk -or $vidFiles.Count -eq 0)) | Where-Object { $_ -eq $true }).Count
+    if ($doneDl -eq 4) {
+        Set-BadgeColor $BadgeDlOverall $TxtBadgeDlOverall "100% OTIMIZADO SOURCE 2" "success"
+        $TxtDlOverall.Text = "Deadlock detectado em '$($dl.DeadlockRoot)'. Todas as 4 camadas competitivas (CPU/GPU, Sem FSO, autoexec.cfg e video.txt) estão ativas!"
+    } else {
+        Set-BadgeColor $BadgeDlOverall $TxtBadgeDlOverall "$doneDl/4 OTIMIZADOS" "warning"
+        $TxtDlOverall.Text = "Deadlock detectado em '$($dl.DeadlockRoot)'. Use '⚡ Otimizar Tudo p/ Deadlock' para aplicar todas as camadas competitivas Source 2."
+    }
+
+    $global:DiagnosticState.Deadlock = @{
+        Installed = $true
+        DeadlockRoot = $dl.DeadlockRoot
+        BinDir = $dl.BinDir
+        GameExe = $dl.GameExe
+        ExeName = $dl.ExeName
+        CfgDir = $dl.CfgDir
+        AutoexecPath = $dl.AutoexecPath
+        AutoexecBak = $dl.AutoexecBak
+        VideoFiles = $vidFiles
+        ShaderCacheDir = $dl.ShaderCacheDir
+        GpuCpuOk = $gpuCpuOk
+        InputOk = $inputOk
+        AutoexecOk = $autoexecOk
+        VideoOk = $videoOk
+        CacheMB = $dlJunkMB
+        LaunchOptions = $launchOpts
+    }
+}
+
+function Invoke-DeadlockGpuCpuOptimization {
+    $dl = $global:DiagnosticState.Deadlock
+    if (-not $dl -or -not $dl.Installed) { return }
+    [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\Software\Microsoft\DirectX\UserGpuPreferences", $dl.GameExe, "GpuPreference=2;", [Microsoft.Win32.RegistryValueKind]::String)
+    [Microsoft.Win32.Registry]::SetValue("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\$($dl.ExeName)\PerfOptions", "CpuPriorityClass", 3, [Microsoft.Win32.RegistryValueKind]::DWord)
+}
+
+function Invoke-DeadlockInputOptimization {
+    $dl = $global:DiagnosticState.Deadlock
+    if (-not $dl -or -not $dl.Installed) { return }
+    [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers", $dl.GameExe, "~ DISABLEDXMAXIMIZEDWINDOWEDMODE HIGHDPIAWARE", [Microsoft.Win32.RegistryValueKind]::String)
+    [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR", "AppCaptureEnabled", 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+    [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\System\GameConfigStore", "GameDVR_Enabled", 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+    [Microsoft.Win32.Registry]::SetValue("HKEY_CURRENT_USER\System\GameConfigStore", "GameDVR_FSEBehaviorMode", 2, [Microsoft.Win32.RegistryValueKind]::DWord)
+}
+
+function Invoke-DeadlockAutoexecPreset {
+    $dl = $global:DiagnosticState.Deadlock
+    if (-not $dl -or -not $dl.Installed) { return }
+    if (-not (Test-Path -LiteralPath $dl.CfgDir)) {
+        New-Item -Path $dl.CfgDir -ItemType Directory -Force | Out-Null
+    }
+    if ((Test-Path -LiteralPath $dl.AutoexecPath) -and (-not (Test-Path -LiteralPath $dl.AutoexecBak))) {
+        Copy-Item -LiteralPath $dl.AutoexecPath -Destination $dl.AutoexecBak -Force
+    }
+
+    $aeContent = @"
+// =====================================================================
+// GameReady PC Doctor - Competitive Source 2 Profile for Deadlock
+// 100% Safe Official Engine Convars (VAC Compliant)
+// =====================================================================
+fps_max "0"
+fps_max_ui "120"
+engine_low_latency_sleep_after_client_tick "true"
+r_fullscreen_gamma "2.2"
+rate "786432"
+cl_updaterate "128"
+cl_interp_ratio "1"
+mm_dedicated_search_maxping "65"
+r_drawtracers_firstperson "1"
+echo "[GameReady PC Doctor] Competitive Deadlock autoexec.cfg loaded!"
+"@
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($dl.AutoexecPath, $aeContent, $utf8NoBom)
+}
+
+function Invoke-DeadlockVideoPreset {
+    $dl = $global:DiagnosticState.Deadlock
+    if (-not $dl -or -not $dl.Installed -or @($dl.VideoFiles).Count -eq 0) { return 0 }
+    $updates = @{
+        "setting.mat_vsync" = "0"
+        "setting.r_citadel_motion_blur" = "0"
+        "setting.r_citadel_shadow_quality" = "0"
+        "setting.r_citadel_ssao_quality" = "0"
+        "setting.r_citadel_fog_quality" = "0"
+        "setting.r_effects_bloom" = "false"
+        "setting.r_post_bloom" = "false"
+        "setting.r_depth_of_field" = "false"
+        "setting.r_arealights" = "false"
+        "setting.r_dashboard_render_quality" = "0"
+        "setting.shaderquality" = "0"
+        "setting.r_low_latency" = "1"
+        "setting.useadvanced" = "1"
+    }
+    $count = 0
+    foreach ($vf in @($dl.VideoFiles)) {
+        if (Test-Path -LiteralPath $vf) {
+            $item = Get-Item -LiteralPath $vf -Force -ErrorAction SilentlyContinue
+            if ($item -and $item.IsReadOnly) { $item.IsReadOnly = $false }
+            $bak = "$vf.gameready.bak"
+            if (-not (Test-Path -LiteralPath $bak)) {
+                Copy-Item -LiteralPath $vf -Destination $bak -Force
+            }
+            Set-Source2VideoValues -filePath $vf -kvUpdates $updates
+            $count++
+        }
+    }
+    return $count
+}
+
+function Invoke-DeadlockCacheCleanup {
+    $dl = $global:DiagnosticState.Deadlock
+    if (-not $dl -or -not $dl.Installed) { return 0 }
+    $freedBytes = 0
+    if ($dl.ShaderCacheDir -and (Test-Path $dl.ShaderCacheDir)) {
+        Get-ChildItem -Path $dl.ShaderCacheDir -Recurse -File -Force -ErrorAction SilentlyContinue | ForEach-Object {
+            try {
+                $sz = $_.Length
+                Remove-Item $_.FullName -Force -ErrorAction Stop
+                $freedBytes += $sz
+            } catch {}
+        }
+    }
+    if (Test-Path $dl.BinDir) {
+        Get-ChildItem -Path $dl.BinDir -Filter "*.mdmp" -File -Force -ErrorAction SilentlyContinue | ForEach-Object {
+            try {
+                $sz = $_.Length
+                Remove-Item $_.FullName -Force -ErrorAction Stop
+                $freedBytes += $sz
+            } catch {}
+        }
+    }
+    return [math]::Round(($freedBytes / 1MB), 1)
+}
+
 # EVENT HANDLERS
 
 # Button: Reexaminar PC
@@ -3057,6 +4685,28 @@ PASSO A PASSO NA BIOS:
 
 Ao voltar para o Windows, abra este programa e clique em 'Reexaminar PC'!
 "@, "Como Ativar Resizable BAR / AMD SAM", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+})
+
+# Button: Otimizar Tudo Sob Medida para Este PC (CPU, GPU, RAM, Disco, OS, Energia)
+$BtnOptimizeAllSpecs.Add_Click({
+    $diag = $global:DiagnosticState
+    $confirm = [System.Windows.MessageBox]::Show(
+        "Deseja aplicar TODAS as otimizações recomendadas sob medida para o hardware deste PC agora?`n`n• CPU ($($diag.Cpu.Name)): Quantum 0x26 + Core Unparking 100%`n• GPU ($($diag.Gpu.Vendor)): MMCSS Games High Priority + Ajuste de Fabricante`n• RAM ($($diag.RAM.Cap) GB): SvcHostSplitThresholdInKB calibrado + Segundo Plano`n• Disco C: ($($diag.Storage.DriveType)): NTFS LastAccess/TRIM (ou SysMain em HDD)`n• Windows ($($diag.OS.Caption)): Modo de Jogo, GameDVR Off, Mira 1:1 e DeliveryOpt Off`n• Energia ($($diag.Chassis.Label)): Desempenho Máximo + PCIe ASPM Off",
+        "Otimizar Tudo p/ Meu Hardware",
+        [System.Windows.MessageBoxButton]::YesNo,
+        [System.Windows.MessageBoxImage]::Question
+    )
+    if ($confirm -ne [System.Windows.MessageBoxResult]::Yes) { return }
+
+    try {
+        foreach ($k in @("CPU", "GPU", "RAM", "Storage", "OS", "Power")) {
+            Invoke-SpecOptimizationByKey -key $k
+        }
+        Run-AuditScan
+        Ask-RestartPrompt "Todas as 6 camadas de otimização sob medida para suas peças e Sistema Operacional foram aplicadas com sucesso!"
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao aplicar otimizações sob medida: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
 })
 
 # Button: Abrir VBS / Isolamento do Núcleo
@@ -3785,6 +5435,349 @@ $BtnLolOptimizeAll.Add_Click({
     }
 })
 
+# ==============================================================================
+# EVENT HANDLERS: VALORANT & DEADLOCK TAB
+# ==============================================================================
+
+$BtnSwitchValorant.Add_Click({
+    $PanelValorant.Visibility = "Visible"
+    $PanelDeadlock.Visibility = "Collapsed"
+    $BtnSwitchValorant.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#E11D48")
+    $BtnSwitchDeadlock.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#2A3048")
+})
+
+$BtnSwitchDeadlock.Add_Click({
+    $PanelValorant.Visibility = "Collapsed"
+    $PanelDeadlock.Visibility = "Visible"
+    $BtnSwitchValorant.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#2A3048")
+    $BtnSwitchDeadlock.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#D97706")
+})
+
+# --- VALORANT HANDLERS ---
+$BtnValGpuCpu.Add_Click({
+    try {
+        Invoke-ValorantGpuCpuOptimization
+        Update-ValorantOptimizerTab
+        [System.Windows.MessageBox]::Show("GPU de Alto Desempenho e Prioridade Alta de CPU configuradas para 'VALORANT-Win64-Shipping.exe'!", "Valorant Otimizado", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao configurar prioridade do Valorant: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+$BtnValInput.Add_Click({
+    try {
+        Invoke-ValorantInputOptimization
+        Update-ValorantOptimizerTab
+        [System.Windows.MessageBox]::Show("Otimizações de Tela Cheia (FSO) desativadas no binário Shipping, High-DPI 1:1 ativado e Xbox GameDVR desligado!", "Mira Pura 1:1 Ativada", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao ajustar latência do Valorant: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+$BtnValApplyIni.Add_Click({
+    if (Test-ValorantProcessRunning) {
+        [System.Windows.MessageBox]::Show("Feche o VALORANT primeiro para que o GameUserSettings.ini possa ser atualizado sem ser sobrescrito pelo jogo!", "Feche o Valorant Primeiro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+    try {
+        $n = Invoke-ValorantIniPreset
+        Update-ValorantOptimizerTab
+        [System.Windows.MessageBox]::Show("Preset Radiante aplicado em $n perfil(is) GameUserSettings.ini (com backup .gameready.bak criado e sem Read-Only)!`n`nSensibilidade, mira e atalhos foram 100% preservados.", "Preset Radiante Aplicado", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao aplicar Preset Radiante: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+$BtnValRestoreIni.Add_Click({
+    if (Test-ValorantProcessRunning) {
+        [System.Windows.MessageBox]::Show("Feche o VALORANT antes de restaurar o backup!", "Feche o Valorant Primeiro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+    try {
+        $restored = 0
+        foreach ($ini in @($global:DiagnosticState.Valorant.IniFiles)) {
+            $bak = "$ini.gameready.bak"
+            if (Test-Path -LiteralPath $bak) {
+                Copy-Item -LiteralPath $bak -Destination $ini -Force
+                $restored++
+            }
+        }
+        Update-ValorantOptimizerTab
+        [System.Windows.MessageBox]::Show("Configuração original restaurada em $restored perfil(is) do Valorant!", "Backup Restaurado", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao restaurar backup do Valorant: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+$BtnValFixVanguard.Add_Click({
+    try {
+        Invoke-ValorantVanguardAndClientOptimization
+        Update-ValorantOptimizerTab
+        Update-VanguardTab
+        [System.Windows.MessageBox]::Show("Serviço Riot Vanguard (vgc) definido para Inicialização Automática e RiotClientUxRender configurado em prioridade reduzida em segundo plano!", "Vanguard & Riot Client Estabilizados", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao estabilizar Vanguard/Riot Client: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+$BtnValCleanCache.Add_Click({
+    if (Test-ValorantProcessRunning) {
+        [System.Windows.MessageBox]::Show("Feche o VALORANT antes de limpar os logs e caches!", "Feche o Valorant Primeiro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+    try {
+        $freed = Invoke-ValorantCacheCleanup
+        Update-ValorantOptimizerTab
+        [System.Windows.MessageBox]::Show("Limpeza concluída! $freed MB removidos de Logs, Crashes e WebCache do Valorant.", "Cache do Valorant Limpo", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao limpar caches do Valorant: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+$BtnValOpenConfig.Add_Click({
+    $cfgPath = Join-Path $env:LOCALAPPDATA "VALORANT\Saved\Config"
+    if (Test-Path $cfgPath) {
+        Start-Process explorer.exe -ArgumentList "`"$cfgPath`""
+    } elseif ($global:DiagnosticState.Valorant -and $global:DiagnosticState.Valorant.LiveDir) {
+        Start-Process explorer.exe -ArgumentList "`"$($global:DiagnosticState.Valorant.LiveDir)`""
+    }
+})
+
+$BtnValTestJitter.Add_Click({
+    $TxtBadgeValJitter.Text = "Testando..."
+    $BadgeValJitter.Background = [Windows.Media.BrushConverter]::new().ConvertFromString("#78350F")
+    $window.Dispatcher.Invoke([Action]{}, [System.Windows.Threading.DispatcherPriority]::Render)
+
+    try {
+        $samples = @(Test-Connection -ComputerName 1.1.1.1 -Count 10 -ErrorAction SilentlyContinue)
+        $valid = @($samples | Where-Object { $null -ne $_.ResponseTime -and $_.ResponseTime -ge 0 })
+        if ($valid.Count -ge 2) {
+            $times = @($valid | ForEach-Object { [double]$_.ResponseTime })
+            $avgPing = [math]::Round((($times | Measure-Object -Average).Average), 1)
+            $maxPing = ($times | Measure-Object -Maximum).Maximum
+            $minPing = ($times | Measure-Object -Minimum).Minimum
+            $lossPct = [math]::Round(((10 - $valid.Count) / 10.0) * 100, 0)
+
+            $diffs = @()
+            for ($i = 1; $i -lt $times.Count; $i++) {
+                $diffs += [math]::Abs($times[$i] - $times[$i - 1])
+            }
+            $jitter = [math]::Round((($diffs | Measure-Object -Average).Average), 1)
+
+            if ($jitter -le 4.0 -and $lossPct -eq 0) {
+                Set-BadgeColor $BadgeValJitter $TxtBadgeValJitter "128-TICK OK (${jitter}ms)" "success"
+                $verdict = "🟢 SUB-TICK PERFEITO (< 7.8ms): Sua oscilação (${jitter}ms) cabe com folga dentro da janela de 7.8ms dos servidores 128-tick do Valorant. Registro de headshots e counter-strafe 100% precisos!"
+            } elseif ($jitter -le 7.8 -and $lossPct -eq 0) {
+                Set-BadgeColor $BadgeValJitter $TxtBadgeValJitter "LIMITE (${jitter}ms)" "warning"
+                $verdict = "🟡 DENTRO DO LIMITE DE 7.8ms: Conexão jogável, mas próxima do intervalo de 1 tick do servidor. Prefira cabo Ethernet e desative o Algoritmo de Nagle na aba Rede & Ping."
+            } else {
+                Set-BadgeColor $BadgeValJitter $TxtBadgeValJitter "OSCILANDO (${jitter}ms)" "danger"
+                $verdict = "🔴 ACIMA DA JANELA DE 7.8ms (128-TICK): Oscilação de ${jitter}ms ou perda ($lossPct%) causará alertas de 'Problema de Rede' e atraso no registro de tiros."
+            }
+
+            [System.Windows.MessageBox]::Show(
+                "=== AUDITORIA 128-TICK PARA VALORANT (JANELA DE 7.8ms) ===`n`n• Jitter Médio: $jitter ms`n• Ping Médio: $avgPing ms (Mín: $minPing ms | Pico: $maxPing ms)`n• Perda de Pacotes: $lossPct% ($($valid.Count)/10 pacotes)`n`n$verdict",
+                "Diagnóstico 128-Tick — VALORANT",
+                [System.Windows.MessageBoxButton]::OK,
+                [System.Windows.MessageBoxImage]::Information
+            )
+        } else {
+            Set-BadgeColor $BadgeValJitter $TxtBadgeValJitter "SEM RESPOSTA" "danger"
+            [System.Windows.MessageBox]::Show("Não foi possível concluir o teste de pacotes. Verifique sua conexão.", "Aviso", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        }
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao medir estabilidade 128-tick: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+$BtnValOptimizeAll.Add_Click({
+    if (Test-ValorantProcessRunning) {
+        [System.Windows.MessageBox]::Show("Feche o VALORANT primeiro para aplicar todas as 5 otimizações com segurança!", "Feche o Valorant Primeiro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+    $confirm = [System.Windows.MessageBox]::Show(
+        "Deseja aplicar o Pacote Competitivo Completo para VALORANT agora?`n`n1. GPU Máxima & Prioridade Alta p/ 'VALORANT-Win64-Shipping.exe'`n2. Desativar FSO, High-DPI 1:1 e Xbox GameDVR`n3. Aplicar Preset Radiante no GameUserSettings.ini (com backup)`n4. Serviço Vanguard (vgc) Automático & RiotClient CEF reduzido`n5. Limpeza de Logs, Crashes e WebCache",
+        "Confirmar Otimização Completa — VALORANT",
+        [System.Windows.MessageBoxButton]::YesNo,
+        [System.Windows.MessageBoxImage]::Question
+    )
+    if ($confirm -ne [System.Windows.MessageBoxResult]::Yes) { return }
+
+    try {
+        Invoke-ValorantGpuCpuOptimization
+        Invoke-ValorantInputOptimization
+        $nIni = Invoke-ValorantIniPreset
+        Invoke-ValorantVanguardAndClientOptimization
+        $freed = Invoke-ValorantCacheCleanup
+        Update-ValorantOptimizerTab
+        Update-VanguardTab
+        [System.Windows.MessageBox]::Show(
+            "VALORANT 100% OTIMIZADO PARA COMPETITIVO!`n`n✅ GPU Dedicada & CPU High Priority ativas`n✅ Mira 1:1 sem FSO e sem GameDVR`n✅ Preset Radiante aplicado ($nIni perfil/perfis)`n✅ Vanguard (vgc) e Riot Client estabilizados`n✅ $freed MB limpos de Logs e Crashes!",
+            "Otimização Completa — VALORANT",
+            [System.Windows.MessageBoxButton]::OK,
+            [System.Windows.MessageBoxImage]::Information
+        )
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro durante a otimização do Valorant: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+# --- DEADLOCK HANDLERS ---
+$BtnDlGpuCpu.Add_Click({
+    try {
+        Invoke-DeadlockGpuCpuOptimization
+        Update-DeadlockOptimizerTab
+        [System.Windows.MessageBox]::Show("GPU de Alto Desempenho e Prioridade Alta de CPU vinculadas ao executável do Deadlock!", "Deadlock Otimizado", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao configurar prioridade do Deadlock: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+$BtnDlInput.Add_Click({
+    try {
+        Invoke-DeadlockInputOptimization
+        Update-DeadlockOptimizerTab
+        [System.Windows.MessageBox]::Show("Otimizações de Tela Cheia (FSO) desativadas, escala High-DPI 1:1 ativada e Xbox GameDVR desligado para o Deadlock!", "Zero Input Lag — Deadlock", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao ajustar latência do Deadlock: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+$BtnDlApplyAutoexec.Add_Click({
+    if (Test-DeadlockProcessRunning) {
+        [System.Windows.MessageBox]::Show("Feche o Deadlock primeiro antes de atualizar o autoexec.cfg!", "Feche o Deadlock Primeiro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+    try {
+        Invoke-DeadlockAutoexecPreset
+        Update-DeadlockOptimizerTab
+        [System.Windows.MessageBox]::Show("Arquivo 'game\citadel\cfg\autoexec.cfg' gerado com sucesso (com backup .gameready.bak)!`n`nConvars oficiais aplicadas: fps_max 0, low_latency_sleep, rate 786432 e cl_interp_ratio 1.", "autoexec.cfg Criado", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao gerar autoexec.cfg: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+$BtnDlRestoreAutoexec.Add_Click({
+    if (Test-DeadlockProcessRunning) {
+        [System.Windows.MessageBox]::Show("Feche o Deadlock antes de restaurar o backup!", "Feche o Deadlock Primeiro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+    try {
+        $dl = $global:DiagnosticState.Deadlock
+        if ($dl -and (Test-Path -LiteralPath $dl.AutoexecBak)) {
+            Copy-Item -LiteralPath $dl.AutoexecBak -Destination $dl.AutoexecPath -Force
+            Update-DeadlockOptimizerTab
+            [System.Windows.MessageBox]::Show("Arquivo autoexec.cfg original restaurado com sucesso!", "Backup Restaurado", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+        }
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao restaurar autoexec.cfg: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+$BtnDlApplyVideo.Add_Click({
+    if (Test-DeadlockProcessRunning) {
+        [System.Windows.MessageBox]::Show("Feche o Deadlock primeiro para que o Source 2 não sobrescreva o seu video.txt ao sair!", "Feche o Deadlock Primeiro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+    try {
+        $nVid = Invoke-DeadlockVideoPreset
+        Update-DeadlockOptimizerTab
+        [System.Windows.MessageBox]::Show("Preset Competitivo aplicado em $nVid arquivo(s) 'video.txt' da Steam (com backup .gameready.bak criado e sem Read-Only)!`n`nMotion Blur, V-Sync, Sombras pesadas, Bloom, Fog e SSAO desligados + Low Latency ativado.", "video.txt Otimizado", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao otimizar video.txt: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+$BtnDlRestoreVideo.Add_Click({
+    if (Test-DeadlockProcessRunning) {
+        [System.Windows.MessageBox]::Show("Feche o Deadlock antes de restaurar o backup do video.txt!", "Feche o Deadlock Primeiro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+    try {
+        $restored = 0
+        foreach ($vf in @($global:DiagnosticState.Deadlock.VideoFiles)) {
+            $bak = "$vf.gameready.bak"
+            if (Test-Path -LiteralPath $bak) {
+                Copy-Item -LiteralPath $bak -Destination $vf -Force
+                $restored++
+            }
+        }
+        Update-DeadlockOptimizerTab
+        [System.Windows.MessageBox]::Show("Configuração de vídeo original restaurada em $restored conta(s) Steam!", "Backup Restaurado", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao restaurar video.txt: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+$BtnDlCleanCache.Add_Click({
+    if (Test-DeadlockProcessRunning) {
+        [System.Windows.MessageBox]::Show("Feche o Deadlock antes de limpar o ShaderCache e os arquivos .mdmp!", "Feche o Deadlock Primeiro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+    try {
+        $freed = Invoke-DeadlockCacheCleanup
+        Update-DeadlockOptimizerTab
+        [System.Windows.MessageBox]::Show("Limpeza concluída! $freed MB liberados em ShaderCache Source 2 (1422450) e Crash Dumps (.mdmp).", "Cache do Deadlock Limpo", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information)
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao limpar caches do Deadlock: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+$BtnDlOpenFolder.Add_Click({
+    $dl = $global:DiagnosticState.Deadlock
+    if ($dl -and $dl.CfgDir -and (Test-Path $dl.CfgDir)) {
+        Start-Process explorer.exe -ArgumentList "`"$($dl.CfgDir)`""
+    }
+})
+
+$BtnDlCopyLaunch.Add_Click({
+    try {
+        $opts = $global:DiagnosticState.Deadlock.LaunchOptions
+        Set-Clipboard -Value $opts
+        [System.Windows.MessageBox]::Show(
+            "Copiado para a área de transferência:`n`n$opts`n`nComo colar na Steam:`n1. Clique com o botão direito em 'Deadlock' na Biblioteca Steam -> Propriedades`n2. Em 'Geral -> Opções de Inicialização', cole (Ctrl+V) o comando acima!",
+            "Opções de Inicialização Copiadas",
+            [System.Windows.MessageBoxButton]::OK,
+            [System.Windows.MessageBoxImage]::Information
+        )
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro ao copiar opções de inicialização: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
+$BtnDlOptimizeAll.Add_Click({
+    if (Test-DeadlockProcessRunning) {
+        [System.Windows.MessageBox]::Show("Feche o Deadlock primeiro para aplicar todas as 5 otimizações Source 2 com segurança!", "Feche o Deadlock Primeiro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Warning)
+        return
+    }
+    $opts = $global:DiagnosticState.Deadlock.LaunchOptions
+    $confirm = [System.Windows.MessageBox]::Show(
+        "Deseja aplicar o Pacote Competitivo Completo para DEADLOCK (Source 2) agora?`n`n1. GPU de Alto Desempenho & Prioridade Alta p/ '$($global:DiagnosticState.Deadlock.ExeName)'`n2. Desativar FSO, High-DPI 1:1 e Xbox GameDVR`n3. Gerar 'citadel\cfg\autoexec.cfg' competitivo (com backup)`n4. Otimizar 'video.txt' tirando Motion Blur/Sombras/Bloom + Low Latency`n5. Limpar ShaderCache 1422450 antigo e dumps (.mdmp) + copiar Launch Options",
+        "Confirmar Otimização Completa — DEADLOCK",
+        [System.Windows.MessageBoxButton]::YesNo,
+        [System.Windows.MessageBoxImage]::Question
+    )
+    if ($confirm -ne [System.Windows.MessageBoxResult]::Yes) { return }
+
+    try {
+        Invoke-DeadlockGpuCpuOptimization
+        Invoke-DeadlockInputOptimization
+        Invoke-DeadlockAutoexecPreset
+        $nVid = Invoke-DeadlockVideoPreset
+        $freed = Invoke-DeadlockCacheCleanup
+        Set-Clipboard -Value $opts -ErrorAction SilentlyContinue
+        Update-DeadlockOptimizerTab
+        [System.Windows.MessageBox]::Show(
+            "DEADLOCK 100% OTIMIZADO PARA COMPETITIVO!`n`n✅ GPU Dedicada & CPU High Priority vinculadas`n✅ Tracking 1:1 sem FSO e sem GameDVR`n✅ autoexec.cfg Source 2 gerado com backup`n✅ video.txt otimizado em $nVid conta(s) Steam`n✅ $freed MB limpos de ShaderCache e dumps`n📋 Opções Steam copiadas no Ctrl+V: $opts",
+            "Otimização Completa — DEADLOCK",
+            [System.Windows.MessageBoxButton]::OK,
+            [System.Windows.MessageBoxImage]::Information
+        )
+    } catch {
+        [System.Windows.MessageBox]::Show("Erro durante a otimização completa do Deadlock: $_", "Erro", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    }
+})
+
 # Button: Criar Ponto de Restauração do Windows
 $BtnRestauracao.Add_Click({
     try {
@@ -3850,6 +5843,52 @@ $BtnLaudo.Add_Click({
             <tr><td><b>Consumo do League Client (CEF)</b></td><td>$lolCliBadge</td><td>Modo de Baixa Especificação e fechamento automático do cliente durante a partida.</td></tr>
         </table>
 "@
+        }
+
+        $valSectionHtml = ""
+        if ($diag.Valorant -and $diag.Valorant.Installed) {
+            $valGpuBadge = if ($diag.Valorant.GpuCpuOk) { "<span class='badge badge-success'>GPU Máx + CPU Alta</span>" } else { "<span class='badge badge-warning'>Prioridade Padrão</span>" }
+            $valInpBadge = if ($diag.Valorant.InputOk) { "<span class='badge badge-success'>Mira Pura 1:1</span>" } else { "<span class='badge badge-warning'>FSO / DVR Ativos</span>" }
+            $valIniBadge = if ($diag.Valorant.IniOk) { "<span class='badge badge-success'>Preset Radiante</span>" } else { "<span class='badge badge-warning'>Padrão</span>" }
+            $valVgcBadge = if ($diag.Valorant.VanguardOk) { "<span class='badge badge-success'>VGC Auto + CEF Leve</span>" } else { "<span class='badge badge-warning'>Ajuste Disponível</span>" }
+            $valSectionHtml = @"
+        <div class="section-title">🎯 Auditoria Competitiva — VALORANT (128-Tick)</div>
+        <table>
+            <tr><th width="35%">Camada Auditada</th><th width="25%">Status</th><th>Detalhamento Técnico</th></tr>
+            <tr><td><b>Diretório Detectado</b></td><td><span class="badge badge-success">Instalado</span></td><td>$($diag.Valorant.LiveDir)</td></tr>
+            <tr><td><b>Prioridade CPU &amp; GPU (Shipping.exe)</b></td><td>$valGpuBadge</td><td>DirectX High Performance e CpuPriorityClass=3 no binário Unreal Engine.</td></tr>
+            <tr><td><b>Mira 1:1 (Sem FSO / High-DPI / DVR)</b></td><td>$valInpBadge</td><td>Bypass de Fullscreen Optimizations, High-DPI nativo e GameDVR Off.</td></tr>
+            <tr><td><b>ScalabilityGroups (GameUserSettings.ini)</b></td><td>$valIniBadge</td><td>Sombras/Pós-Proc/Efeitos em 0, Escala 100%, V-Sync Off e Tela Cheia Exclusiva.</td></tr>
+            <tr><td><b>Riot Vanguard &amp; RiotClient CEF</b></td><td>$valVgcBadge</td><td>Serviço vgc Automático e RiotClientUxRender em prioridade reduzida.</td></tr>
+        </table>
+"@
+        }
+
+        $dlSectionHtml = ""
+        if ($diag.Deadlock -and $diag.Deadlock.Installed) {
+            $dlGpuBadge = if ($diag.Deadlock.GpuCpuOk) { "<span class='badge badge-success'>GPU Máx + CPU Alta</span>" } else { "<span class='badge badge-warning'>Prioridade Padrão</span>" }
+            $dlInpBadge = if ($diag.Deadlock.InputOk) { "<span class='badge badge-success'>Zero Input Lag</span>" } else { "<span class='badge badge-warning'>FSO / DVR Ativos</span>" }
+            $dlAeBadge = if ($diag.Deadlock.AutoexecOk) { "<span class='badge badge-success'>autoexec.cfg Ativo</span>" } else { "<span class='badge badge-warning'>Ausente / Padrão</span>" }
+            $dlVidBadge = if ($diag.Deadlock.VideoOk) { "<span class='badge badge-success'>Preset Competitivo</span>" } else { "<span class='badge badge-warning'>Motion Blur / Efeitos</span>" }
+            $dlSectionHtml = @"
+        <div class="section-title">🔮 Auditoria Competitiva — DEADLOCK (Valve Source 2)</div>
+        <table>
+            <tr><th width="35%">Camada Auditada</th><th width="25%">Status</th><th>Detalhamento Técnico</th></tr>
+            <tr><td><b>Diretório Steam Detectado</b></td><td><span class="badge badge-success">Instalado</span></td><td>$($diag.Deadlock.DeadlockRoot)</td></tr>
+            <tr><td><b>Prioridade Source 2 &amp; GPU Dedicada</b></td><td>$dlGpuBadge</td><td>DirectX High Performance e CpuPriorityClass=3 em $($diag.Deadlock.ExeName).</td></tr>
+            <tr><td><b>Tracking 1:1 (Sem FSO / High-DPI / DVR)</b></td><td>$dlInpBadge</td><td>Bypass de Fullscreen Optimizations, escala High-DPI e GameDVR Off.</td></tr>
+            <tr><td><b>Perfil Source 2 (autoexec.cfg)</b></td><td>$dlAeBadge</td><td>fps_max 0, low_latency_sleep, rate 786432 e cl_interp_ratio 1.</td></tr>
+            <tr><td><b>Vídeo Competitivo (video.txt)</b></td><td>$dlVidBadge</td><td>Motion Blur Off, V-Sync Off, Sombras/Fog/Bloom Off e Low Latency (Reflex) ativo.</td></tr>
+        </table>
+"@
+        }
+
+        $specRowsHtml = ""
+        if ($diag.SpecDiagnostics) {
+            foreach ($sd in $diag.SpecDiagnostics) {
+                $sClass = if ($sd.IsOk) { "badge-success" } else { "badge-warning" }
+                $specRowsHtml += "<tr><td><b>$($sd.Title)</b><br/><span style='color:#94A3B8;font-size:11px;'>$($sd.Subtitle)</span></td><td><span class='badge $sClass'>$($sd.BadgeText)</span></td><td>$($sd.Desc)</td></tr>`n"
+            }
         }
 
         $fpsRowsHtml = ""
@@ -4003,6 +6042,18 @@ $BtnLaudo.Add_Click({
         </table>
 
         $lolSectionHtml
+        $valSectionHtml
+        $dlSectionHtml
+
+        <div class="section-title">🧬 Diagnóstico Sob Medida por Peça &amp; Sistema Operacional</div>
+        <table>
+            <tr>
+                <th width="35%">Componente / Subsistema</th>
+                <th width="25%">Status</th>
+                <th>Análise &amp; Recomendação</th>
+            </tr>
+            $specRowsHtml
+        </table>
 
         <div class="section-title">🌐 Auditoria de Rede, Ping &amp; Conexão Gamer</div>
         <table>
@@ -4071,5 +6122,39 @@ $window.Add_Loaded({
     Run-AuditScan
 })
 
+# Prompt to restart only when closing the program if any optimization requested a reboot
+$window.Add_Closing({
+    param($sender, $e)
+    if (-not $global:PendingRestart) { return }
+
+    $maxItems = 8
+    $shownActions = $global:PendingRestartActions | Select-Object -First $maxItems
+    $bulletList = ($shownActions | ForEach-Object { "• $_" }) -join "`n"
+    if ($global:PendingRestartActions.Count -gt $maxItems) {
+        $remaining = $global:PendingRestartActions.Count - $maxItems
+        $bulletList += "`n• + $remaining alteração(ões)"
+    }
+
+    $msg = "Você aplicou otimizações que requerem reinicialização para entrar em vigor com efeito total:`n`n$bulletList`n`nDeseja REINICIAR o computador agora ao fechar o GameReady PC Doctor?"
+    $choice = [System.Windows.MessageBox]::Show(
+        $msg,
+        "Reiniciar ao Fechar?",
+        [System.Windows.MessageBoxButton]::YesNoCancel,
+        [System.Windows.MessageBoxImage]::Question
+    )
+
+    if ($choice -eq [System.Windows.MessageBoxResult]::Yes) {
+        $global:RestartOnExitConfirmed = $true
+    } elseif ($choice -eq [System.Windows.MessageBoxResult]::No) {
+        $global:RestartOnExitConfirmed = $false
+    } else {
+        $e.Cancel = $true
+    }
+})
+
 # Display Window
 $window.ShowDialog() | Out-Null
+
+if ($global:RestartOnExitConfirmed) {
+    Restart-Computer -Force
+}
